@@ -1,0 +1,43 @@
+/* Brand assets only; retain the existing navbar, hero and journey styles. */
+.electrothon-journey .header .brand {
+  position: relative;
+  flex: 0 0 clamp(132px, 11.2vw, 166px);
+  height: 42px;
+}
+.electrothon-journey .header .spec-logo {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  object-fit: contain;
+}
+.electrothon-journey .header .mlh-badge-slot {
+  position: relative;
+  flex: 0 0 clamp(64px, 6.7vw, 100px);
+  height: 42px;
+}
+.electrothon-journey .header .mlh-badge {
+  display: block;
+  position: absolute;
+  top: calc(-1 * clamp(18px, 3vw, 46px));
+  right: 0;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 850px) {
+  .electrothon-journey .header .brand { flex-basis: 128px; }
+  .electrothon-journey .header .spec-logo { width: 128px; }
+  .electrothon-journey .header .mlh-badge-slot { order: 2; flex-basis: 64px; }
+  .electrothon-journey .header .mlh-badge { top: -22px; }
+  .electrothon-journey .header .mobile-toggle { order: 1; margin-left: auto; }
+  .electrothon-journey .header .nav[data-open=true] { right: 84px; }
+}
+@media (max-width: 360px) {
+  .electrothon-journey .header .brand { flex-basis: 100px; }
+  .electrothon-journey .header .spec-logo { width: 100px; }
+  .electrothon-journey .header .mlh-badge-slot { flex-basis: 50px; }
+  .electrothon-journey .header .nav[data-open=true] { right: 64px; }
+}

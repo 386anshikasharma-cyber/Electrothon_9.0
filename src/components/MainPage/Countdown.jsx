@@ -1,0 +1,4 @@
+"use client";
+import {useEffect,useState} from "react";
+const empty=["--","--","--","--"];
+export default function Countdown(){const [digits,setDigits]=useState(empty);useEffect(()=>{const raw=process.env.NEXT_PUBLIC_ELECTROTHON_START;const deadline=raw?Date.parse(raw):NaN;if(!Number.isFinite(deadline))return;const tick=()=>{const n=Math.max(0,Math.floor((deadline-Date.now())/1000));setDigits([Math.floor(n/86400),Math.floor(n/3600)%24,Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,"0")));};const timer=setInterval(tick,1000);return()=>clearInterval(timer);},[]);return <div className="countdown" aria-label="Event countdown">{["Days","Hours","Minutes","Seconds"].map((label,i)=><div className="unit" key={label}><div className="digits">{digits[i]}</div><small>{label}</small></div>)}</div>}

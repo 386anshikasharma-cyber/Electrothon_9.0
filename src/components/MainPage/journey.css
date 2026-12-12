@@ -1,0 +1,281 @@
+.electrothon-journey{color-scheme:dark;--gold:#c8aa7b;--ivory:#f3efe5;--muted:#b1b7bc}
+.electrothon-journey *{box-sizing:border-box}
+.electrothon-journey button,.electrothon-journey input,.electrothon-journey select{font:inherit}
+.electrothon-journey button{cursor:pointer}
+.electrothon-journey button:focus-visible,.electrothon-journey input:focus-visible,.electrothon-journey select:focus-visible{outline:2px solid #e8c28c;outline-offset:4px}
+.electrothon-journey button{color:inherit}
+.electrothon-journey .hero{position:relative;min-height:540px;height:100svh;overflow:hidden;isolation:isolate;background:#0a151d}
+.electrothon-journey .scene{position:absolute;inset:0;z-index:-3;overflow:hidden}
+.electrothon-journey .scene img{width:100%;height:100%;object-fit:cover;transform:scale(1.22);position:absolute;inset:0}
+.electrothon-journey .scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.electrothon-journey .scene #depth{opacity:0}
+.electrothon-journey .shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#02080cb0 0%,transparent 24%,transparent 59%,#03080ca0 100%),radial-gradient(ellipse at 50% 45%,#07101b42 0%,transparent 55%,#03090d38 100%);pointer-events:none}
+.electrothon-journey .site{height:100%;display:flex;flex-direction:column;padding:clamp(18px,3vw,46px) clamp(20px,4.8vw,86px);position:relative}
+.electrothon-journey .header{display:flex;justify-content:space-between;align-items:center;gap:20px}
+.electrothon-journey .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.14em;font-size:17px;white-space:nowrap}
+.electrothon-journey .brand small{display:block;font-weight:400;font-size:8px;letter-spacing:.2em;color:#bac4cd;margin-top:5px}
+.electrothon-journey .brand svg{width:42px;height:42px;color:#efebe3}
+.electrothon-journey .nav{display:flex;gap:clamp(12px,2.2vw,35px);align-items:center;justify-content:center}
+.electrothon-journey .nav span{font-size:clamp(10px,.92vw,14px);font-weight:600;letter-spacing:.08em;color:#ece9e3;text-transform:uppercase;white-space:nowrap}
+.electrothon-journey .nav span:first-child{color:#f0cb93;position:relative}
+.electrothon-journey .nav span:first-child:after{content:"";position:absolute;height:1px;background:#d5aa70;bottom:-9px;left:0;right:0}
+.electrothon-journey .eventtag{text-align:right;font-size:10px;letter-spacing:.15em;line-height:1.5;color:#d4c6ad;white-space:nowrap}
+.electrothon-journey .eventtag b{font-size:15px;letter-spacing:.08em;color:#f5f0e6}
+.electrothon-journey .body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:13px;padding-bottom:3vh}
+.electrothon-journey .kicker{display:flex;align-items:center;gap:12px;letter-spacing:.25em;font-size:11px;color:#e0c29a;font-weight:600;text-transform:uppercase}
+.electrothon-journey .kicker:before,.electrothon-journey .kicker:after{content:"";display:block;width:34px;height:1px;background:#b59567}
+.electrothon-journey .body h1{margin:0;font-family:Goldman,"Arial Black",Arial,sans-serif;font-size:clamp(39px,6.5vw,116px);font-weight:900;letter-spacing:.018em;line-height:.98;text-shadow:0 4px 28px #050b10c0;max-width:100%}
+.electrothon-journey .body h2{font:italic 500 clamp(21px,2.5vw,44px) Georgia,serif;letter-spacing:.045em;margin:4px 0 16px;text-shadow:0 3px 18px #020609}
+.electrothon-journey .cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 31px;min-width:200px;border:1px solid #e1c291;background:#161b1caa;box-shadow:inset 0 0 0 3px #10171655,0 5px 20px #0004;color:#f9e8ce;font-size:13px;font-weight:700;letter-spacing:.18em;transition:background .2s,box-shadow .2s}
+.electrothon-journey .cta:hover{background:#6a4937c0;box-shadow:0 0 26px #d5a46440}
+.electrothon-journey .countdown{display:flex;justify-content:center;gap:12px;padding-bottom:1vh}
+.electrothon-journey .unit{text-align:center;min-width:clamp(57px,7vw,100px)}
+.electrothon-journey .digits{background:linear-gradient(#0d1a20c9,#0a151bc9);border:1px solid #8e998746;box-shadow:0 6px 18px #0005;padding:12px 8px;font-size:clamp(25px,3.4vw,50px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:#f7efda;position:relative}
+.electrothon-journey .digits:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#05090c55}
+.electrothon-journey .unit small{display:block;text-transform:uppercase;letter-spacing:.17em;font-size:9px;margin-top:8px;color:#dbd5c8}
+.electrothon-journey .hero.left .body{align-items:flex-start;text-align:left;max-width:61%;gap:16px}
+.electrothon-journey .hero.left .body h1{font-size:clamp(40px,6.1vw,105px);max-width:11ch}
+.electrothon-journey .hero.left .countdown{justify-content:flex-start}
+.electrothon-journey .hero.left .kicker:before{display:none}
+.electrothon-journey .hero.left .shade{background:linear-gradient(90deg,#02080c50,transparent 70%),linear-gradient(180deg,#02080c8a,transparent 22%,transparent 65%,#03080c80)}
+.electrothon-journey .hero.clean .site{visibility:hidden}
+.electrothon-journey .tools{position:absolute;z-index:5;right:18px;bottom:18px;display:flex;align-items:center;gap:7px}
+.electrothon-journey .tool{border:1px solid #c2c8cb3b;background:#091217e5;border-radius:6px;font-size:12px;padding:10px 13px;box-shadow:0 4px 18px #0005}
+.electrothon-journey .tool:hover{background:#25343d}
+.electrothon-journey .panel{position:absolute;z-index:6;bottom:67px;right:18px;width:min(320px,calc(100% - 36px));border:1px solid #aab5bb44;background:#101a22f5;box-shadow:0 15px 60px #0008;border-radius:12px;padding:18px 19px;max-height:calc(100% - 90px);overflow:auto}
+.electrothon-journey .panel[hidden]{display:none}
+.electrothon-journey .panel h3{font-size:15px;margin:0 0 4px}
+.electrothon-journey .panel p{font-size:11px;line-height:1.5;color:#b6c0c9;margin:0 0 13px}
+.electrothon-journey .panel label{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:12px 0;gap:10px}
+.electrothon-journey .panel input[type=checkbox]{accent-color:#cbad82;width:16px;height:16px}
+.electrothon-journey .panel input[type=range]{width:115px;accent-color:#cbad82}
+.electrothon-journey .panel select{background:#17252e;border:1px solid #76848b66;padding:5px;color:#eee;border-radius:4px;font-size:11px}
+.electrothon-journey .panel .line{height:1px;background:#aab5bb27;margin:12px 0}
+.electrothon-journey .panel .foot{margin:11px 0 0}
+.electrothon-journey .panel output{font-variant-numeric:tabular-nums;color:#d8bb93}
+.electrothon-journey .toast{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);background:#101b24f5;color:#f1eadb;border:1px solid #b9ad9255;border-radius:7px;padding:12px 18px;z-index:8;font-size:13px;max-width:90%;text-align:center}
+.electrothon-journey .toast[hidden]{display:none}
+.electrothon-journey .hero.presentation .tools{opacity:0;transition:opacity .2s}
+.electrothon-journey .hero.presentation:hover .tools,.electrothon-journey .hero.presentation .tools:focus-within{opacity:1}
+.electrothon-journey .hero.presentation .panel{display:none}
+.electrothon-journey .hero.presentation{cursor:default}
+@media(max-width:850px){.electrothon-journey .nav{display:none}
+.electrothon-journey .body h1{font-size:clamp(38px,8vw,76px)}
+.electrothon-journey .hero.left .body{max-width:85%}
+.electrothon-journey .hero.left .body h1{font-size:clamp(40px,9vw,78px)}
+.electrothon-journey .site{padding:22px 24px 80px}
+.electrothon-journey .countdown{gap:7px}
+.electrothon-journey .tools{right:10px;bottom:10px}
+.electrothon-journey .panel{right:10px;bottom:57px}
+.electrothon-journey .hero{min-height:450px}}
+@media(max-width:480px){.electrothon-journey .hero.left .body{max-width:100%}
+.electrothon-journey .body{gap:10px}
+.electrothon-journey .body h1{font-size:10.5vw}
+.electrothon-journey .eventtag{font-size:9px}
+.electrothon-journey .kicker{font-size:9px;letter-spacing:.15em}
+.electrothon-journey .unit small{font-size:8px}
+.electrothon-journey .tool{font-size:11px;padding:9px}
+.electrothon-journey .countdown{padding-bottom:0}
+.electrothon-journey .body h2{font-size:23px}
+.electrothon-journey .shade{background:linear-gradient(180deg,#02080c99,transparent 22%,#02070d35 40%,#02070d60 75%,#02080caa)}}
+@media(prefers-reduced-motion:reduce){.electrothon-journey *{scroll-behavior:auto!important;transition:none!important}}
+.electrothon-journey .journey{position:relative;height:185svh;min-height:0}
+.electrothon-journey .journey>.hero{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden}
+.electrothon-journey .scene{transform-origin:80% 62%;will-change:transform;backface-visibility:hidden}
+.electrothon-journey .site{z-index:2;will-change:opacity,transform}
+.electrothon-journey .site[aria-hidden=true]{pointer-events:none}
+.electrothon-journey .mist-transition{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:#142531;overflow:hidden;will-change:opacity}
+.electrothon-journey .mist-transition:before,.electrothon-journey .mist-transition:after{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse at 25% 50%,#a1b3bd40,transparent 52%),radial-gradient(ellipse at 70% 65%,#6e8d9f55,transparent 49%),radial-gradient(ellipse at 55% 25%,#9baeb642,transparent 48%);animation:mistFlow 9s ease-in-out infinite alternate}
+.electrothon-journey .mist-transition:after{animation-duration:13s;animation-direction:alternate-reverse;transform:scale(1.3);opacity:.8}
+@keyframes mistFlow{from{transform:translate(-8%,4%) scale(1.05)}to{transform:translate(9%,-4%) scale(1.25)}}
+.electrothon-journey .about-scene{position:absolute;inset:0;z-index:-2;opacity:0;overflow:hidden;background:#0c1720;pointer-events:none}
+.electrothon-journey .about-scene img,.electrothon-journey .about-scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.04);will-change:transform}
+.electrothon-journey .about-scene video[hidden]{display:none}
+.electrothon-journey .about-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#050a10c9 0%,#07101b80 42%,transparent 78%),linear-gradient(0deg,#070d15b0,transparent 55%)}
+.electrothon-journey .about-content{position:absolute;z-index:2;left:clamp(24px,7vw,132px);top:50%;width:min(620px,85vw);transform:translateY(-42%);opacity:0;pointer-events:none;visibility:hidden;will-change:opacity,transform}
+.electrothon-journey .about-content .eyeline{color:#e4c291;font-size:11px;font-weight:bold;letter-spacing:.28em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.electrothon-journey .about-content .eyeline:before{content:"";height:1px;width:42px;background:#d3b282}
+.electrothon-journey .about-content h2{font-size:clamp(42px,6.3vw,100px);line-height:.99;letter-spacing:-.035em;margin:20px 0 24px;font-weight:800;text-shadow:0 4px 30px #0006}
+.electrothon-journey .about-content p{font-size:clamp(16px,1.5vw,22px);line-height:1.65;max-width:530px;color:#e4ded1;margin:0 0 28px}
+.electrothon-journey .about-content p:last-child{margin-bottom:0}
+@media(max-height:850px){.electrothon-journey .about-content h2{font-size:clamp(34px,5vw,74px);margin:0 0 16px}.electrothon-journey .about-content p{font-size:clamp(14px,1.3vw,19px);line-height:1.5;margin-bottom:14px}}
+.electrothon-journey .about-content .back{background:#101a21a0;border:1px solid #c8aa7b75;padding:13px 19px;color:#ebd4ad;letter-spacing:.12em;font-size:11px;text-transform:uppercase}
+.electrothon-journey .journey-nav{position:absolute;z-index:4;left:clamp(22px,4.8vw,86px);bottom:19px;display:flex;gap:13px;align-items:center}
+.electrothon-journey .journey-nav button{border:none;background:transparent;color:#f2e1c5;font-size:10px;text-transform:uppercase;letter-spacing:.16em;display:flex;gap:8px;align-items:center;padding:10px 0;text-shadow:0 2px 10px #000}
+.electrothon-journey .journey-nav button:hover{color:white}
+.electrothon-journey .journey-nav .arrow{font-size:19px;line-height:1}
+.electrothon-journey .journey-nav .track{height:1px;width:70px;background:#b2b6b35c}
+.electrothon-journey .journey-nav .track i{display:block;width:0;height:1px;background:#dfbe8b}
+.electrothon-journey .journey-nav .stage{font-size:10px;color:#f0e4d1;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.electrothon-journey .hero.clean .about-content{display:none}
+.electrothon-journey .hero.presentation .journey-nav{opacity:.85}
+.electrothon-journey .panel input[type=file]{max-width:100%;font-size:11px}
+.electrothon-journey .media-note{font-size:11px;color:#c3c9ce;line-height:1.5}
+.electrothon-journey .panel .media-label{display:block}
+.electrothon-journey .panel .media-label input{display:block;margin-top:9px}
+.electrothon-journey .hero.journey-active .site{pointer-events:none}
+.electrothon-journey .hero.journey-active .countdown,.electrothon-journey .hero.journey-active .body{pointer-events:none}
+.electrothon-journey .hero.journey-active .cta{pointer-events:none}
+.electrothon-journey .hero.journey-active .panel{max-height:calc(100% - 90px)}
+@media(max-width:850px){.electrothon-journey .journey-nav{left:14px;bottom:12px;gap:8px}
+.electrothon-journey .journey-nav .track{width:40px}
+.electrothon-journey .journey-nav .stage{display:none}
+.electrothon-journey .about-content{left:24px;max-width:85vw}
+.electrothon-journey .journey{height:185svh;min-height:0}
+.electrothon-journey .site{padding-bottom:95px}}
+@media(max-width:420px){.electrothon-journey .journey-nav button{font-size:9px;letter-spacing:.07em}
+.electrothon-journey .journey-nav .track{display:none}
+.electrothon-journey .tools{gap:4px}
+.electrothon-journey .tool{padding:9px 8px}}
+@media(prefers-reduced-motion:reduce){.electrothon-journey .mist-transition:before,.electrothon-journey .mist-transition:after{animation:none}
+.electrothon-journey .about-scene img,.electrothon-journey .about-scene video{transform:none!important}}
+.electrothon-journey .about-scene .courtyard-haze{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:.8;z-index:0}
+.electrothon-journey .courtyard-haze::before,.electrothon-journey .courtyard-haze::after{content:"";position:absolute;left:-25%;width:150%;height:36%;top:49%;background:radial-gradient(ellipse at 28% 50%,rgba(132,157,198,.18),transparent 48%),radial-gradient(ellipse at 70% 57%,rgba(113,145,184,.16),transparent 44%);animation:courtyardBreeze 12s ease-in-out infinite alternate;will-change:transform}
+.electrothon-journey .courtyard-haze::after{top:61%;height:24%;opacity:.55;animation-duration:18s;animation-direction:alternate-reverse}
+@keyframes courtyardBreeze{from{transform:translateX(-12%) scaleY(.85)}to{transform:translateX(12%) scaleY(1.12)}}
+.electrothon-journey .about-scene:not(.visible) .courtyard-haze::before,.electrothon-journey .about-scene:not(.visible) .courtyard-haze::after,.electrothon-journey .hero.motion-paused .courtyard-haze::before,.electrothon-journey .hero.motion-paused .courtyard-haze::after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.electrothon-journey .courtyard-haze::before,.electrothon-journey .courtyard-haze::after{animation:none}}
+.electrothon-journey #courtyardCanvas{position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;z-index:0}
+.electrothon-journey #courtyardCanvas.active{display:block}
+.electrothon-journey .about-scene:has(#courtyardCanvas.active) .courtyard-haze{display:none}
+.electrothon-journey .about-scene:after{z-index:1}
+.electrothon-journey .hero.motion-paused .mist-transition:before,.electrothon-journey .hero.motion-paused .mist-transition:after{animation-play-state:paused}
+.electrothon-journey #aboutArt{transform:scale(var(--court-entry-scale,1.04));transform-origin:center center;backface-visibility:hidden}
+.electrothon-journey .about-scene:after{z-index:0;background:linear-gradient(90deg,#050a10b8 0%,#07101b59 39%,transparent 76%),linear-gradient(0deg,#070d1540,transparent 42%)}
+.electrothon-journey #courtyardCanvas{z-index:1}
+.electrothon-journey .hero:has(.about-scene.visible) .shade{opacity:calc(1 - var(--court-reveal,0) * .82)}
+.electrothon-journey .hero.clean .about-scene:after{opacity:.15}
+.electrothon-journey #aboutArt{filter:none;image-rendering:auto}
+/* Scoped integration overrides. */
+html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overflow-x:clip;overscroll-behavior-y:none}
+.electrothon-journey{width:100%;background:#08121b;color:#f3efe5;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
+@font-face{font-family:'Japan Ramen Local';src:local('JAPAN RAMEN'),local('JAPANRAMEN'),local('Japan Ramen'),local('JAPAN RAMEN Regular');font-style:normal;font-weight:400;font-display:swap}
+.electrothon-journey .body h1{font-family:'Japan Ramen Local','Japan Ramen',Goldman,'Arial Black',Arial,sans-serif}
+.electrothon-journey .header{position:absolute;top:clamp(18px,3vw,46px);left:clamp(20px,4.8vw,86px);right:clamp(20px,4.8vw,86px);z-index:4}
+.electrothon-journey .site{padding-top:calc(clamp(18px,3vw,46px) + 42px)}
+.electrothon-journey .nav a,.electrothon-journey .nav span{font-size:clamp(10px,.92vw,14px);font-weight:600;letter-spacing:.08em;color:#ece9e3;text-transform:uppercase;white-space:nowrap}
+.electrothon-journey .nav a[aria-current=true]{color:#f0cb93}
+.electrothon-journey .nav span[aria-disabled=true]{opacity:.56;cursor:default}
+.electrothon-journey .mobile-toggle{display:none;border:1px solid #c8aa7b75;background:#101a21cc;color:#ebd4ad;padding:9px 12px}
+.electrothon-journey .cta:disabled{cursor:default;opacity:.7}
+.electrothon-journey .cta{text-decoration:none}
+.electrothon-journey .hero.clean .header{visibility:hidden}
+.electrothon-journey .panel[hidden],.electrothon-journey .tools[hidden]{display:none}
+.electrothon-journey .about-content h2{font-family:Arial,Helvetica,sans-serif}
+@media(max-width:850px){.electrothon-journey .header{top:22px;left:24px;right:24px}.electrothon-journey .mobile-toggle{display:block}.electrothon-journey .nav[data-open=true]{display:flex;position:absolute;top:54px;right:0;flex-direction:column;align-items:stretch;gap:16px;background:#101a22f5;border:1px solid #c8aa7b75;padding:20px;min-width:180px}.electrothon-journey .nav a,.electrothon-journey .nav span{font-size:12px}.electrothon-journey .site{padding-top:64px}}
+
+/* About Us editorial layout: keep the existing animated entrance transform. */
+.electrothon-journey .about-content {
+  top: 54%;
+  width: min(35vw, 540px);
+  max-width: none;
+  max-height: calc(100svh - 150px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.electrothon-journey .about-content h2 {
+  font-size: clamp(40px, 4.4vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  margin: 0 0 clamp(18px, 2.1vw, 30px);
+  font-weight: 800;
+}
+.electrothon-journey .about-content p {
+  font-size: clamp(15px, 1.22vw, 19px);
+  line-height: 1.65;
+  max-width: none;
+  margin: 0 0 20px;
+  text-shadow: 0 1px 7px #02080cbb;
+}
+.electrothon-journey .about-content p:last-child { margin-bottom: 0; }
+@media (min-width: 851px) and (max-width: 1100px) {
+  .electrothon-journey .about-content { width: min(44vw, 480px); }
+}
+@media (max-width: 850px) {
+  .electrothon-journey .about-content {
+    left: 24px;
+    right: 24px;
+    width: auto;
+    max-width: 540px;
+    max-height: calc(100svh - 156px);
+    top: 56%;
+  }
+  .electrothon-journey .about-content h2 { font-size: clamp(34px, 6vw, 52px); margin-bottom: 18px; }
+  .electrothon-journey .about-content p { font-size: clamp(14px, 2.3vw, 17px); line-height: 1.55; margin-bottom: 16px; }
+}
+@media (max-height: 650px) {
+  .electrothon-journey .about-content { top: 56%; max-height: calc(100svh - 145px); }
+  .electrothon-journey .about-content h2 { font-size: clamp(32px, 4.1vw, 52px); margin-bottom: 14px; }
+  .electrothon-journey .about-content p { font-size: clamp(14px, 1.2vw, 17px); line-height: 1.5; margin-bottom: 14px; }
+}
+
+/* About-only refinement: larger editorial block, understated kintsugi details. */
+.electrothon-journey .about-content {
+  top: 49%;
+  width: min(43vw, 650px);
+  max-height: calc(100svh - 190px);
+  padding: 8px 8px 8px 0;
+  scrollbar-color: #c8aa7b66 transparent;
+}
+.electrothon-journey .about-content h2 {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 26px);
+  text-transform: uppercase;
+  font-size: clamp(42px, 5vw, 80px);
+  line-height: 1.05;
+  letter-spacing: .035em;
+  margin: 0 0 12px;
+}
+.electrothon-journey .about-enso {
+  width: clamp(35px, 4.2vw, 62px);
+  height: auto;
+  flex: none;
+  color: #d6b77d;
+  opacity: .85;
+  filter: drop-shadow(0 0 9px #d6b77d33);
+}
+.electrothon-journey .about-gold-rule {
+  width: min(86%, 420px);
+  height: 12px;
+  margin: 0 0 clamp(18px, 2vw, 30px);
+  color: #d2ab70;
+  opacity: .82;
+  mask-image: linear-gradient(90deg,#000 0%,#000 48%,transparent 100%);
+}
+.electrothon-journey .about-gold-rule svg { display:block; width:100%; height:100%; }
+.electrothon-journey .about-content p {
+  font-size: clamp(16px, 1.43vw, 22px);
+  line-height: 1.65;
+  margin: 0 0 clamp(16px, 1.8vw, 26px);
+  text-shadow: 0 1px 5px #02080cee, 0 2px 15px #02080caa;
+  opacity: var(--about-copy-first, 1);
+  transform: translateY(calc((1 - var(--about-copy-first, 1)) * 9px));
+}
+.electrothon-journey .about-content p:last-child {
+  margin-bottom: 0;
+  opacity: var(--about-copy-second, 1);
+  transform: translateY(calc((1 - var(--about-copy-second, 1)) * 9px));
+}
+/* Contrast only in the courtyard, not in the hero or mist renderer. */
+.electrothon-journey .about-scene:after {
+  background: radial-gradient(ellipse at 17% 51%,#03080c80 0%,#03080c38 30%,transparent 61%),linear-gradient(90deg,#050a10b8 0%,#07101b59 39%,transparent 76%),linear-gradient(0deg,#070d1540,transparent 42%);
+}
+@media (min-width:851px) and (max-width:1100px) {
+  .electrothon-journey .about-content {width:min(49vw,540px);}
+}
+@media (max-width:850px) {
+  .electrothon-journey .about-content {top:55%;width:auto;max-width:600px;max-height:calc(100svh - 170px);}
+  .electrothon-journey .about-content h2 {font-size:clamp(32px,6.5vw,52px);gap:12px;}
+  .electrothon-journey .about-content p {font-size:clamp(15px,2.6vw,18px);line-height:1.55;margin-bottom:15px;}
+  .electrothon-journey .about-gold-rule {margin-bottom:17px;}
+}
+@media (max-height:650px) {
+  .electrothon-journey .about-content {top:56%;max-height:calc(100svh - 146px);}
+  .electrothon-journey .about-content h2 {font-size:clamp(29px,4.1vw,54px);margin-bottom:8px;}
+  .electrothon-journey .about-enso {width:32px;}
+  .electrothon-journey .about-content p {font-size:clamp(14px,1.3vw,17px);line-height:1.5;margin-bottom:13px;}
+  .electrothon-journey .about-gold-rule {margin-bottom:12px;}
+}
+@media(prefers-reduced-motion:reduce){.electrothon-journey .about-content p{transform:none}}
