@@ -1,0 +1,105 @@
+/* Four paired-digit mechanical flaps, styled for the shrine's lantern palette.
+   Separate namespace so previous timer rules cannot override the new layout. */
+.electrothon-journey .shrine-clock {
+  --shrine-card-height: clamp(54px, 6.8vw, 92px);
+  display: flex; flex-direction: column; align-items: center; gap: 15px;
+  min-width: 0; flex-shrink: 0;
+}
+.electrothon-journey .hero.left .shrine-clock { align-items: flex-start; }
+.electrothon-journey .shrine-clock-caption {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  color: #e5c99c; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .24em; text-shadow: 0 2px 9px #000;
+  white-space: nowrap;
+}
+.electrothon-journey .shrine-clock-caption::before,
+.electrothon-journey .shrine-clock-caption::after {
+  content: ""; width: clamp(16px, 4vw, 48px); height: 1px;
+  background: linear-gradient(90deg, transparent, #b59769b0);
+}
+.electrothon-journey .shrine-clock-caption::after { transform: scaleX(-1); }
+.electrothon-journey .shrine-clock-units {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 496px); gap: clamp(8px, 1.5vw, 20px);
+}
+.electrothon-journey .shrine-clock-unit { position: relative; min-width: 0; text-align: center; }
+.electrothon-journey .shrine-clock-card {
+  position: relative; isolation: isolate; height: var(--shrine-card-height);
+  border: 1px solid #a88a5cbd; border-radius: 7px;
+  background: #181d20; overflow: hidden;
+  color: #f6e6c8; font-family: var(--font-geist-sans, Arial), Arial, sans-serif;
+  font-size: clamp(29px, 4.4vw, 59px); font-weight: 700;
+  font-variant-numeric: tabular-nums; letter-spacing: -.045em;
+  box-shadow: 0 4px 0 #090e12, 0 5px 0 #95734b70, 0 9px 19px #0008;
+}
+.electrothon-journey .shrine-clock-face {
+  position: absolute; left: 0; right: 0; height: 50%; overflow: hidden;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+.electrothon-journey .shrine-clock-face span {
+  position: absolute; left: 0; right: 0;
+  height: calc(var(--shrine-card-height) - 2px); line-height: calc(var(--shrine-card-height) - 2px);
+  text-align: center; white-space: nowrap; text-shadow: 0 1px 2px #0007;
+}
+.electrothon-journey .shrine-clock-top {
+  top: 0; background: linear-gradient(180deg, #343b3c, #222a2c);
+  box-shadow: inset 0 1px #e7c79726;
+}
+.electrothon-journey .shrine-clock-top span { top: 0; color: #dcc9a9; }
+.electrothon-journey .shrine-clock-bottom {
+  bottom: 0; background: linear-gradient(180deg, #171f22, #2c3332);
+}
+.electrothon-journey .shrine-clock-bottom span { bottom: 0; }
+.electrothon-journey .shrine-clock-card::after {
+  content: ""; position: absolute; z-index: 6; left: 0; right: 0; top: 50%;
+  height: 2px; transform: translateY(-1px); pointer-events: none;
+  background: linear-gradient(#090d0e 50%, #b08d584d 50%);
+}
+.electrothon-journey .shrine-clock-hinge {
+  position: absolute; z-index: 7; width: 4px; height: 9px; top: 50%; transform: translateY(-50%);
+  border: 1px solid #bb9b6b75; background: #141a1b; border-radius: 2px;
+}
+.electrothon-journey .shrine-clock-hinge-left { left: -1px; }
+.electrothon-journey .shrine-clock-hinge-right { right: -1px; }
+.electrothon-journey .shrine-clock-unit small {
+  display: block; margin-top: 14px; color: #dbc9ac;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em;
+  text-shadow: 0 2px 8px #000;
+}
+.electrothon-journey .shrine-clock-readable {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.electrothon-journey .shrine-clock-cycle { position: absolute; inset: 0; perspective: 340px; pointer-events: none; }
+.electrothon-journey .shrine-clock-old { z-index: 1; animation: shrine-clock-clear 480ms step-end forwards; }
+.electrothon-journey .shrine-clock-out {
+  z-index: 3; transform-origin: center bottom; animation: shrine-clock-fold 240ms ease-in forwards;
+}
+.electrothon-journey .shrine-clock-in {
+  z-index: 2; transform-origin: center top; animation: shrine-clock-unfold 240ms 240ms cubic-bezier(.15,.7,.35,1) both;
+}
+@keyframes shrine-clock-fold {
+  from { transform: rotateX(0deg); filter: brightness(1); }
+  to { transform: rotateX(-90deg); filter: brightness(.66); visibility: hidden; }
+}
+@keyframes shrine-clock-unfold {
+  from { transform: rotateX(90deg); filter: brightness(.72); }
+  to { transform: rotateX(0deg); filter: brightness(1); }
+}
+@keyframes shrine-clock-clear { to { visibility: hidden; } }
+.electrothon-journey .hero.journey-active .shrine-clock-cycle,
+.electrothon-journey .hero.motion-paused .shrine-clock-cycle { display: none; }
+@media(max-width: 480px) {
+  .electrothon-journey .shrine-clock { --shrine-card-height: clamp(48px, 15vw, 66px); gap: 10px; }
+  .electrothon-journey .shrine-clock-card { font-size: clamp(26px, 9vw, 38px); border-radius: 5px; }
+  .electrothon-journey .shrine-clock-caption { font-size: 9px; letter-spacing: .13em; gap: 7px; }
+  .electrothon-journey .shrine-clock-unit small { font-size: 8px; letter-spacing: .08em; margin-top: 10px; }
+}
+@media(max-height: 570px) and (min-width: 481px) {
+  .electrothon-journey .shrine-clock { --shrine-card-height: 54px; gap: 8px; }
+  .electrothon-journey .shrine-clock-units { width: min(100%, 340px); gap: 11px; }
+  .electrothon-journey .shrine-clock-card { font-size: 34px; }
+  .electrothon-journey .shrine-clock-unit small { margin-top: 9px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .electrothon-journey .shrine-clock-cycle { display: none; }
+}

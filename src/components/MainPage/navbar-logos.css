@@ -41,3 +41,42 @@
   .electrothon-journey .header .mlh-badge-slot { flex-basis: 50px; }
   .electrothon-journey .header .nav[data-open=true] { right: 64px; }
 }
+
+/* Floating angular frame; the single straight underline follows the journey. */
+.electrothon-journey .header .nav {
+  position:relative; isolation:isolate; padding:15px 22px 19px;
+  gap:clamp(14px,1.55vw,25px); background:transparent; border:0;
+}
+.electrothon-journey .header .nav::before,
+.electrothon-journey .header .nav::after {
+  content:""; position:absolute; pointer-events:none; z-index:-1;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+}
+.electrothon-journey .header .nav::before { inset:0; background:linear-gradient(110deg,#d0ac77b3,#8e734b70 38%,#ae9065a0 70%,#d0ac77b3); }
+.electrothon-journey .header .nav::after { inset:1px; background:linear-gradient(180deg,#14242cf2,#0c1822ed); }
+.electrothon-journey .header .nav a,
+.electrothon-journey .header .nav span:not(.nav-indicator) {
+  font-size:clamp(12px,1.03vw,15px); font-weight:600; letter-spacing:.065em;
+}
+.electrothon-journey .header .nav a { transition:color .18s; text-decoration:none; }
+.electrothon-journey .header .nav a:hover,.electrothon-journey .header .nav a:focus-visible { color:#f6d79e; }
+.electrothon-journey .header .nav a[aria-current=true] { color:#f0cb93; text-shadow:0 0 12px #e1b36d40; }
+.electrothon-journey .header .nav .nav-indicator {
+  position:absolute; top:0; left:0; height:2px; width:1px; opacity:0;
+  background:#e7bf80; transform-origin:left center; pointer-events:none;
+  box-shadow:0 0 6px #d5aa7060; z-index:2;
+}
+@media(min-width:1121px) {
+  .electrothon-journey .header .nav { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:max-content; }
+}
+@media(max-width:1120px) {
+  .electrothon-journey .header .nav { display:none; }
+  .electrothon-journey .header .mobile-toggle { display:block; margin-left:auto; order:1; }
+  .electrothon-journey .header .nav[data-open=true] {
+    display:flex; position:absolute; top:58px; right:0; left:auto;
+    flex-direction:column; align-items:flex-start; gap:15px; min-width:190px;
+    padding:20px; max-height:calc(100svh - 110px); overflow:auto;
+  }
+  .electrothon-journey .header .nav a,.electrothon-journey .header .nav span:not(.nav-indicator) {font-size:13px;}
+  .electrothon-journey .header .mlh-badge-slot[aria-hidden=true] { display:none; }
+}

@@ -279,3 +279,85 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
   .electrothon-journey .about-gold-rule {margin-bottom:12px;}
 }
 @media(prefers-reduced-motion:reduce){.electrothon-journey .about-content p{transform:none}}
+
+/* Revision 2: transition veil only; leave the ambient fog engines unchanged. */
+.electrothon-journey .mist-transition {
+  background: radial-gradient(ellipse at 68% 52%, #537185a8, #182e3d55 57%, transparent 85%);
+}
+.electrothon-journey .mist-transition:before,
+.electrothon-journey .mist-transition:after { animation-play-state: paused; }
+.electrothon-journey .mist-transition[style*="visible"]:before,
+.electrothon-journey .mist-transition[style*="visible"]:after { animation-play-state: running; }
+.electrothon-journey .hero.motion-paused .mist-transition:before,
+.electrothon-journey .hero.motion-paused .mist-transition:after { animation-play-state: paused; }
+
+/* Kintsugi clock: lightweight, no new dependencies or continuous JS animation. */
+.electrothon-journey .kintsugi-clock { flex-direction:column; align-items:center; gap:10px; }
+.electrothon-journey .hero.left .kintsugi-clock { align-items:flex-start; }
+.electrothon-journey .clock-caption {
+  color:#e5c99c; font-size:10px; font-weight:600; letter-spacing:.23em;
+  text-transform:uppercase; text-shadow:0 2px 9px #000;
+}
+.electrothon-journey .clock-units { display:flex; justify-content:center; gap:clamp(7px,1.1vw,17px); max-width:100%; }
+.electrothon-journey .kintsugi-clock .unit { min-width:0; width:clamp(55px,7.2vw,105px); }
+.electrothon-journey .kintsugi-clock .digits {
+  overflow:hidden; border:1px solid #bca17880; border-radius:5px;
+  background:linear-gradient(180deg,#24333be0 0%,#18282ed9 49%,#0b171fe0 51%,#14232bd9 100%);
+  box-shadow:inset 0 1px 0 #e2c38d22,0 5px 14px #0005;
+  padding:11px 4px; font-size:clamp(26px,3.2vw,48px); font-weight:700;
+}
+.electrothon-journey .kintsugi-clock .digits:after {
+  top:50%; height:1px; background:linear-gradient(90deg,#bda16a70,#e3c594aa 40%,#9e815650 70%,#bda16a70);
+  pointer-events:none; opacity:.65;
+}
+.electrothon-journey .clock-value { display:block; animation:electro-clock-roll 230ms cubic-bezier(.2,.75,.3,1) both; }
+@keyframes electro-clock-roll { from { transform:translateY(34%); opacity:0; } to { transform:translateY(0); opacity:1; } }
+.electrothon-journey .kintsugi-clock .unit small { color:#e5d7c1; letter-spacing:.14em; }
+@media(max-width:480px) {
+  .electrothon-journey .clock-caption { font-size:9px; letter-spacing:.16em; }
+  .electrothon-journey .kintsugi-clock .digits { padding:8px 3px; }
+  .electrothon-journey .kintsugi-clock .unit { width:clamp(46px,16vw,68px); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .electrothon-journey .clock-value { animation:none; }
+  .electrothon-journey .mist-transition:before,.electrothon-journey .mist-transition:after { animation:none; }
+}
+
+/* Revision 3: real split-flap timer, preserving the countdown position. */
+.electrothon-journey .kintsugi-clock .flip-card {
+  --flip-h:clamp(50px,5.2vw,79px);
+  height:var(--flip-h); padding:0; perspective:300px; overflow:hidden;
+  font-family:'Space Grotesk',var(--font-geist-sans,Arial),Arial,sans-serif;
+  font-weight:600; letter-spacing:-.035em;
+  font-size:clamp(26px,3.1vw,46px); background:#15232b;
+  border-color:#bca178a0;
+}
+.electrothon-journey .flip-face {
+  position:absolute; left:0; right:0; height:50%; overflow:hidden;
+  backface-visibility:hidden; -webkit-backface-visibility:hidden;
+}
+.electrothon-journey .flip-face span {
+  position:absolute; left:0; right:0; height:calc(var(--flip-h) - 2px);
+  line-height:calc(var(--flip-h) - 2px); text-align:center; white-space:nowrap;
+}
+.electrothon-journey .flip-upper { top:0; background:linear-gradient(#283841,#1d2a32); }
+.electrothon-journey .flip-upper span { top:0; }
+.electrothon-journey .flip-lower { bottom:0; background:linear-gradient(#111f28,#1c2a32); }
+.electrothon-journey .flip-lower span { bottom:0; }
+.electrothon-journey .flip-cycle { position:absolute; inset:0; perspective:300px; pointer-events:none; }
+.electrothon-journey .flip-old { z-index:1; animation:electro-old-half .52s step-end forwards; }
+.electrothon-journey .flip-out { z-index:3; transform-origin:center bottom; animation:electro-flip-out .26s ease-in forwards; }
+.electrothon-journey .flip-in { z-index:2; transform-origin:center top; animation:electro-flip-in .26s .26s ease-out both; }
+.electrothon-journey .flip-card:after { z-index:5; opacity:.8; }
+.electrothon-journey .clock-readable { position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap; }
+@keyframes electro-old-half { to { visibility:hidden; } }
+@keyframes electro-flip-out { from { transform:rotateX(0); } to { transform:rotateX(-90deg); } }
+@keyframes electro-flip-in { from { transform:rotateX(90deg); } to { transform:rotateX(0); } }
+@media(max-width:480px) {
+  .electrothon-journey .kintsugi-clock .flip-card { --flip-h:clamp(45px,14vw,64px); font-size:clamp(24px,8vw,36px); }
+}
+@media(prefers-reduced-motion:reduce) { .electrothon-journey .flip-cycle { display:none; } }
+
+/* Grade the courtyard only. The original artwork and ground mist remain intact. */
+.electrothon-journey #aboutArt { filter:brightness(.78) saturate(.80); }
+.electrothon-journey .about-scene .courtyard-haze { background:linear-gradient(180deg,#647e9322,transparent 80%); }
