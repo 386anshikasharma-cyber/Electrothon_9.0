@@ -1,0 +1,2 @@
+import Countdown from "./Countdown";
+export default function Hero(){const registration=process.env.NEXT_PUBLIC_ELECTROTHON_REGISTER_URL;return <div className="site"><section className="body" aria-labelledby="electrothon-title"><h1 id="electrothon-title">ELECTROTHON 9.0</h1><h2>Kintsugi of Paragons</h2>{registration?<a className="cta" href={registration}>REGISTER NOW <span aria-hidden="true">↗</span></a>:<button className="cta" type="button" disabled title="Registration link not configured">REGISTER NOW <span aria-hidden="true">↗</span></button>}</section><Countdown/></div>}
