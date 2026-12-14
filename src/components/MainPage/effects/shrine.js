@@ -21,7 +21,52 @@ function frame(ms){let dt=state.last?Math.min((ms-state.last)/1000,.05):0;state.
 if(renderer)renderer.draw(cx,cy,sx,sy);else base.style.transform=`translate(${-sx*state.iw*s*.78}px,${-sy*state.ih*s*.78}px) scale(${zoom})`;
 ctx.clearRect(0,0,w,h);
 if($('fog').checked){const den=+$('density').value/100;ctx.save();for(let i=0;i<9;i++){let z=i%3,ww=w*(.62+z*.28),hh=h*(.27+z*.065),period=w+ww,x=wrap(i*.267*period+t*(21+z*17)*motion+state.windOffsetX*(.28+z*.18),period)-ww;let y=h*(.24+(i%4)*.15)+Math.sin(t*.48+i)*h*.045;ctx.globalAlpha=Math.min(.72,(.30+z*.09)*den*(1+gust*.3));ctx.drawImage(fogs[z],x-state.px*(25+z*17),y-state.py*12,ww,hh);ctx.drawImage(fogs[z],x+period-state.px*(25+z*17),y-state.py*12,ww,hh)}if(windEnabled&&state.active){let g=ctx.createRadialGradient(state.cursorX,state.cursorY,0,state.cursorX,state.cursorY,Math.min(w,h)*.27);g.addColorStop(0,'rgba(8,19,29,.045)');g.addColorStop(1,'rgba(8,19,29,0)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}ctx.restore()}
-if($('light').checked){ctx.save();ctx.globalCompositeOperation='screen';for(const [u,v,r,a] of lanterns){let [x,y]=map(u,v,sx,sy);let f=.13+.075*(Math.sin(t*2.8+u*67)+.45*Math.sin(t*6.3+u*21));glow(x,y,r*state.iw*s,(f+.055)*a)}ctx.restore()}
+
+if ($('light').checked) {
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+
+  for (let i = 0; i < lanterns.length; i++) {
+    const [u, v, r, a] = lanterns[i];
+
+    const [x, y] = map(u, v, sx, sy);
+
+    // Give each lantern its own flickering rhythm.
+    const phase = i * 1.73 + u * 31;
+
+    // Gentle, continuous variations in brightness.
+    const slowFlicker =
+      Math.sin(t * (1.8 + i * 0.13) + phase) * 0.035;
+
+    const fastFlicker =
+      Math.sin(t * (5.2 + i * 0.31) + phase * 1.7) * 0.018;
+
+    // Occasional subtle twinkle.
+    const twinkle =
+      Math.pow(
+        Math.max(
+          0,
+          Math.sin(t * (0.48 + i * 0.045) + phase)
+        ),
+        16
+      ) * 0.075;
+
+    const brightness = Math.max(
+      0.035,
+      0.13 + slowFlicker + fastFlicker + twinkle
+    );
+
+    glow(
+      x,
+      y,
+      r * state.iw * s,
+      brightness * a
+    );
+  }
+
+  ctx.restore();
+}
+
 if($('dust').checked){ctx.save();for(const p of motes){let x=wrap(p.x*w+t*p.v*motion*2+state.windOffsetX*.4,w),y=h*(.33+p.y*.63)+Math.sin(t*.55+p.phase)*19;ctx.globalAlpha=.12+.25*(.5+.5*Math.sin(t*.9+p.phase));ctx.fillStyle='#e2c596';ctx.beginPath();ctx.arc(x-state.px*18,y,p.r,0,Math.PI*2);ctx.fill()}ctx.restore()}
 if($('leaves').checked){ctx.save();let limit=w<600?27:particles.length;for(let i=0;i<limit;i++){let p=particles[i],pad=70,depth=p.depth,y=wrap(p.y*(h+2*pad)+t*p.speed*depth*motion+Math.sin(t*.61+p.phase)*25,h+2*pad)-pad,x=wrap(p.x*(w+2*pad)+t*(17+34*depth)*motion+Math.sin(t*.92+p.phase)*47+state.windOffsetX*depth,w+2*pad)-pad-state.px*depth*45;if(windEnabled&&state.active){let dx=x-state.cursorX,dy=y-state.cursorY,rr=Math.hypot(dx,dy),range=Math.min(w,h)*.31;if(rr<range){let force=(1-rr/range)**2; x+=force*(dx/(rr+1)*38+state.windX*.36+gust*80); y+=force*(dy/(rr+1)*28+state.windY*.25)}}ctx.globalAlpha=Math.min(.94,.46+depth*.29);leaf(p,x,y,t*motion,p.size*Math.min(1.35,w/1100+.35)*depth)}ctx.restore()}
 raf(frame)}

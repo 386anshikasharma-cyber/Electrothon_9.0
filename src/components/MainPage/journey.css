@@ -361,3 +361,90 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
 /* Grade the courtyard only. The original artwork and ground mist remain intact. */
 .electrothon-journey #aboutArt { filter:brightness(.78) saturate(.80); }
 .electrothon-journey .about-scene .courtyard-haze { background:linear-gradient(180deg,#647e9322,transparent 80%); }
+
+
+
+/* =====================================================
+   HERO ATMOSPHERE — COOLER BLUE-GREY COLOUR GRADE
+   ===================================================== */
+
+/* Slightly lift the underlying scene colour. */
+.electrothon-journey .hero {
+  background-color: #102130;
+}
+
+/* Preserve the existing shadows while introducing
+   a cooler, softer blue atmosphere. */
+.electrothon-journey .hero > .shade {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 13, 22, 0.58) 0%,
+      transparent 24%,
+      transparent 59%,
+      rgba(4, 12, 20, 0.66) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(20, 43, 63, 0.17) 0%,
+      transparent 62%
+    );
+}
+
+/* Subtle moonlit colour wash across the scene. */
+.electrothon-journey .hero > .shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    rgba(75, 111, 145, 0.17) 0%,
+    rgba(48, 82, 111, 0.09) 40%,
+    transparent 75%
+  );
+
+  opacity: 0.9;
+}
+
+/* Soft atmospheric illumination on the left.
+   This balances the composition without adding content. */
+.electrothon-journey .hero > .shade::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at 17% 48%,
+    rgba(111, 151, 183, 0.19) 0%,
+    rgba(80, 119, 151, 0.10) 24%,
+    rgba(53, 86, 115, 0.035) 43%,
+    transparent 64%
+  );
+
+  transform: translate3d(-1%, 0, 0) scale(1);
+  opacity: 0.8;
+  animation: heroMoonlight 17s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes heroMoonlight {
+  0% {
+    transform: translate3d(-1%, 0, 0) scale(1);
+    opacity: 0.65;
+  }
+
+  100% {
+    transform: translate3d(2%, -1%, 0) scale(1.06);
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .electrothon-journey .hero > .shade::after {
+    animation: none;
+    transform: none;
+  }
+}
