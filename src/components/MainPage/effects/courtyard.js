@@ -10,6 +10,11 @@ const fogs=Array.from({length:4},fogTexture);
 let w=1,h=1,ratio=1,t=0,last=0,lastDraw=0,dirty=true,wasActive=false,px=0,py=0,mx=0,my=0,cx=.5,cy=.65,inside=false,windX=0,windY=0,targetX=0,targetY=0,lastPointer=null,impulse=0,gustX=1,gustY=0,scrollX=0;
 const banks=Array.from({length:10},(_,i)=>({x:i/10,y:.48+rand()*.34,width:.52+rand()*.52,height:.10+rand()*.15,speed:24+rand()*30,phase:rand()*6.28,depth:.5+rand()*.8,alpha:.67+rand()*.25,dx:0,dy:0}));
 const motes=Array.from({length:34},()=>({x:rand(),y:.28+rand()*.63,s:.6+rand()*1.05,phase:rand()*6.28,vx:7+rand()*13,vy:-4+rand()*6,dx:0,dy:0}));
+// Upper and middle drifting banks reuse the existing textures and pointer response.
+// Keep the original ten ground banks and their motion unchanged.
+for (const [i,y,width,height,alpha] of [[0,-.24,1.35,.58,.35],[1,-.07,1.12,.52,.32],[2,.12,1.28,.50,.35],[3,.29,1.15,.46,.38],[4,.40,1.3,.45,.28]]) {
+  banks.push({x:i*.237,y,width,height,speed:12+i*3,phase:i*1.7,depth:.45+i*.08,alpha,dx:0,dy:0});
+}
 function resize(){w=Math.max(1,hero.clientWidth);h=Math.max(1,hero.clientHeight);ratio=Math.min(1,1100/w,700/h);canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);dirty=true;}
 function frame(ms){raf(frame);const dt=last?Math.min(.05,(ms-last)/1000):0;last=ms;const active=scene.classList.contains('visible')&&art.complete&&art.naturalWidth&&!document.hidden;
 canvas.classList.toggle('active',!!active);if(!active){if(wasActive){art.style.transform='';ctx.clearRect(0,0,canvas.width,canvas.height)}wasActive=false;return;}
