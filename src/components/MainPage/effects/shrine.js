@@ -6,7 +6,43 @@ const state={w:1,h:1,dpr:1,iw:1672,ih:941,px:0,py:0,mx:0,my:0,time:0,last:0,s:1,
 function glRenderer(){const gl=dc.getContext('webgl',{alpha:false,antialias:false,preserveDrawingBuffer:false});if(!gl)return null;const vert=`attribute vec2 a;varying vec2 uv;void main(){uv=vec2((a.x+1.0)*.5,(1.0-a.y)*.5);gl_Position=vec4(a,0.,1.);}`;
 // Rigid camera translation: every texture coordinate moves by the same amount.
 // Fog, leaves, dust and lantern glow remain independently animated on the overlay.
-const frag=`precision mediump float;varying vec2 uv;uniform sampler2D tex;uniform vec2 crop;uniform vec2 shift;void main(){vec2 p=(uv-.5)*crop+.5;vec2 q=p+shift*.78;gl_FragColor=texture2D(tex,clamp(q,.001,.999));}`;
+
+const frag = `
+precision mediump float;
+
+varying vec2 uv;
+uniform sampler2D tex;
+uniform vec2 crop;
+uniform vec2 shift;
+
+void main() {
+  vec2 p = (uv - 0.5) * crop + 0.5;
+  vec2 q = p + shift * 0.78;
+
+  vec4 source = texture2D(tex, clamp(q, 0.001, 0.999));
+  vec3 color = source.rgb;
+
+  // Localized forest enhancement, attached to image coordinates.
+  float leftMask = 1.0 - smoothstep(0.12, 0.58, q.x);
+  float verticalMask = smoothstep(0.18, 0.42, q.y)
+                     * (1.0 - smoothstep(0.82, 0.96, q.y));
+
+  float mask = leftMask * verticalMask;
+
+  // Recover shadow detail without lifting the entire scene.
+  float luminance = dot(color, vec3(0.299, 0.587, 0.114));
+  float shadowMask = 1.0 - smoothstep(0.12, 0.55, luminance);
+
+  float lift = mask * shadowMask * 0.105;
+  color += vec3(0.52, 0.65, 0.78) * lift;
+
+  // Gentle contrast enhancement in the forest.
+  float contrast = 1.0 + mask * 0.16;
+  color = (color - 0.5) * contrast + 0.5;
+
+  gl_FragColor = vec4(clamp(color, 0.0, 1.0), source.a);
+}`;
+
 function shader(type,s){const o=gl.createShader(type);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('shader link');gl.useProgram(prog);let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);let loc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);let texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,base);let uc=gl.getUniformLocation(prog,'crop'),us=gl.getUniformLocation(prog,'shift');dispose(()=>{gl.deleteTexture(texture);gl.deleteBuffer(b);gl.deleteProgram(prog)});dc.style.opacity=1;return {draw(cx,cy,sx,sy){gl.viewport(0,0,dc.width,dc.height);gl.uniform2f(uc,cx,cy);gl.uniform2f(us,sx,sy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}}
 function resize(){let r=hero.getBoundingClientRect();state.w=r.width;state.h=r.height;state.dpr=Math.min(devicePixelRatio||1,1.5);for(const canvas of [dc,fc]){canvas.width=Math.round(r.width*state.dpr);canvas.height=Math.round(r.height*state.dpr)}ctx.setTransform(state.dpr,0,0,state.dpr,0,0);state.s=Math.max(r.width/state.iw,r.height/state.ih)*1.22;}
 function rnd(seed){let a=seed>>>0;return ()=>{a=(1664525*a+1013904223)>>>0;return a/4294967296}}const rand=rnd(9721);const palette=['#9e3e25','#b35630','#703123','#c3793d','#a24c2c'];const particles=Array.from({length:64},()=>({x:rand(),y:rand(),size:4+rand()*17,depth:.35+rand()*.85,speed:18+rand()*34,phase:rand()*6.283,spin:(rand()-.5)*2.0,color:palette[Math.floor(rand()*palette.length)]}));const motes=Array.from({length:22},()=>({x:rand(),y:rand(),phase:rand()*6.28,v:rand()*4+2,r:rand()*1.1+.4}));

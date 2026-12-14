@@ -364,35 +364,36 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
 
 
 
+
 /* =====================================================
-   HERO ATMOSPHERE — COOLER BLUE-GREY COLOUR GRADE
+   HERO ATMOSPHERE — FOREST DETAIL REVEAL
    ===================================================== */
 
-/* Slightly lift the underlying scene colour. */
+/* Retain the original midnight background. */
 .electrothon-journey .hero {
   background-color: #102130;
 }
 
-/* Preserve the existing shadows while introducing
-   a cooler, softer blue atmosphere. */
-.electrothon-journey .hero > .shade {
+/* Preserve the original vignette and central colour grade. */
+.electrothon-journey .hero .shade {
   background:
     linear-gradient(
       180deg,
-      rgba(5, 13, 22, 0.58) 0%,
+      #02080cb0 0%,
       transparent 24%,
       transparent 59%,
-      rgba(4, 12, 20, 0.66) 100%
+      #03080ca0 100%
     ),
     radial-gradient(
       ellipse at 50% 45%,
-      rgba(20, 43, 63, 0.17) 0%,
-      transparent 62%
+      #07101b42 0%,
+      transparent 55%,
+      #03090d38 100%
     );
 }
 
-/* Subtle moonlit colour wash across the scene. */
-.electrothon-journey .hero > .shade::before {
+/* Very subtle cool colour grading across the scene. */
+.electrothon-journey .hero .shade::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -400,51 +401,52 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
 
   background: linear-gradient(
     115deg,
-    rgba(75, 111, 145, 0.17) 0%,
-    rgba(48, 82, 111, 0.09) 40%,
-    transparent 75%
+    rgba(75, 111, 145, 0.13) 0%,
+    rgba(48, 82, 111, 0.07) 42%,
+    transparent 76%
   );
-
-  opacity: 0.9;
 }
 
-/* Soft atmospheric illumination on the left.
-   This balances the composition without adding content. */
-.electrothon-journey .hero > .shade::after {
+/* Reveal the existing forest without creating a spotlight. */
+.electrothon-journey .hero .shade::after {
   content: "";
   position: absolute;
-  inset: -12%;
+  inset: -5%;
   pointer-events: none;
 
   background: radial-gradient(
-    ellipse at 17% 48%,
-    rgba(111, 151, 183, 0.19) 0%,
-    rgba(80, 119, 151, 0.10) 24%,
-    rgba(53, 86, 115, 0.035) 43%,
-    transparent 64%
+    ellipse 48% 72% at 16% 55%,
+    rgba(132, 161, 184, 0.23) 0%,
+    rgba(104, 139, 165, 0.15) 30%,
+    rgba(77, 111, 137, 0.075) 54%,
+    rgba(55, 83, 107, 0.025) 70%,
+    transparent 82%
   );
 
-  transform: translate3d(-1%, 0, 0) scale(1);
-  opacity: 0.8;
-  animation: heroMoonlight 17s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+  opacity: 0.9;
+  animation: heroMoonlight 19s ease-in-out infinite alternate;
+  will-change: opacity;
 }
 
 @keyframes heroMoonlight {
-  0% {
-    transform: translate3d(-1%, 0, 0) scale(1);
-    opacity: 0.65;
-  }
+  from { opacity: 0.72; }
+  to   { opacity: 0.96; }
+}
 
-  100% {
-    transform: translate3d(2%, -1%, 0) scale(1.06);
-    opacity: 0.95;
+@media (max-width: 850px) {
+  .electrothon-journey .hero .shade::after {
+    background: radial-gradient(
+      ellipse 65% 65% at 12% 48%,
+      rgba(132, 161, 184, 0.15) 0%,
+      rgba(104, 139, 165, 0.08) 42%,
+      transparent 78%
+    );
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .electrothon-journey .hero > .shade::after {
+  .electrothon-journey .hero .shade::after {
     animation: none;
-    transform: none;
+    opacity: 0.85;
   }
 }
