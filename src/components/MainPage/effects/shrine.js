@@ -7,6 +7,7 @@ function glRenderer(){const gl=dc.getContext('webgl',{alpha:false,antialias:fals
 // Rigid camera translation: every texture coordinate moves by the same amount.
 // Fog, leaves, dust and lantern glow remain independently animated on the overlay.
 
+
 const frag = `
 precision mediump float;
 
@@ -22,25 +23,39 @@ void main() {
   vec4 source = texture2D(tex, clamp(q, 0.001, 0.999));
   vec3 color = source.rgb;
 
-  // Localized forest enhancement, attached to image coordinates.
-  float leftMask = 1.0 - smoothstep(0.12, 0.58, q.x);
-  float verticalMask = smoothstep(0.18, 0.42, q.y)
-                     * (1.0 - smoothstep(0.82, 0.96, q.y));
+  // Restrict enhancement to the left forest.
+  float horizontalMask =
+    1.0 - smoothstep(0.16, 0.57, q.x);
 
-  float mask = leftMask * verticalMask;
+  // Keep the upper canopy and lower foreground natural.
+  float verticalMask =
+    smoothstep(0.12, 0.34, q.y) *
+    (1.0 - smoothstep(0.84, 0.98, q.y));
 
-  // Recover shadow detail without lifting the entire scene.
-  float luminance = dot(color, vec3(0.299, 0.587, 0.114));
-  float shadowMask = 1.0 - smoothstep(0.12, 0.55, luminance);
+  float mask = horizontalMask * verticalMask;
 
-  float lift = mask * shadowMask * 0.105;
-  color += vec3(0.52, 0.65, 0.78) * lift;
+  // Recover detail primarily in darker forest regions.
+  float luminance = dot(
+    color,
+    vec3(0.299, 0.587, 0.114)
+  );
 
-  // Gentle contrast enhancement in the forest.
-  float contrast = 1.0 + mask * 0.16;
+  float shadowMask =
+    1.0 - smoothstep(0.10, 0.48, luminance);
+
+  // Soft shadow lift with a restrained cool tint.
+  float lift = mask * shadowMask * 0.13;
+
+  color += vec3(0.55, 0.67, 0.78) * lift;
+
+  // Slightly improve separation in the forest.
+  float contrast = 1.0 + mask * 0.12;
   color = (color - 0.5) * contrast + 0.5;
 
-  gl_FragColor = vec4(clamp(color, 0.0, 1.0), source.a);
+  gl_FragColor = vec4(
+    clamp(color, 0.0, 1.0),
+    source.a
+  );
 }`;
 
 function shader(type,s){const o=gl.createShader(type);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}const prog=gl.createProgram();gl.attachShader(prog,shader(gl.VERTEX_SHADER,vert));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,frag));gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error('shader link');gl.useProgram(prog);let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);let loc=gl.getAttribLocation(prog,'a');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);let texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,base);let uc=gl.getUniformLocation(prog,'crop'),us=gl.getUniformLocation(prog,'shift');dispose(()=>{gl.deleteTexture(texture);gl.deleteBuffer(b);gl.deleteProgram(prog)});dc.style.opacity=1;return {draw(cx,cy,sx,sy){gl.viewport(0,0,dc.width,dc.height);gl.uniform2f(uc,cx,cy);gl.uniform2f(us,sx,sy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}}}
@@ -50,13 +65,120 @@ function rnd(seed){let a=seed>>>0;return ()=>{a=(1664525*a+1013904223)>>>0;retur
 function fogTexture(seed){const rr=rnd(seed),c=document.createElement('canvas');c.width=384;c.height=160;const z=c.getContext('2d'),d=z.createImageData(c.width,c.height);let grids=[ [5,3],[10,6],[22,12],[45,25] ].map(([w,h])=>({w,h,a:Array.from({length:(w+1)*(h+1)},rr)}));function value(g,u,v){let x=u*g.w,y=v*g.h,i=Math.floor(x),j=Math.floor(y),f=x-i,k=y-j;f=f*f*(3-2*f);k=k*k*(3-2*k);let n=j*(g.w+1)+i,a=g.a;return (a[n]*(1-f)+a[n+1]*f)*(1-k)+(a[n+g.w+1]*(1-f)+a[n+g.w+2]*f)*k}for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++){let u=x/c.width,v=y/c.height,env=Math.pow(Math.max(0,1-((u-.5)/.5)**2),1.6)*Math.pow(Math.max(0,1-((v-.5)/.5)**2),2.2);let n=grids.reduce((s,g,i)=>s+value(g,u,v)*[.51,.27,.15,.07][i],0);let a=env*Math.max(0,(n-.22)/.78);let k=(y*c.width+x)*4;d.data[k]=116;d.data[k+1]=153;d.data[k+2]=175;d.data[k+3]=Math.round(a*210)}z.putImageData(d,0,0);return c}const fogs=[fogTexture(97),fogTexture(162),fogTexture(905)];
 function map(u,v,sx,sy){const {w,h,s,iw,ih}=state;return [w/2+(u-.5-sx*.78)*iw*s,h/2+(v-.5-sy*.78)*ih*s]}
 const lanterns=[[.944,.606,.058,.6],[.56,.65,.038,.45],[.73,.65,.023,.4],[.878,.64,.023,.4],[.797,.622,.012,.28]];
-function glow(x,y,r,a){let g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,177,78,${a})`);g.addColorStop(.25,`rgba(255,134,43,${a*.35})`);g.addColorStop(1,'rgba(255,126,30,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+
+function glow(x, y, r, a) {
+  const gradient = ctx.createRadialGradient(
+    x, y, 0,
+    x, y, r
+  );
+
+  gradient.addColorStop(0, `rgba(255,224,153,${a})`);
+  gradient.addColorStop(0.12, `rgba(255,183,85,${a * 0.8})`);
+  gradient.addColorStop(0.38, `rgba(255,139,48,${a * 0.32})`);
+  gradient.addColorStop(1, 'rgba(255,126,30,0)');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+}
+
 function leaf(p,x,y,t,size){ctx.save();ctx.translate(x,y);ctx.rotate(p.phase+t*p.spin);ctx.scale(size*(.38+.62*Math.abs(Math.cos(t*.85+p.phase))),size);ctx.beginPath();[[0,-1],[.13,-.32],[.54,-.76],[.42,-.16],[.93,-.33],[.62,.15],[.24,.36],[.39,.67],[.08,.52],[0,.86],[-.09,.52],[-.39,.67],[-.24,.36],[-.62,.15],[-.93,-.33],[-.42,-.16],[-.54,-.76],[-.13,-.32]].forEach(([a,b],i)=>i?ctx.lineTo(a,b):ctx.moveTo(a,b));ctx.closePath();ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='#d69a6240';ctx.lineWidth=.075;ctx.beginPath();ctx.moveTo(0,-.83);ctx.lineTo(0,1.06);ctx.stroke();ctx.restore()}
 const wrap=(v,n)=>((v%n)+n)%n;
 function frame(ms){let dt=state.last?Math.min((ms-state.last)/1000,.05):0;state.last=ms;if(runtime.progress>.79){raf(frame);return;}const paused=$('pause').checked;let motion=+$('strength').value/100;if(!paused)state.time+=dt;let t=state.time;let aimx=!paused&&$('parallax').checked?state.mx:0,aimy=!paused&&$('parallax').checked?state.my:0;state.px+=(aimx-state.px)*Math.min(dt*5.5,1);state.py+=(aimy-state.py)*Math.min(dt*5.5,1);let drift=$('drift').checked&&!paused?1:0;let sx=(state.px*.052+Math.sin(t*.38)*.015*drift)*motion,sy=(state.py*.033+Math.sin(t*.28)*.008*drift)*motion;let {w,h}=state;let zoom=1.22+(drift?.028*(1+Math.sin(t*.33))*motion:0);state.s=Math.max(w/state.iw,h/state.ih)*zoom;let s=state.s,cx=w/(state.iw*s),cy=h/(state.ih*s);let windEnabled=$('wind').checked&&!paused&&motion>0;if(!paused){state.gust*=Math.exp(-dt*1.1);state.windTargetX*=Math.exp(-dt*2.8);state.windTargetY*=Math.exp(-dt*2.8);state.windX+=((windEnabled?state.windTargetX:0)-state.windX)*Math.min(dt*4,1);state.windY+=((windEnabled?state.windTargetY:0)-state.windY)*Math.min(dt*4,1);state.windOffsetX+=dt*(windEnabled?(state.windX+state.gust*110)*motion:0)}let gust=windEnabled?state.gust:0;
 if(renderer)renderer.draw(cx,cy,sx,sy);else base.style.transform=`translate(${-sx*state.iw*s*.78}px,${-sy*state.ih*s*.78}px) scale(${zoom})`;
 ctx.clearRect(0,0,w,h);
-if($('fog').checked){const den=+$('density').value/100;ctx.save();for(let i=0;i<9;i++){let z=i%3,ww=w*(.62+z*.28),hh=h*(.27+z*.065),period=w+ww,x=wrap(i*.267*period+t*(21+z*17)*motion+state.windOffsetX*(.28+z*.18),period)-ww;let y=h*(.24+(i%4)*.15)+Math.sin(t*.48+i)*h*.045;ctx.globalAlpha=Math.min(.72,(.30+z*.09)*den*(1+gust*.3));ctx.drawImage(fogs[z],x-state.px*(25+z*17),y-state.py*12,ww,hh);ctx.drawImage(fogs[z],x+period-state.px*(25+z*17),y-state.py*12,ww,hh)}if(windEnabled&&state.active){let g=ctx.createRadialGradient(state.cursorX,state.cursorY,0,state.cursorX,state.cursorY,Math.min(w,h)*.27);g.addColorStop(0,'rgba(8,19,29,.045)');g.addColorStop(1,'rgba(8,19,29,0)');ctx.globalAlpha=1;ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}ctx.restore()}
+
+if ($('fog').checked) {
+  const den = +$('density').value / 100;
+
+  ctx.save();
+
+  // Three distinct atmospheric depths:
+  // distant mist, middle mist and foreground wisps.
+  const layers = [
+    { speed: 9,  width: 0.78, height: 0.24, alpha: 0.20, y: 0.25, wind: 0.12 },
+    { speed: 15, width: 0.72, height: 0.29, alpha: 0.20, y: 0.39, wind: 0.22 },
+    { speed: 23, width: 0.66, height: 0.34, alpha: 0.24, y: 0.54, wind: 0.34 }
+  ];
+
+  layers.forEach((layer, index) => {
+    const texture = fogs[index];
+    const width = w * layer.width;
+    const height = h * layer.height;
+    const period = w + width;
+
+    // Independent movement for each depth.
+    const offset =
+      t * layer.speed * motion +
+      state.windOffsetX * layer.wind;
+
+    const x = wrap(
+      index * period * 0.37 + offset,
+      period
+    ) - width;
+
+    // Gentle vertical movement.
+    const breathing =
+      Math.sin(t * (0.28 + index * 0.09) + index * 2) *
+      h * 0.018;
+
+    const y =
+      h * layer.y +
+      breathing;
+
+    // Gradual density changes.
+    const variation =
+      0.82 +
+      Math.sin(t * (0.32 + index * 0.08) + index * 1.7) * 0.18;
+
+    ctx.globalAlpha =
+      Math.min(0.65, layer.alpha * den * variation * (1 + gust * 0.25));
+
+    // Slightly different movement relative to the camera.
+    const parallaxX =
+      state.px * (12 + index * 13);
+
+    ctx.drawImage(
+      texture,
+      x - parallaxX,
+      y - state.py * (7 + index * 5),
+      width,
+      height
+    );
+
+    // Wrap the texture seamlessly.
+    ctx.drawImage(
+      texture,
+      x + period - parallaxX,
+      y - state.py * (7 + index * 5),
+      width,
+      height
+    );
+  });
+
+  // Preserve the existing interactive wind response.
+  if (windEnabled && state.active) {
+    const g = ctx.createRadialGradient(
+      state.cursorX,
+      state.cursorY,
+      0,
+      state.cursorX,
+      state.cursorY,
+      Math.min(w, h) * 0.27
+    );
+
+    g.addColorStop(0, 'rgba(8,19,29,.045)');
+    g.addColorStop(1, 'rgba(8,19,29,0)');
+
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  ctx.restore();
+}
+
+
+
 
 if ($('light').checked) {
   ctx.save();
@@ -64,44 +186,75 @@ if ($('light').checked) {
 
   for (let i = 0; i < lanterns.length; i++) {
     const [u, v, r, a] = lanterns[i];
-
     const [x, y] = map(u, v, sx, sy);
 
-    // Give each lantern its own flickering rhythm.
-    const phase = i * 1.73 + u * 31;
+    const phase = i * 2.17 + u * 31;
 
-    // Gentle, continuous variations in brightness.
-    const slowFlicker =
-      Math.sin(t * (1.8 + i * 0.13) + phase) * 0.035;
+    // Multiple independent rhythms create less predictable flickering.
+    const rhythm =
+    0.58 * Math.sin(t * (1.7 + i * 0.13) + phase) +
+    0.27 * Math.sin(t * (3.9 + i * 0.21) + phase * 1.73) +
+    0.15 * Math.sin(t * (6.3 + i * 0.17) + phase * 2.41);
 
-    const fastFlicker =
-      Math.sin(t * (5.2 + i * 0.31) + phase * 1.7) * 0.018;
+    // Keep the lantern illuminated while allowing noticeable variation.
+    const baseBrightness = 0.55 + 0.45 * (0.5 + 0.5 * rhythm);
 
-    // Occasional subtle twinkle.
-    const twinkle =
-      Math.pow(
-        Math.max(
-          0,
-          Math.sin(t * (0.48 + i * 0.045) + phase)
-        ),
+    // Short, occasional warm flickers.
+    const sparkle = Math.pow(
+        Math.max(0, Math.sin(t * (0.83 + i * 0.11) + phase * 1.37)),
         16
-      ) * 0.075;
-
-    const brightness = Math.max(
-      0.035,
-      0.13 + slowFlicker + fastFlicker + twinkle
     );
 
+    const brightness = Math.min(
+        1,
+        baseBrightness + sparkle * 0.12
+    );
+
+    const radius = r * state.iw * s *
+        (1 + sparkle * 0.14);
+
+    // Broad surrounding illumination.
     glow(
       x,
       y,
-      r * state.iw * s,
+      radius * (1.15 + sparkle * 0.12),
       brightness * a
     );
+
+    // Smaller, concentrated warm light source.
+    glow(
+      x,
+      y,
+      radius * 0.30,
+      brightness * a * 0.85
+    );
+
+    // Bright amber centre.
+    const core = ctx.createRadialGradient(
+      x, y, 0,
+      x, y, Math.max(2, radius * 0.075)
+    );
+
+    core.addColorStop(
+        0,
+        `rgba(255,239,190,${brightness * 0.72})`
+    );
+    core.addColorStop(
+        0.5,
+        `rgba(255,190,103,${brightness * 0.42})`
+    );
+    core.addColorStop(1, 'rgba(255,150,65,0)');
+
+    ctx.fillStyle = core;
+    ctx.beginPath();
+    ctx.arc(x, y, Math.max(2, radius * 0.075), 0, Math.PI * 2);
+    ctx.fill();
   }
 
   ctx.restore();
 }
+
+
 
 if($('dust').checked){ctx.save();for(const p of motes){let x=wrap(p.x*w+t*p.v*motion*2+state.windOffsetX*.4,w),y=h*(.33+p.y*.63)+Math.sin(t*.55+p.phase)*19;ctx.globalAlpha=.12+.25*(.5+.5*Math.sin(t*.9+p.phase));ctx.fillStyle='#e2c596';ctx.beginPath();ctx.arc(x-state.px*18,y,p.r,0,Math.PI*2);ctx.fill()}ctx.restore()}
 if($('leaves').checked){ctx.save();let limit=w<600?27:particles.length;for(let i=0;i<limit;i++){let p=particles[i],pad=70,depth=p.depth,y=wrap(p.y*(h+2*pad)+t*p.speed*depth*motion+Math.sin(t*.61+p.phase)*25,h+2*pad)-pad,x=wrap(p.x*(w+2*pad)+t*(17+34*depth)*motion+Math.sin(t*.92+p.phase)*47+state.windOffsetX*depth,w+2*pad)-pad-state.px*depth*45;if(windEnabled&&state.active){let dx=x-state.cursorX,dy=y-state.cursorY,rr=Math.hypot(dx,dy),range=Math.min(w,h)*.31;if(rr<range){let force=(1-rr/range)**2; x+=force*(dx/(rr+1)*38+state.windX*.36+gust*80); y+=force*(dy/(rr+1)*28+state.windY*.25)}}ctx.globalAlpha=Math.min(.94,.46+depth*.29);leaf(p,x,y,t*motion,p.size*Math.min(1.35,w/1100+.35)*depth)}ctx.restore()}
