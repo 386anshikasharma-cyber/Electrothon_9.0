@@ -1,0 +1,215 @@
+body { transition: filter 0.12s ease; }
+body.freeze-grayscale { filter: grayscale(100%) contrast(1.38) brightness(0.92); }
+body.impact-shake { animation: cameraImpact 0.36s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes cameraImpact {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-8px, 6px); }
+  30% { transform: translate(8px, -6px); }
+  45% { transform: translate(-6px, -4px); }
+  60% { transform: translate(5px, 4px); }
+  80% { transform: translate(-2px, 2px); }
+}
+
+.bounty-archives {
+  --sumi-black: #141210;
+  --sumi-charcoal: #221f1c;
+  --washi-cream: #f2ece1;
+  --washi-warm: #e5dccb;
+  --vermilion-red: #9e221b;
+  position: relative;
+  min-height: 115vh;
+  background-color: var(--sumi-black);
+  color: var(--washi-cream);
+  font-family: var(--font-shippori), serif;
+  border-top: 2px solid rgba(242, 236, 225, 0.18);
+}
+
+.bounty-backdrop-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.kamurocho-backdrop {
+  position: absolute; inset: 0;
+  background: url('https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1920&q=80') center/cover;
+  filter: grayscale(100%) contrast(1.25) brightness(0.22);
+}
+.asanoha-pattern-overlay {
+  position: absolute; inset: 0; opacity: 0.045;
+  background-image:
+    linear-gradient(30deg, #f2ece1 1px, transparent 1px),
+    linear-gradient(150deg, #f2ece1 1px, transparent 1px),
+    linear-gradient(90deg, #f2ece1 1px, transparent 1px);
+  background-size: 40px 70px;
+}
+.film-grain-overlay {
+  position: absolute; inset: 0;
+  background-image: radial-gradient(rgba(242, 236, 225, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+}
+
+.bounty-archives .dossier-header {
+  position: relative; z-index: 1; max-width: 1060px; margin: 0 auto;
+  padding: 40px 20px 18px; display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px; border-bottom: 2px solid rgba(242, 236, 225, 0.24);
+}
+.bounty-archives .chapter-kicker-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.bounty-archives .chapter-jp {
+  font-family: var(--font-noto-serif-jp), serif; font-size: 0.82rem; font-weight: 900;
+  letter-spacing: 3px; color: var(--vermilion-red); background: var(--washi-cream); padding: 2px 10px;
+}
+.bounty-archives .chapter-romaji {
+  font-family: var(--font-ibm-mono), monospace; font-size: 0.72rem;
+  letter-spacing: 1.5px; color: rgba(242, 236, 225, 0.75);
+}
+.bounty-archives .chapter-stamp h1 {
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), serif;
+  font-size: 2.1rem; letter-spacing: 1.5px; color: var(--washi-cream);
+}
+.bounty-archives .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bounty-archives .auto-scroll-toggle {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-ibm-mono), monospace; font-size: 0.75rem; color: var(--washi-warm);
+  cursor: pointer; background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(242, 236, 225, 0.25); padding: 8px 12px;
+}
+.bounty-archives .auto-scroll-toggle input { accent-color: var(--vermilion-red); cursor: pointer; }
+.bounty-archives .reset-all-btn {
+  background: transparent; color: var(--washi-cream); border: 1.5px solid var(--washi-cream);
+  padding: 8px 14px; font-family: var(--font-ibm-mono), monospace; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.bounty-archives .reset-all-btn:hover { background: var(--washi-cream); color: var(--sumi-black); }
+
+.bounty-archives .bounty-grid {
+  position: relative; z-index: 1; max-width: 1060px; margin: 0 auto;
+  padding: 28px 20px 90px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+}
+.bounty-archives .bounty-card {
+  position: relative; min-height: 375px; background: var(--washi-cream); color: var(--sumi-black);
+  border: 3px solid var(--sumi-black); box-shadow: 0 20px 38px rgba(0, 0, 0, 0.7); overflow: hidden;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bounty-archives .bounty-card:nth-child(2) { transition-delay: 0.05s; }
+.bounty-archives .bounty-card:nth-child(3) { transition-delay: 0.1s; }
+.bounty-archives .bounty-card:nth-child(4) { transition-delay: 0.15s; }
+.bounty-archives .bounty-card.scroll-hidden { opacity: 0; transform: translateY(34px) scale(0.96); pointer-events: none; }
+.bounty-archives .bounty-card:not(.scroll-hidden):hover { transform: translateY(-3px); }
+
+.bounty-archives .card-monochrome-cover {
+  position: absolute; inset: 0;
+  background: linear-gradient(145deg, rgba(20, 18, 16, 0.95) 0%, rgba(42, 39, 36, 0.92) 100%);
+  backdrop-filter: blur(12px); filter: grayscale(100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 20px; padding: 24px; z-index: 5; cursor: pointer;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.bounty-archives .bounty-card.unlocked .card-monochrome-cover { opacity: 0; visibility: hidden; pointer-events: none; }
+.bounty-archives .kamon-watermark { position: absolute; font-size: 11rem; color: rgba(242, 236, 225, 0.04); pointer-events: none; user-select: none; }
+.bounty-archives .sealed-crest { display: flex; flex-direction: column; align-items: center; gap: 10px; position: relative; z-index: 2; }
+.bounty-archives .sealed-kanji {
+  width: 84px; height: 84px; border: 3px solid rgba(242, 236, 225, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-yuji), serif; font-size: 2.85rem; color: rgba(242, 236, 225, 0.8);
+  filter: blur(1.2px); transition: filter 0.25s ease, transform 0.25s ease;
+}
+.bounty-archives .card-monochrome-cover:hover .sealed-kanji { filter: blur(0px); transform: scale(1.06); }
+.bounty-archives .sealed-sub { font-family: var(--font-ibm-mono), monospace; font-size: 0.76rem; letter-spacing: 2px; color: rgba(242, 236, 225, 0.75); }
+.bounty-archives .break-seal-btn {
+  position: relative; z-index: 2; background: var(--washi-cream); color: var(--sumi-black);
+  border: 2px solid var(--sumi-black); padding: 10px 22px; cursor: pointer;
+  font-family: var(--font-ibm-mono), monospace; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.bounty-archives .card-monochrome-cover:hover .break-seal-btn { background: #ffffff; transform: scale(1.04); }
+
+.bounty-archives .card-revealed-content {
+  padding: 26px 34px 22px 24px; display: flex; flex-direction: column; justify-content: space-between;
+  height: 100%; position: relative;
+  background: radial-gradient(circle at 85% 15%, rgba(158, 34, 27, 0.06), transparent 45%), linear-gradient(180deg, #f6f0e4 0%, #eae0ce 100%);
+  filter: url(#washi-paper-fiber);
+}
+.bounty-archives .vertical-side-note {
+  position: absolute; right: 10px; top: 24px; writing-mode: vertical-rl;
+  font-family: var(--font-noto-serif-jp), serif; font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 3px; color: rgba(34, 31, 28, 0.42); pointer-events: none;
+}
+.bounty-archives .revealed-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bounty-archives .brush-title-lockup { display: flex; align-items: center; gap: 14px; }
+.bounty-archives .kanji-hero {
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), serif;
+  font-size: 2.8rem; line-height: 1; color: var(--sumi-black); filter: url(#sumi-brush-roughness);
+}
+.bounty-archives .english-sub { display: flex; flex-direction: column; }
+.bounty-archives .english-sub strong { font-family: var(--font-noto-serif-jp), serif; font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; color: var(--sumi-black); }
+.bounty-archives .english-sub span { font-family: var(--font-ibm-mono), monospace; font-size: 0.7rem; font-weight: 700; color: var(--vermilion-red); }
+.bounty-archives .hanko-mark {
+  border: 2.5px solid var(--vermilion-red); color: var(--vermilion-red);
+  font-family: var(--font-noto-serif-jp), serif; font-weight: 900; font-size: 0.95rem;
+  padding: 4px 8px; transform: rotate(-6deg); filter: url(#sumi-brush-roughness); flex-shrink: 0;
+}
+.bounty-archives .sumi-divider { height: 3px; background: var(--sumi-black); margin: 14px 0; filter: url(#sumi-brush-roughness); }
+.bounty-archives .cash-bounty-row {
+  background: var(--sumi-black); color: var(--washi-cream); padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;
+}
+.bounty-archives .bounty-label { font-family: var(--font-ibm-mono), monospace; font-size: 0.72rem; letter-spacing: 1px; opacity: 0.85; }
+.bounty-archives .bounty-figure { font-family: var(--font-noto-serif-jp), serif; font-size: 1.25rem; font-weight: 900; color: var(--washi-cream); }
+.bounty-archives .sponsor-bounty-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.bounty-archives .sponsor-bounty-list li {
+  font-size: 0.88rem; line-height: 1.45; padding-left: 12px;
+  border-left: 3px solid var(--vermilion-red); color: var(--sumi-charcoal);
+}
+.bounty-archives .sponsor-bounty-list strong { color: var(--sumi-black); }
+.bounty-archives .replay-slam-btn {
+  align-self: flex-end; background: transparent; color: var(--sumi-black); border: 1.5px solid var(--sumi-black);
+  padding: 6px 12px; font-family: var(--font-ibm-mono), monospace; font-size: 0.72rem; font-weight: 700;
+  cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease;
+}
+.bounty-archives .replay-slam-btn:hover { background: var(--vermilion-red); border-color: var(--vermilion-red); color: var(--washi-cream); }
+
+.bounty-archives .slam-overlay {
+  position: fixed; inset: 0; background: rgba(242, 236, 225, 0.88);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; pointer-events: none; z-index: 200; transition: opacity 0.14s ease;
+}
+.bounty-archives .slam-overlay.active { opacity: 1; visibility: visible; }
+.bounty-archives .ink-splatter-svg { position: absolute; width: min(92vw, 700px); height: auto; filter: url(#sumi-brush-roughness); transform: scale(0.4); opacity: 0; }
+.bounty-archives .slam-overlay.active .ink-splatter-svg { animation: inkSplatterBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes inkSplatterBurst {
+  0% { transform: scale(0.35) rotate(-8deg); opacity: 0; }
+  45% { transform: scale(1.06) rotate(1deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 0.96; }
+}
+.bounty-archives .slam-calligraphy-box { position: relative; text-align: center; z-index: 5; transform: scale(3.4); opacity: 0; }
+.bounty-archives .slam-overlay.active .slam-calligraphy-box { animation: yakuzaTitleSlam 0.62s cubic-bezier(0.12, 0.95, 0.25, 1) forwards; }
+@keyframes yakuzaTitleSlam {
+  0% { transform: scale(3.6) rotate(-6deg); opacity: 0; }
+  38% { transform: scale(0.94) rotate(1.5deg); opacity: 1; }
+  55% { transform: scale(1.03) rotate(-0.5deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.bounty-archives .slam-vertical-tag {
+  position: absolute; left: -34px; top: 8px; writing-mode: vertical-rl;
+  background: var(--sumi-black); color: var(--washi-cream); border: 2px solid var(--washi-cream);
+  font-family: var(--font-noto-serif-jp), serif; font-size: 0.85rem; font-weight: 900; letter-spacing: 3px; padding: 6px 4px;
+}
+.bounty-archives .slam-kanji {
+  font-family: var(--font-yuji), var(--font-noto-serif-jp), serif;
+  font-size: clamp(4.6rem, 13vw, 8.6rem); font-weight: 900; line-height: 1; color: var(--washi-cream);
+  text-shadow: 6px 6px 0 var(--sumi-black), -3px -3px 0 var(--sumi-black), 0 14px 30px rgba(0, 0, 0, 0.75);
+  filter: url(#sumi-brush-roughness); letter-spacing: 6px;
+}
+.bounty-archives .slam-subtitle {
+  display: inline-block; margin-top: 12px; background: var(--washi-cream); color: var(--sumi-black);
+  border: 3px solid var(--sumi-black); padding: 5px 18px;
+  font-family: var(--font-noto-serif-jp), serif; font-size: 1.05rem; font-weight: 900;
+  letter-spacing: 3px; box-shadow: 5px 5px 0 var(--vermilion-red);
+}
+.bounty-archives .slam-sound-tag {
+  position: absolute; top: -24px; right: -36px; font-family: var(--font-yuji), serif;
+  font-size: 2rem; font-weight: 900; color: var(--vermilion-red); background: var(--washi-cream);
+  border: 3px solid var(--sumi-black); padding: 2px 10px; transform: rotate(14deg); box-shadow: 4px 4px 0 var(--sumi-black);
+}
+
+@media (max-width: 780px) {
+  .bounty-archives .bounty-grid { grid-template-columns: 1fr; }
+  .bounty-archives .chapter-stamp h1 { font-size: 1.55rem; }
+  .bounty-archives .slam-vertical-tag { display: none; }
+}
