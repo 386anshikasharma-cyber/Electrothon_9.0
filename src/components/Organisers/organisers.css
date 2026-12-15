@@ -1,0 +1,295 @@
+.organizers-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  background: #070d14;
+  color: #f3efe5;
+  padding: clamp(72px, 8.5vw, 124px) 0 clamp(68px, 8vw, 112px);
+}
+
+.organizers-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.organizers-bg-image {
+  object-fit: cover;
+  object-position: center 28%;
+  opacity: 0.95;
+  filter: brightness(0.96) contrast(1.04) saturate(0.96);
+}
+
+.organizers-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      180deg,
+      #08121b 0%,
+      rgba(8, 18, 27, 0.26) 16%,
+      rgba(7, 13, 20, 0.16) 46%,
+      rgba(6, 11, 17, 0.56) 86%,
+      rgba(5, 10, 15, 0.85) 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 30%,
+      transparent 34%,
+      rgba(4, 9, 14, 0.36) 82%,
+      rgba(4, 8, 13, 0.62) 100%
+    );
+}
+
+.organizers-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 24px;
+  margin-bottom: clamp(56px, 7.5vw, 108px);
+}
+
+.organizers-title {
+  margin: 0;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: clamp(42px, 5vw, 80px);
+  line-height: 1.05;
+  letter-spacing: 0.035em;
+  color: #f3efe5;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.72);
+}
+
+.organizers-rows {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(4px, 0.7vw, 10px);
+}
+
+.organizers-marquee {
+  --card-gap: clamp(14px, 1.5vw, 22px);
+  width: 100%;
+  padding: 14px 0;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+.organizers-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: organizers-marquee-left var(--marquee-duration, 65s) linear infinite;
+}
+
+.organizers-track[data-direction="right"] {
+  animation-name: organizers-marquee-right;
+}
+
+.organizers-marquee:hover .organizers-track,
+.organizers-marquee:focus-within .organizers-track {
+  animation-play-state: paused;
+}
+
+.organizers-group {
+  display: flex;
+  gap: var(--card-gap);
+  padding-right: var(--card-gap);
+  flex-shrink: 0;
+}
+
+.organizer-card {
+  width: clamp(202px, 17vw, 248px);
+  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 2px;
+  border: 1px solid rgba(226, 204, 166, 0.5);
+  background:
+    radial-gradient(
+      circle at 52% 28%,
+      rgba(130, 152, 175, 0.2) 0%,
+      rgba(26, 40, 56, 0.26) 44%,
+      transparent 76%
+    ),
+    linear-gradient(
+      155deg,
+      rgba(20, 32, 46, 0.72) 0%,
+      rgba(11, 19, 29, 0.84) 58%,
+      rgba(8, 14, 22, 0.9) 100%
+    );
+  backdrop-filter: blur(11px);
+  -webkit-backdrop-filter: blur(11px);
+  box-shadow:
+    0 0 22px rgba(214, 185, 136, 0.22),
+    0 10px 24px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 0.5px rgba(255, 244, 220, 0.16),
+    inset 0 0 14px rgba(214, 185, 136, 0.09);
+}
+
+.organizer-card-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 11px 10px;
+  border: 1px solid rgba(226, 198, 148, 0.48);
+  box-shadow:
+    0 0 12px rgba(220, 190, 138, 0.14),
+    inset 0 0 10px rgba(220, 190, 138, 0.07);
+}
+
+.organizer-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.organizer-card-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(218, 226, 235, 0.78);
+  white-space: nowrap;
+}
+
+.organizer-card-logo {
+  height: 14px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  opacity: 0.92;
+}
+
+.organizer-card-sep {
+  color: rgba(203, 213, 225, 0.6);
+  line-height: 1;
+}
+
+.organizer-card-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 0.94;
+  overflow: hidden;
+  border: 1px solid rgba(235, 224, 204, 0.36);
+  box-shadow: 0 0 12px rgba(214, 185, 136, 0.1);
+  background: radial-gradient(circle at 50% 35%, #314357 0%, #15212e 68%, #0b121b 100%);
+}
+
+.organizer-card-img {
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.organizer-card-footer {
+  margin-top: 12px;
+  padding-top: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.organizer-card-name {
+  margin: 0;
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: clamp(11.5px, 0.88vw, 13px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.organizer-card-role {
+  font-family: var(--font-geist-sans), Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.78);
+}
+
+@keyframes organizers-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes organizers-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 850px) {
+  .organizers-header {
+    margin-bottom: clamp(44px, 8vw, 68px);
+  }
+
+  .organizers-title {
+    font-size: clamp(32px, 6.5vw, 52px);
+  }
+
+  .organizer-card {
+    width: clamp(178px, 44vw, 212px);
+    padding: 5px;
+  }
+
+  .organizer-card-inner {
+    padding: 8px 9px;
+  }
+}
+
+@media (max-height: 650px) {
+  .organizers-title {
+    font-size: clamp(29px, 4.1vw, 54px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .organizers-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding: 14px 20px;
+  }
+
+  .organizers-track {
+    animation: none;
+  }
+
+  .organizers-group[aria-hidden="true"] {
+    display: none;
+  }
+}
