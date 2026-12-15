@@ -100,6 +100,7 @@
 .shrine-intro-title {
   margin: 0;
   color: #d9d0c2;
+  font-family: var(--font-heading), serif;
   font-size: clamp(22px, 4.4vw, 66px);
   font-weight: 700;
   letter-spacing: clamp(0.08em, 0.25vw, 0.14em);
@@ -262,6 +263,7 @@
 .shrine-zone-heading h3 {
   margin: 0;
   color: #d9d0c2;
+  font-family: var(--font-heading), serif;
   font-size: clamp(18px, 2.2vw, 26px);
   letter-spacing: 0.08em;
 }

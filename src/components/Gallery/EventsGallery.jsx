@@ -206,7 +206,6 @@ export default function EventsGallery() {
             <h2
               id="shrine-title"
               className="shrine-intro-title"
-              style={{ fontFamily: cinzel.style.fontFamily }}
             >
               THE SHRINE OF MEMORIES
             </h2>
@@ -255,7 +254,6 @@ export default function EventsGallery() {
             <h2
               id="shrine-title"
               className="shrine-intro-title"
-              style={{ fontFamily: cinzel.style.fontFamily }}
             >
               THE SHRINE OF MEMORIES
             </h2>
@@ -269,7 +267,7 @@ export default function EventsGallery() {
                 <section className="shrine-zone-block" key={zone.id} aria-label={zone.name}>
                   <div className="shrine-zone-heading">
                     <span className="shrine-hud-code">{zone.code}</span>
-                    <h3 style={{ fontFamily: cinzel.style.fontFamily }}>{zone.name}</h3>
+                    <h3>{zone.name}</h3>
                     <span className="shrine-hud-jp">{zone.jp}</span>
                   </div>
 
