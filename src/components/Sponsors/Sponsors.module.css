@@ -76,6 +76,7 @@
 
 .tierHeading {
   margin: 0 0 20px;
+  text-align: center;
   font-family: var(--font-heading), Georgia, "Times New Roman", serif;
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
   font-weight: 600;
@@ -95,6 +96,15 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
+}
+.centerSpan {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+}
+.centerSpan .card{
+  max-width: 360px;
+  width: 100%;
 }
 
 /* Sponsor Cards — Red-Black Gradient + Yellow/Gold Layout */
@@ -193,6 +203,9 @@
   }
 
   .gridTwo,
+  .centerSpan {
+  grid-column: 1 / -1;
+}
   .gridThree {
     grid-template-columns: 1fr;
   }

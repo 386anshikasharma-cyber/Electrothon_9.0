@@ -3,7 +3,6 @@ import { useEffect, useRef } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
-import Sponsers from '../Sponsors/Sponsors';
 import Atmosphere from "./Atmosphere";
 import MotionLab from "./MotionLab";
 import { makeScope } from "./effects/scope";
@@ -27,18 +26,32 @@ export default function MainPage() {
 
     state.progress = 0;
 
-    try {
-      startShrine(scope, state);
-      startTransition(scope, state);
-      startCourtyard(scope, state);
-    } catch (error) {
-      console.error(
-        "Electrothon renderer initialisation failed",
-        error
-      );
-    }
+    const initEffects = () => {
+      try {
+        startShrine(scope, state);
+        startTransition(scope, state);
+        startCourtyard(scope, state);
+      } catch (error) {
+        console.error(
+          "Electrothon renderer initialisation failed",
+          error
+        );
+      }
+    };
 
-    return () => scope.cleanup();
+    const idleId =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(initEffects, { timeout: 1200 })
+        : window.setTimeout(initEffects, 100);
+
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+      scope.cleanup();
+    };
   }, []);
 
   return (
@@ -56,7 +69,6 @@ export default function MainPage() {
           <Hero />
           <About />
           <MotionLab />
-          <Sponsers />
         </div>
       </main>
     </div>

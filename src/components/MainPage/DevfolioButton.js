@@ -3,14 +3,29 @@ import React from "react";
 
 const Devfolio_Button = () => {
     React.useEffect(() => {
-        const script = document.createElement("script");
-        script.src = "https://apply.devfolio.co/v2/sdk.js";
-        script.async = true;
-        script.defer = true;
-        document.body.appendChild(script);
+        let script;
+        const loadSdk = () => {
+            script = document.createElement("script");
+            script.src = "https://apply.devfolio.co/v2/sdk.js";
+            script.async = true;
+            script.defer = true;
+            document.body.appendChild(script);
+        };
+
+        const idleId =
+            typeof window.requestIdleCallback === "function"
+                ? window.requestIdleCallback(loadSdk, { timeout: 2000 })
+                : window.setTimeout(loadSdk, 1500);
 
         return () => {
-            document.body.removeChild(script);
+            if (typeof window.cancelIdleCallback === "function") {
+                window.cancelIdleCallback(idleId);
+            } else {
+                window.clearTimeout(idleId);
+            }
+            if (script && script.parentNode) {
+                script.parentNode.removeChild(script);
+            }
         };
     }, []);
 

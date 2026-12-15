@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef, useState } from "react";
 import styles from "./Sponsors.module.css";
 
@@ -169,20 +168,25 @@ export default function Sponsers() {
         </div>*/}
 
         <div className={styles.tierBlock}>
-          <PopUp delay={0} threshold={0.15}>
-            {/* <h3 className={styles.tierHeading}>COINSEER SPONSORS</h3> */}
-          </PopUp>
+         {/* <PopUp delay={0} threshold={0.15}>
+            <h3 className={styles.tierHeading}>COINSEER SPONSORS</h3>
+          </PopUp>*/}
 
-          <div className={styles.gridThree}>
-            {coinseerSponsors.map((item, index) => (
-              <PopUp key={item.name} delay={140 + index * 160} threshold={0.15}>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={item.name}
-                  className={styles.card}
-                >
+         <div className={styles.gridThree}>
+  {coinseerSponsors.map((item, index) => (
+    <PopUp
+      key={item.name}
+      className={coinseerSponsors.length === 1 ? styles.centerSpan : ""}
+      delay={140 + index * 160}
+      threshold={0.15}
+    >
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={item.name}
+        className={styles.card}
+      >
                   <img
                     src={item.logo}
                     alt={item.alt || item.name}
