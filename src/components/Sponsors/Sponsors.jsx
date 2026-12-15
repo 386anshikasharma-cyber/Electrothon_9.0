@@ -30,6 +30,7 @@ const coinseerSponsors = [
   {
     name: "Devfolio",
     logo: "/images/sponsors/Devfolio_Logo-White.png",
+    alt: "DEVFOLIO LOGO",
     url: "https://devfolio.co/",
   },
  /* {
@@ -92,7 +93,7 @@ export default function Sponsers() {
           <div className={styles.divider} />
         </PopUp>
 
-       {/* <div className={styles.tierBlock}>
+        {/* <div className={styles.tierBlock}>
           <PopUp delay={180} threshold={0.08}>
             <h3 className={styles.tierHeading}>TITLE SPONSOR</h3>
           </PopUp>
@@ -182,7 +183,7 @@ export default function Sponsers() {
                 >
                   <img
                     src={item.logo}
-                    alt={item.name}
+                    alt={item.alt || item.name}
                     className={styles.logo}
                     onError={hideBrokenLogo}
                   />
