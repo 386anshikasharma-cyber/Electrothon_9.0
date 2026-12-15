@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
+import Sponsers from '../Sponsers/Sponsers';
 import Atmosphere from "./Atmosphere";
 import MotionLab from "./MotionLab";
 import { makeScope } from "./effects/scope";
@@ -55,6 +56,7 @@ export default function MainPage() {
           <Hero />
           <About />
           <MotionLab />
+          <Sponsers />
         </div>
       </main>
     </div>
