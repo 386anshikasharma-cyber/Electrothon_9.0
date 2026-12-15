@@ -1,3 +1,5 @@
+import { publicAsset } from "./publicAsset";
+
 // <optimized-images:start>
 export const OPTIMIZED_GALLERY_IMAGES = [
   {
@@ -196,6 +198,7 @@ export function buildShrineMemories() {
     const layout = PANEL_LAYOUTS[index % PANEL_LAYOUTS.length];
     return {
       ...item,
+      src: publicAsset(item.src),
       index,
       zoneIndex: layout.zoneIndex,
       pos: layout.pos,
