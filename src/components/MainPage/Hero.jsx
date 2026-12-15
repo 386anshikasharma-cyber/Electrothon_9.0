@@ -15,12 +15,12 @@ export default function Hero() {
 
         <h2>Kintsugi of Paragons</h2>
 
-        <div className="devfolio-wrapper">
+        <div className="devfolio-wrapper" style={{ marginTop: "clamp(32px, 5vw, 64px)" }}>
           <Devfolio_Button />
         </div>
       </section>
 
-      <div className="countdown-wrapper">
+      <div className="countdown-wrapper" style={{ marginBottom: "clamp(48px, 9vh, 104px)" }}>
         <Countdown />
       </div>
     </div>

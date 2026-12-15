@@ -15,7 +15,18 @@ const Devfolio_Button = () => {
     }, []);
 
     return (
-        <div className="devfolio-button-wrap">
+        <div
+            className="devfolio-button-wrap"
+            style={{
+                display: "inline-flex",
+                justifyContent: "center",
+                alignItems: "center",
+                width: "266px",
+                height: "44px",
+                overflow: "hidden",
+                borderRadius: "4px",
+            }}
+        >
             <div
                 className="apply-button"
                 data-hackathon-slug="electrothon-9"

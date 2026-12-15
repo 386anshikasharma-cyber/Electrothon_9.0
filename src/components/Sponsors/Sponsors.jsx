@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import styles from "./Sponsers.module.css";
+import styles from "./Sponsors.module.css";
 
 /*const titleSponsor = {
   name: "Google DeepMind",
