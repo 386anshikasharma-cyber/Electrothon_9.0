@@ -1,7 +1,7 @@
 /* THE SHRINE OF MEMORIES — Scoped under .electrothon-journey.
    Palette: Obsidian #100B10, Shrine Crimson #701C2A, Antique Gold #C49A52, Aged Parchment #D9D0C2. */
 
-.electrothon-journey .shrine-gallery {
+.shrine-gallery {
   position: relative;
   z-index: 5;
   width: 100%;
@@ -12,12 +12,12 @@
   isolation: isolate;
 }
 
-.electrothon-journey .shrine-gallery.shrine-gallery--fallback {
+.shrine-gallery.shrine-gallery--fallback {
   height: auto;
 }
 
 /* Seamless atmospheric transition from About Us courtyard (#08121b) into Obsidian Shrine (#100B10) */
-.electrothon-journey .shrine-gallery::before {
+.shrine-gallery::before {
   content: "";
   position: absolute;
   top: calc(-1 * clamp(160px, 26svh, 280px));
@@ -35,7 +35,25 @@
   z-index: 4;
 }
 
-.electrothon-journey .shrine-sticky {
+/* Smooth bottom blend into AssortedPrizes (#141210) */
+.shrine-gallery::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(90px, 14svh, 160px);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(20, 18, 16, 0.72) 62%,
+    #141210 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+.shrine-sticky {
   position: sticky;
   top: 0;
   width: 100%;
@@ -44,19 +62,19 @@
   background: #100b10;
 }
 
-.electrothon-journey .shrine-canvas {
+.shrine-canvas {
   display: block;
   width: 100%;
   height: 100%;
   cursor: default;
 }
 
-.electrothon-journey .shrine-canvas[data-hovered="true"] {
+.shrine-canvas[data-hovered="true"] {
   cursor: pointer;
 }
 
 /* Opening Title Overlay */
-.electrothon-journey .shrine-intro {
+.shrine-intro {
   position: absolute;
   inset: 0;
   z-index: 3;
@@ -70,7 +88,7 @@
   will-change: opacity, transform;
 }
 
-.electrothon-journey .shrine-intro-jp {
+.shrine-intro-jp {
   margin: 0 0 12px;
   color: #c49a52;
   font-size: clamp(14px, 1.5vw, 22px);
@@ -78,7 +96,7 @@
   text-shadow: 0 2px 18px rgba(16, 11, 16, 0.9);
 }
 
-.electrothon-journey .shrine-intro-title {
+.shrine-intro-title {
   margin: 0;
   color: #d9d0c2;
   font-size: clamp(28px, 4.4vw, 66px);
@@ -88,7 +106,7 @@
   text-shadow: 0 6px 32px rgba(16, 11, 16, 0.95);
 }
 
-.electrothon-journey .shrine-intro-rule {
+.shrine-intro-rule {
   width: min(220px, 50vw);
   height: 1px;
   margin-top: 20px;
@@ -97,7 +115,7 @@
 }
 
 /* Restrained Bottom HUD */
-.electrothon-journey .shrine-hud {
+.shrine-hud {
   position: absolute;
   left: clamp(18px, 4vw, 52px);
   bottom: clamp(18px, 3.5vh, 36px);
@@ -109,7 +127,7 @@
   max-width: min(440px, 85vw);
 }
 
-.electrothon-journey .shrine-hud-zone {
+.shrine-hud-zone {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -119,34 +137,34 @@
   text-transform: uppercase;
 }
 
-.electrothon-journey .shrine-hud-code {
+.shrine-hud-code {
   color: #c49a52;
   font-weight: 700;
 }
 
-.electrothon-journey .shrine-hud-sep {
+.shrine-hud-sep {
   color: rgba(196, 154, 82, 0.45);
 }
 
-.electrothon-journey .shrine-hud-name {
+.shrine-hud-name {
   color: #d9d0c2;
   font-weight: 700;
 }
 
-.electrothon-journey .shrine-hud-jp {
+.shrine-hud-jp {
   color: rgba(217, 208, 194, 0.55);
   font-size: 11px;
   letter-spacing: 0.14em;
 }
 
-.electrothon-journey .shrine-hud-track {
+.shrine-hud-track {
   width: min(240px, 55vw);
   height: 2px;
   background: rgba(217, 208, 194, 0.14);
   overflow: hidden;
 }
 
-.electrothon-journey .shrine-hud-fill {
+.shrine-hud-fill {
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #701c2a, #c49a52);
@@ -154,7 +172,7 @@
   transform: scaleX(0);
 }
 
-.electrothon-journey .shrine-hud-hint {
+.shrine-hud-hint {
   margin: 0;
   color: rgba(217, 208, 194, 0.68);
   font-size: 11px;
@@ -162,7 +180,7 @@
 }
 
 /* 2.5D Fallback (Mobile / Reduced Motion / No WebGL) */
-.electrothon-journey .shrine-fallback {
+.shrine-fallback {
   position: relative;
   padding: clamp(56px, 9vh, 96px) clamp(16px, 4vw, 48px) clamp(64px, 10vh, 110px);
   background:
@@ -170,7 +188,7 @@
     linear-gradient(180deg, #100b10 0%, #140c13 55%, #0d080d 100%);
 }
 
-.electrothon-journey .shrine-fallback-header {
+.shrine-fallback-header {
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -178,7 +196,7 @@
   margin-bottom: clamp(40px, 6vh, 72px);
 }
 
-.electrothon-journey .shrine-fallback-zones {
+.shrine-fallback-zones {
   max-width: 1120px;
   margin: 0 auto;
   display: flex;
@@ -186,12 +204,12 @@
   gap: clamp(44px, 7vh, 80px);
 }
 
-.electrothon-journey .shrine-zone-block {
+.shrine-zone-block {
   border-top: 1px solid rgba(196, 154, 82, 0.22);
   padding-top: 24px;
 }
 
-.electrothon-journey .shrine-zone-heading {
+.shrine-zone-heading {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
@@ -199,14 +217,14 @@
   margin-bottom: 22px;
 }
 
-.electrothon-journey .shrine-zone-heading h3 {
+.shrine-zone-heading h3 {
   margin: 0;
   color: #d9d0c2;
   font-size: clamp(18px, 2.2vw, 26px);
   letter-spacing: 0.08em;
 }
 
-.electrothon-journey .shrine-zone-panels {
+.shrine-zone-panels {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(16px, 2.6vw, 32px);
@@ -214,13 +232,13 @@
 }
 
 @media (max-width: 768px) {
-  .electrothon-journey .shrine-zone-panels {
+  .shrine-zone-panels {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 }
 
-.electrothon-journey .shrine-memory-card {
+.shrine-memory-card {
   display: block;
   width: 100%;
   padding: 4px;
@@ -232,40 +250,20 @@
   transition: transform 280ms ease, border-color 280ms ease;
 }
 
-.electrothon-journey .shrine-memory-card:hover {
+.shrine-memory-card:hover {
   transform: translateY(-4px);
   border-color: #c49a52;
 }
 
-.electrothon-journey .shrine-memory-img {
+.shrine-memory-img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 3px;
 }
 
-/* Temporary blank dark next section */
-.electrothon-journey .shrine-next-section {
-  position: relative;
-  z-index: 6;
-  width: 100%;
-  height: 100svh;
-  background: #08121b;
-}
-
-.electrothon-journey .shrine-next-section::before {
-  content: "";
-  position: absolute;
-  top: -140px;
-  left: 0;
-  right: 0;
-  height: 140px;
-  background: linear-gradient(180deg, transparent 0%, rgba(8, 18, 27, 0.72) 60%, #08121b 100%);
-  pointer-events: none;
-}
-
 /* Cinematic Fullscreen Image Viewer */
-.electrothon-journey .shrine-viewer {
+.shrine-viewer {
   position: fixed;
   inset: 0;
   z-index: 80;
@@ -275,7 +273,7 @@
   padding: clamp(16px, 4vw, 48px);
 }
 
-.electrothon-journey .shrine-viewer-backdrop {
+.shrine-viewer-backdrop {
   position: absolute;
   inset: 0;
   background: rgba(16, 11, 16, 0.90);
@@ -337,7 +335,7 @@
   }
 }
 
-.electrothon-journey .shrine-viewer-stage {
+.shrine-viewer-stage {
   position: relative;
   z-index: 1;
   display: flex;
@@ -347,7 +345,7 @@
   max-width: 90vw;
 }
 
-.electrothon-journey .shrine-viewer-frame {
+.shrine-viewer-frame {
   position: relative;
   padding: 8px 14px;
   border: 1px solid rgba(196, 154, 82, 0.58);
@@ -357,7 +355,7 @@
   animation: shrineScrollUnroll 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.electrothon-journey .shrine-viewer-rod {
+.shrine-viewer-rod {
   position: absolute;
   top: -6px;
   bottom: -6px;
@@ -368,17 +366,17 @@
   pointer-events: none;
 }
 
-.electrothon-journey .shrine-viewer-rod--left {
+.shrine-viewer-rod--left {
   left: -3px;
   animation: shrineRodLeft 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.electrothon-journey .shrine-viewer-rod--right {
+.shrine-viewer-rod--right {
   right: -3px;
   animation: shrineRodRight 480ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.electrothon-journey .shrine-viewer-img {
+.shrine-viewer-img {
   display: block;
   max-width: 86vw;
   max-height: 76vh;
@@ -388,13 +386,13 @@
   border-radius: 4px;
 }
 
-.electrothon-journey .shrine-viewer-controls {
+.shrine-viewer-controls {
   display: flex;
   align-items: center;
   gap: 20px;
 }
 
-.electrothon-journey .shrine-viewer-btn {
+.shrine-viewer-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -408,13 +406,13 @@
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
-.electrothon-journey .shrine-viewer-btn:hover {
+.shrine-viewer-btn:hover {
   background: rgba(112, 28, 42, 0.72);
   border-color: #c49a52;
   color: #f6e2be;
 }
 
-.electrothon-journey .shrine-viewer-counter {
+.shrine-viewer-counter {
   color: #c49a52;
   font-size: 12px;
   font-weight: 700;
@@ -422,7 +420,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.electrothon-journey .shrine-viewer-close {
+.shrine-viewer-close {
   position: fixed;
   top: clamp(16px, 3vw, 32px);
   right: clamp(16px, 3vw, 32px);
@@ -440,16 +438,16 @@
   transition: background 180ms ease, border-color 180ms ease;
 }
 
-.electrothon-journey .shrine-viewer-close:hover {
+.shrine-viewer-close:hover {
   background: rgba(112, 28, 42, 0.8);
   border-color: #c49a52;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .electrothon-journey .shrine-memory-card,
-  .electrothon-journey .shrine-viewer-backdrop,
-  .electrothon-journey .shrine-viewer-frame,
-  .electrothon-journey .shrine-viewer-rod {
+  .shrine-memory-card,
+  .shrine-viewer-backdrop,
+  .shrine-viewer-frame,
+  .shrine-viewer-rod {
     animation: none;
     transition: none;
   }

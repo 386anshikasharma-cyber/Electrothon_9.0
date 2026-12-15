@@ -156,13 +156,12 @@ export default function EventsGallery() {
   const activeMemory = viewerIndex !== null ? memories[viewerIndex] : null;
 
   return (
-    <>
-      <section
-        ref={sectionRef}
-        className={`shrine-gallery ${fallbackMode ? "shrine-gallery--fallback" : ""}`}
-        id="events-gallery"
-        aria-labelledby="shrine-title"
-      >
+    <section
+      ref={sectionRef}
+      className={`shrine-gallery ${fallbackMode ? "shrine-gallery--fallback" : ""}`}
+      id="events-gallery"
+      aria-labelledby="shrine-title"
+    >
       {!fallbackMode ? (
         <div className="shrine-sticky" ref={stickyRef}>
           <canvas
@@ -320,10 +319,6 @@ export default function EventsGallery() {
           </div>
         </div>
       )}
-      </section>
-
-      {/* Temporary blank dark section representing the upcoming next section */}
-      <section className="shrine-next-section" aria-hidden="true" />
-    </>
+    </section>
   );
 }

@@ -3,7 +3,7 @@ import { SHRINE_COLORS, SHRINE_ZONES } from "./shrineData";
 import { buildShrineEnvironment } from "./shrineArchitecture";
 
 const CAMERA_START_Z = 6.2;
-const CAMERA_END_Z = -108;
+const CAMERA_END_Z = -97;
 
 export function mountShrineScene({
   canvas,
