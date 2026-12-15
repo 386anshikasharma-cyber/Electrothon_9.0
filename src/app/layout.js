@@ -15,6 +15,9 @@ export const metadata = {
   title: "Electrothon 9.0 | NITH",
   description:
     "Beyond the gates of the forgotten shrine, a new chapter of Electrothon begins. Electrothon 9.0: Kintsugi of Paragons, the annual hackathon by SPEC at NIT Hamirpur.",
+  icons: {
+    icon: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/favicon-spec.png`,
+  },
   keywords: [
     "Electrothon",
     "Electrothon 9.0",
