@@ -361,3 +361,92 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
 /* Grade the courtyard only. The original artwork and ground mist remain intact. */
 .electrothon-journey #aboutArt { filter:brightness(.78) saturate(.80); }
 .electrothon-journey .about-scene .courtyard-haze { background:linear-gradient(180deg,#647e9322,transparent 80%); }
+
+
+
+
+/* =====================================================
+   HERO ATMOSPHERE — FOREST DETAIL REVEAL
+   ===================================================== */
+
+/* Retain the original midnight background. */
+.electrothon-journey .hero {
+  background-color: #102130;
+}
+
+/* Preserve the original vignette and central colour grade. */
+.electrothon-journey .hero .shade {
+  background:
+    linear-gradient(
+      180deg,
+      #02080cb0 0%,
+      transparent 24%,
+      transparent 59%,
+      #03080ca0 100%
+    ),
+    radial-gradient(
+      ellipse at 50% 45%,
+      #07101b42 0%,
+      transparent 55%,
+      #03090d38 100%
+    );
+}
+
+/* Very subtle cool colour grading across the scene. */
+.electrothon-journey .hero .shade::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    rgba(75, 111, 145, 0.13) 0%,
+    rgba(48, 82, 111, 0.07) 42%,
+    transparent 76%
+  );
+}
+
+/* Reveal the existing forest without creating a spotlight. */
+.electrothon-journey .hero .shade::after {
+  content: "";
+  position: absolute;
+  inset: -5%;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse 48% 72% at 16% 55%,
+    rgba(132, 161, 184, 0.23) 0%,
+    rgba(104, 139, 165, 0.15) 30%,
+    rgba(77, 111, 137, 0.075) 54%,
+    rgba(55, 83, 107, 0.025) 70%,
+    transparent 82%
+  );
+
+  opacity: 0.9;
+  animation: heroMoonlight 19s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes heroMoonlight {
+  from { opacity: 0.72; }
+  to   { opacity: 0.96; }
+}
+
+@media (max-width: 850px) {
+  .electrothon-journey .hero .shade::after {
+    background: radial-gradient(
+      ellipse 65% 65% at 12% 48%,
+      rgba(132, 161, 184, 0.15) 0%,
+      rgba(104, 139, 165, 0.08) 42%,
+      transparent 78%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .electrothon-journey .hero .shade::after {
+    animation: none;
+    opacity: 0.85;
+  }
+}
