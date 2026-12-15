@@ -1,0 +1,207 @@
+.section {
+  position: relative;
+  width: 100%;
+  padding: 96px 24px 120px;
+  background: linear-gradient(180deg, #060b16 0%, #091326 50%, #050912 100%);
+  color: #f4efe6;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+/* Scroll Pop Animation */
+.popItem {
+  opacity: 0;
+  transform: translateY(24px) scale(0.95);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
+  will-change: transform, opacity;
+}
+
+.popped {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.title {
+  margin: 0;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f7efe2;
+  text-shadow:
+    0 0 22px rgba(224, 92, 46, 0.35),
+    0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.kanji {
+  display: inline-block;
+  margin-left: 12px;
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  font-size: 0.72em;
+  font-weight: 600;
+  color: #e05c2e;
+  text-shadow: 0 0 18px rgba(224, 92, 46, 0.55);
+  vertical-align: middle;
+}
+
+.divider {
+  width: 120px;
+  height: 2px;
+  margin: 20px auto 0;
+  background: linear-gradient(90deg, transparent, #f3c65f, #e05c2e, transparent);
+  box-shadow: 0 0 14px rgba(243, 198, 95, 0.45);
+}
+
+/* Tier Sections */
+.tierBlock {
+  margin-bottom: 56px;
+}
+
+.tierBlock:last-child {
+  margin-bottom: 0;
+}
+
+.tierHeading {
+  margin: 0 0 20px;
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: #f3c65f;
+  text-shadow: 0 0 14px rgba(243, 198, 95, 0.32);
+}
+
+/* Grids */
+.gridTwo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gridThree {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Sponsor Cards — Red-Black Gradient + Yellow/Gold Layout */
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 180px;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 16px;
+  background: linear-gradient(155deg, rgba(118, 18, 22, 0.88) 0%, rgba(28, 7, 10, 0.95) 55%, rgba(9, 9, 13, 0.98) 100%);
+  border: 1px solid rgba(243, 198, 95, 0.68);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.55),
+    0 0 18px rgba(243, 198, 95, 0.14),
+    inset 0 1px 0 rgba(255, 224, 130, 0.22);
+  text-decoration: none;
+  transition:
+    transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px) scale(1.015);
+  border-color: #ffd466;
+  box-shadow:
+    0 18px 36px rgba(0, 0, 0, 0.65),
+    0 0 24px rgba(243, 198, 95, 0.34),
+    inset 0 1px 0 rgba(255, 232, 163, 0.35);
+}
+
+.titleCard {
+  min-height: 230px;
+  border-color: rgba(255, 212, 102, 0.85);
+  box-shadow:
+    0 14px 34px rgba(0, 0, 0, 0.6),
+    0 0 24px rgba(243, 198, 95, 0.22),
+    inset 0 1px 0 rgba(255, 232, 163, 0.28);
+}
+
+.partnerCard {
+  min-height: 200px;
+}
+
+/* Full-Box Logo Sizing */
+.logo {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 145px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+  transition: transform 0.3s ease;
+}
+
+.titleCard .logo {
+  max-height: 185px;
+}
+
+.partnerCard .logo {
+  max-height: 155px;
+}
+
+.card:hover .logo {
+  transform: scale(1.04);
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .popItem {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card,
+  .logo {
+    transition: none;
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .gridThree {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .section {
+    padding: 76px 18px 96px;
+  }
+
+  .gridTwo,
+  .gridThree {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 160px;
+  }
+
+  .titleCard {
+    min-height: 195px;
+  }
+}
