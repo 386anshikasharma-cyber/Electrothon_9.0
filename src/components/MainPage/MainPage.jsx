@@ -27,18 +27,32 @@ export default function MainPage() {
 
     state.progress = 0;
 
-    try {
-      startShrine(scope, state);
-      startTransition(scope, state);
-      startCourtyard(scope, state);
-    } catch (error) {
-      console.error(
-        "Electrothon renderer initialisation failed",
-        error
-      );
-    }
+    const initEffects = () => {
+      try {
+        startShrine(scope, state);
+        startTransition(scope, state);
+        startCourtyard(scope, state);
+      } catch (error) {
+        console.error(
+          "Electrothon renderer initialisation failed",
+          error
+        );
+      }
+    };
 
-    return () => scope.cleanup();
+    const idleId =
+      typeof window.requestIdleCallback === "function"
+        ? window.requestIdleCallback(initEffects, { timeout: 1200 })
+        : window.setTimeout(initEffects, 100);
+
+    return () => {
+      if (typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      } else {
+        window.clearTimeout(idleId);
+      }
+      scope.cleanup();
+    };
   }, []);
 
   return (
