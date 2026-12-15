@@ -696,9 +696,9 @@ export function buildShrineEnvironment(scene) {
     }
     colorAttr.needsUpdate = true;
 
-    // Fade the pathway out smoothly after passing the final photograph
-    const fadeT = THREE.MathUtils.clamp((scrollProgress - 0.84) / 0.15, 0, 1);
-    const endFade = 1 - fadeT * fadeT * (3 - 2 * fadeT);
+    // Softly dim the pathway as the camera settles at the final sanctuary gate
+    const fadeT = THREE.MathUtils.clamp((scrollProgress - 0.88) / 0.12, 0, 1);
+    const endFade = 1 - fadeT * fadeT * (3 - 2 * fadeT) * 0.65;
 
     pathwayCurve.getPointAt(reveal, sparkPoint);
     cometHalo.position.set(sparkPoint.x, sparkPoint.y + 0.03, sparkPoint.z);
