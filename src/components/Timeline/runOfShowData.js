@@ -18,7 +18,7 @@ export const RUN_OF_SHOW_CHAPTERS = [
     events: [
   {
     "id": "registration",
-    "time": "Coming Soon",
+    "time": "15 December 2026",
     "title": "Registration",
     "venue": "Portal Opens",
     "crest": "scroll",
@@ -31,7 +31,7 @@ export const RUN_OF_SHOW_CHAPTERS = [
   },
   {
     "id": "shortlist",
-    "time": "Coming Soon",
+    "time": "20 February 2027",
     "title": "Shortlist",
     "venue": "Teams Selected",
     "crest": "fan",
