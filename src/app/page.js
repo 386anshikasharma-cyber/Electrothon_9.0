@@ -1,16 +1,17 @@
-"use client";
 import MainPage from "@/components/MainPage/MainPage";
-import EventsGallery from "@/components/Gallery/EventsGallery";
+import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
+import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
 import Sponsors from "@/components/Sponsors/Sponsors";
-import RunOfShow from "@/components/Timeline/RunOfShow";
-//import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
+import Organizers from "@/components/Organisers/Organisers";
 
-
-
-export default function Home() { return <>
-<MainPage />
-<EventsGallery />
-<Sponsors />
-<RunOfShow />
-</>; 
+export default function Home() {
+  return (
+    <>
+      <MainPage />
+      <EventsGalleryLoader />
+      <RunOfShowLoader />
+      <Sponsors />
+      <Organizers />
+    </>
+  );
 }
