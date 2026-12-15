@@ -21,6 +21,7 @@ export default function EventsGallery() {
   const memories = useMemo(() => buildShrineMemories(), []);
 
   const [fallbackMode, setFallbackMode] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
   const [activeZoneIndex, setActiveZoneIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(-1);
   const [viewerIndex, setViewerIndex] = useState(null);
@@ -76,7 +77,7 @@ export default function EventsGallery() {
     };
   }, [viewerIndex, closeViewer, stepViewer]);
 
-  // Mount Three.js 3D Shrine on capable desktop viewports; fall back cleanly on mobile/reduced-motion/no-WebGL
+  // Mount Three.js 3D Shrine on all devices; only fall back if WebGL is unavailable or context is lost
   useEffect(() => {
     const section = sectionRef.current;
     const sticky = stickyRef.current;
@@ -84,12 +85,6 @@ export default function EventsGallery() {
     if (!section || !sticky || !canvas) return;
 
     const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const mobileQuery = window.matchMedia("(max-width: 768px)");
-
-    if (reduceQuery.matches || mobileQuery.matches) {
-      const id = window.requestAnimationFrame(() => setFallbackMode(true));
-      return () => window.cancelAnimationFrame(id);
-    }
 
     const getScrollProgress = () => {
       const rect = section.getBoundingClientRect();
@@ -104,51 +99,83 @@ export default function EventsGallery() {
         // Intro title is visible at the opening threshold (0..0.09) and fades smoothly into Zone 01.
         const introOpacity = p < 0.03 ? 1 : Math.max(0, 1 - (p - 0.03) / 0.075);
         introRef.current.style.opacity = introOpacity.toFixed(3);
-        introRef.current.style.transform = `translate3d(0, ${(-p * 120).toFixed(1)}px, 0)`;
+        introRef.current.style.transform = reduceQuery.matches
+          ? "translate3d(0, 0, 0)"
+          : `translate3d(0, ${(-p * 120).toFixed(1)}px, 0)`;
         introRef.current.style.pointerEvents = introOpacity > 0.05 ? "auto" : "none";
       }
       return p;
     };
 
-    const ctrl = mountShrineScene({
-      canvas,
-      memories,
-      getScrollProgress,
-      onZoneChange: (zoneIdx) => setActiveZoneIndex(zoneIdx),
-      onHoverChange: (idx) => setHoveredIndex(idx),
-      onSelectMemory: (idx) => openViewer(idx),
-      onContextLost: () => setFallbackMode(true),
-    });
+    let ctrl = null;
+    let disposed = false;
 
-    if (!ctrl) {
-      const id = window.requestAnimationFrame(() => setFallbackMode(true));
-      return () => window.cancelAnimationFrame(id);
-    }
+    const onReduceChange = () => {
+      ctrl?.setReducedMotion(reduceQuery.matches);
+    };
+    reduceQuery.addEventListener("change", onReduceChange);
 
-    shrineCtrlRef.current = ctrl;
-
-    const io = new IntersectionObserver(
+    const activeIo = new IntersectionObserver(
       (entries) => {
-        ctrl.setActive(Boolean(entries[0]?.isIntersecting));
+        ctrl?.setActive(Boolean(entries[0]?.isIntersecting));
       },
       { rootMargin: "200px 0px" }
     );
-    io.observe(section);
 
-    const onEnvChange = () => {
-      if (reduceQuery.matches || mobileQuery.matches) {
-        setFallbackMode(true);
+    const initScene = () => {
+      if (ctrl || disposed) return;
+      ctrl = mountShrineScene({
+        canvas,
+        memories,
+        initialReducedMotion: reduceQuery.matches,
+        getScrollProgress,
+        onZoneChange: (zoneIdx) => setActiveZoneIndex(zoneIdx),
+        onHoverChange: (idx) => setHoveredIndex(idx),
+        onSelectMemory: (idx) => openViewer(idx),
+        onEssentialReady: () => {
+          if (!disposed) setSceneReady(true);
+        },
+        onContextLost: () => {
+          if (process.env.NODE_ENV === "development") {
+            console.warn("Shrine of Memories: WebGL context lost; switching to accessible fallback.");
+          }
+          setFallbackMode(true);
+        },
+      });
+
+      if (!ctrl) {
+        if (process.env.NODE_ENV === "development") {
+          console.warn("Shrine of Memories: WebGL unavailable; activating accessible fallback.");
+        }
+        window.requestAnimationFrame(() => {
+          if (!disposed) setFallbackMode(true);
+        });
+        return;
       }
+
+      shrineCtrlRef.current = ctrl;
+      activeIo.observe(section);
     };
-    reduceQuery.addEventListener("change", onEnvChange);
-    mobileQuery.addEventListener("change", onEnvChange);
+
+    // Defer Three.js initialization and GLB network fetches until the user approaches the gallery
+    const preloadIo = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          preloadIo.disconnect();
+          initScene();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    preloadIo.observe(section);
 
     return () => {
-      io.disconnect();
-      reduceQuery.removeEventListener("change", onEnvChange);
-      mobileQuery.removeEventListener("change", onEnvChange);
+      disposed = true;
+      preloadIo.disconnect();
+      activeIo.disconnect();
+      reduceQuery.removeEventListener("change", onReduceChange);
       shrineCtrlRef.current = null;
-      ctrl.dispose();
+      ctrl?.dispose();
     };
   }, [memories, openViewer]);
 
@@ -185,6 +212,16 @@ export default function EventsGallery() {
             </h2>
             <div className="shrine-intro-rule" aria-hidden="true" />
           </header>
+
+          {/* Subtle Loading State until essential entrance models finish */}
+          <div
+            className={`shrine-loading ${sceneReady ? "shrine-loading--ready" : ""}`}
+            aria-hidden={sceneReady}
+            style={{ fontFamily: lato.style.fontFamily }}
+          >
+            <span className="shrine-loading-dot" />
+            <span>Awakening the shrine...</span>
+          </div>
 
           {/* Restrained Zone & Progress HUD */}
           <div className="shrine-hud" aria-live="polite">

@@ -1,6 +1,7 @@
 import MainPage from "@/components/MainPage/MainPage";
 import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
-import RunOfShowLoader from "@/components/RunOfShow/RunOfShowLoader";
+import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
+import Sponsors from "@/components/Sponsors/Sponsors";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <MainPage />
       <EventsGalleryLoader />
       <RunOfShowLoader />
+      <Sponsors />
     </>
   );
 }
