@@ -1,0 +1,1831 @@
+/* Run of Show — Understated Moonlit Ink & Samurai Aesthetic
+   Iteration 4: Compact vertical spacing (100-130px desktop / 60-80px mobile), 4-stage milestone/stream/card sync,
+   connecting horizontal brush strokes, layered environmental parallax, cinematic chapter wipes, and scroll-velocity response. */
+
+.electrothon-journey.run-of-show {
+  --ros-bg: #060d14;
+  --ros-surface: #101d28;
+  --ros-surface-2: #142431;
+  --ros-surface-hover: #192d3b;
+  --ros-primary: #ece9e0;
+  --ros-secondary: #a9b5bd;
+  --ros-muted: #8298a8;
+  --ros-stream-inactive: #344753;
+  --ros-stream-active: #8ca5b4;
+  --ros-stream-tip: #bdcdd3;
+  --ros-gold: #c8aa7b;
+  --ros-vermilion: #a44335;
+
+  --ros-display-font: "Japan Ramen Local", "Japan Ramen", var(--font-yuji), serif;
+  --ros-title-font: var(--font-shippori-b1), var(--font-noto-jp), Georgia, serif;
+  --ros-body-font: var(--font-space-grotesk), Arial, sans-serif;
+  --ros-jp-font: var(--font-noto-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+  position: relative;
+  z-index: 6;
+  width: 100%;
+  background:
+    radial-gradient(ellipse 88% 42% at 50% 0%, rgba(16, 29, 40, 0.32) 0%, transparent 65%),
+    linear-gradient(
+      180deg,
+      #060d14 0%,
+      #071019 25%,
+      #09141d 55%,
+      #071119 80%,
+      #060d14 100%
+    );
+  color: var(--ros-primary);
+  font-family: var(--ros-body-font);
+  overflow-x: clip;
+  isolation: isolate;
+  padding-bottom: clamp(44px, 6vh, 72px);
+}
+
+.electrothon-journey .ros-mist-bridge {
+  position: relative;
+  width: 100%;
+  height: clamp(72px, 10vh, 112px);
+  margin-top: calc(-1 * clamp(42px, 6vh, 72px));
+  pointer-events: none;
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 68% 70% at 50% 82%, rgba(20, 36, 49, 0.24) 0%, transparent 72%),
+    linear-gradient(
+      180deg,
+      rgba(6, 13, 20, 0) 0%,
+      rgba(6, 13, 20, 0.74) 48%,
+      #060d14 100%
+    );
+}
+
+/* =====================================================
+   SECTION ENTRANCE — SUMI-E SILHOUETTES & BRUSH DISPLAY
+   ===================================================== */
+
+.electrothon-journey .ros-entrance {
+  position: relative;
+  padding: clamp(14px, 2.2vh, 26px) clamp(20px, 4vw, 64px) clamp(10px, 1.8vh, 20px);
+  text-align: center;
+  overflow: hidden;
+  --ros-entrance: 0;
+}
+
+.electrothon-journey .ros-entrance-mountains {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(190px, 28vh, 300px);
+  pointer-events: none;
+  z-index: 0;
+  opacity: calc(0.2 + var(--ros-entrance, 0) * 0.72);
+  will-change: transform, opacity;
+}
+
+.electrothon-journey .ros-entrance-mtn-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.electrothon-journey .ros-entrance-mist {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 56% 42% at 50% 56%, rgba(16, 29, 40, 0.28) 0%, transparent 72%),
+    linear-gradient(180deg, transparent 58%, #060d14 100%);
+}
+
+.electrothon-journey .ros-header-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.electrothon-journey .ros-eyebrow {
+  margin: 0 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ros-gold);
+  font-family: var(--ros-body-font);
+  font-size: clamp(10px, 0.9vw, 12px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-eyebrow-jp {
+  font-family: var(--ros-jp-font);
+  letter-spacing: 0.18em;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-eyebrow {
+  opacity: 0.9;
+  transform: translate3d(0, 0, 0);
+}
+
+.electrothon-journey .ros-title-lockup {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 22px);
+}
+
+.electrothon-journey .ros-title {
+  margin: 0;
+  color: var(--ros-primary);
+  font-family: var(--ros-display-font);
+  font-size: clamp(40px, 6.2vw, 96px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgba(3, 8, 12, 0.8);
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.2;
+  transition:
+    clip-path 840ms cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+    opacity 520ms ease 100ms;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-title {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+.electrothon-journey .ros-hanko-seal {
+  width: clamp(38px, 3.8vw, 52px);
+  height: clamp(38px, 3.8vw, 52px);
+  margin-bottom: clamp(4px, 0.6vw, 10px);
+  flex-shrink: 0;
+  opacity: 0;
+  transform: scale(1.32) rotate(-14deg);
+  transition:
+    opacity 340ms ease 440ms,
+    transform 400ms cubic-bezier(0.22, 1, 0.36, 1) 440ms;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-hanko-seal {
+  opacity: 0.94;
+  transform: scale(1) rotate(-4deg);
+}
+
+.electrothon-journey .ros-jp-subtitle {
+  margin: 10px 0 6px;
+  color: rgba(200, 170, 123, 0.88);
+  font-family: var(--ros-jp-font);
+  font-size: clamp(16px, 1.5vw, 22px);
+  font-weight: 500;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 600ms ease 260ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-jp-subtitle {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.electrothon-journey .ros-dry-brush {
+  width: min(64%, 220px);
+  height: 14px;
+  margin: 2px 0 8px;
+  opacity: 0;
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  transition:
+    opacity 540ms ease 320ms,
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1) 320ms;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-dry-brush {
+  opacity: 0.85;
+  transform: scaleX(1);
+}
+
+.electrothon-journey .ros-lead {
+  margin: 0;
+  max-width: 520px;
+  color: var(--ros-secondary);
+  font-family: var(--ros-body-font);
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  line-height: 1.55;
+  letter-spacing: 0.015em;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 600ms ease 360ms,
+    transform 600ms cubic-bezier(0.22, 1, 0.36, 1) 360ms;
+}
+
+.electrothon-journey .ros-entrance[data-revealed="true"] .ros-lead {
+  opacity: 0.92;
+  transform: translate3d(0, 0, 0);
+}
+
+/* =====================================================
+   STAGE & MINIMAL JAPANESE CHAPTER BOOKMARK NAVIGATION
+   ===================================================== */
+
+.electrothon-journey .ros-stage {
+  position: relative;
+  width: 100%;
+}
+
+.electrothon-journey .ros-day-nav {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  width: 100%;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  padding: 10px 14px 14px;
+  margin-bottom: 4px;
+  background: linear-gradient(180deg, #060d14 0%, #060d14 78%, rgba(6, 13, 20, 0) 100%);
+}
+
+.electrothon-journey .ros-day-nav-rail {
+  position: relative;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 34px);
+  padding: 6px 14px 8px;
+}
+
+.electrothon-journey .ros-day-thread {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 13px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(130, 152, 168, 0.34) 15%,
+    rgba(130, 152, 168, 0.34) 85%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.electrothon-journey .ros-day-bookmark {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  padding: 2px 8px 6px;
+  border: none;
+  background: transparent;
+  color: var(--ros-secondary);
+  text-align: center;
+  transition: color 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-bookmark-node {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #060d14;
+}
+
+.electrothon-journey .ros-bookmark-diamond {
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(140, 165, 180, 0.45);
+  background: #0a151d;
+  transform: rotate(45deg);
+  transition:
+    background 240ms ease,
+    border-color 240ms ease,
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-day-bookmark[data-active="true"] .ros-bookmark-diamond {
+  background: var(--ros-vermilion);
+  border-color: var(--ros-primary);
+  transform: rotate(45deg) scale(1.22);
+}
+
+.electrothon-journey .ros-bookmark-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.electrothon-journey .ros-vermilion-brush {
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  bottom: -5px;
+  width: calc(100% + 16px);
+  height: 9px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.electrothon-journey .ros-bookmark-top {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.electrothon-journey .ros-day-num {
+  font-family: var(--ros-body-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: inherit;
+}
+
+.electrothon-journey .ros-day-kanji {
+  font-family: var(--ros-jp-font);
+  font-size: 10px;
+  color: var(--ros-muted);
+}
+
+.electrothon-journey .ros-day-name {
+  font-family: var(--ros-title-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(169, 181, 189, 0.78);
+  transition: color 220ms ease;
+}
+
+.electrothon-journey .ros-day-date {
+  font-family: var(--ros-body-font);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ros-muted);
+  opacity: 0.88;
+}
+
+.electrothon-journey .ros-day-bookmark[data-active="true"] {
+  color: var(--ros-primary);
+}
+
+.electrothon-journey .ros-day-bookmark[data-active="true"] .ros-day-kanji,
+.electrothon-journey .ros-day-bookmark[data-active="true"] .ros-day-name {
+  color: var(--ros-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .electrothon-journey .ros-day-bookmark:hover {
+    color: var(--ros-primary);
+  }
+
+  .electrothon-journey .ros-day-bookmark:hover .ros-bookmark-diamond {
+    border-color: var(--ros-stream-tip);
+  }
+}
+
+@media (min-width: 1280px) {
+  .electrothon-journey .ros-day-nav {
+    position: sticky;
+    top: 34px;
+    justify-content: flex-end;
+    padding: 0 clamp(22px, 2.6vw, 44px) 0 16px;
+    height: 0;
+    overflow: visible;
+    margin-bottom: 0;
+    background: transparent;
+  }
+
+  .electrothon-journey .ros-day-nav-rail {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 8px 4px;
+  }
+
+  .electrothon-journey .ros-day-thread {
+    left: 14px;
+    right: auto;
+    top: 18px;
+    bottom: 22px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      180deg,
+      rgba(130, 152, 168, 0.08) 0%,
+      rgba(130, 152, 168, 0.34) 20%,
+      rgba(130, 152, 168, 0.34) 80%,
+      rgba(130, 152, 168, 0.08) 100%
+    );
+  }
+
+  .electrothon-journey .ros-day-bookmark {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 12px;
+    padding: 4px 6px 4px 4px;
+    min-height: 44px;
+  }
+
+  .electrothon-journey .ros-bookmark-node {
+    margin-top: 3px;
+  }
+
+  .electrothon-journey .ros-bookmark-body {
+    align-items: flex-start;
+  }
+
+  .electrothon-journey .ros-vermilion-brush {
+    left: -6px;
+    right: -10px;
+    top: 15px;
+    bottom: auto;
+    width: calc(100% + 16px);
+    height: 8px;
+  }
+
+  .electrothon-journey .ros-day-name {
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  .electrothon-journey .ros-day-bookmark[data-active="true"] {
+    transform: translate3d(-4px, 0, 0);
+  }
+
+  .electrothon-journey .ros-day-bookmark[data-active="true"] .ros-day-name {
+    color: var(--ros-gold);
+  }
+}
+
+/* =====================================================
+   ENVIRONMENTAL MOTION — MAPLE LEAVES & INK MIST
+   ===================================================== */
+
+.electrothon-journey .ros-maple-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.electrothon-journey .ros-maple-vel-layer {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-maple-leaf {
+  position: absolute;
+  left: var(--ml-x);
+  top: var(--ml-y);
+  width: var(--ml-size);
+  height: var(--ml-size);
+  color: rgba(164, 67, 53, 0.56);
+  opacity: 0;
+  animation: rosMapleDrift var(--ml-dur, 16s) ease-in-out var(--ml-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.electrothon-journey .ros-maple-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes rosMapleDrift {
+  0% {
+    transform: translate3d(0, -28px, 0) scale(var(--ml-scale, 1)) rotate(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: var(--ml-alpha, 0.42);
+  }
+  55% {
+    transform: translate3d(var(--ml-dx, 36px), calc(var(--ml-dy, 100px) * 0.55), 0)
+      scale(var(--ml-scale, 1))
+      rotate(calc(var(--ml-rot, 90deg) * 0.6));
+    opacity: var(--ml-alpha, 0.42);
+  }
+  84% {
+    opacity: calc(var(--ml-alpha, 0.42) * 0.72);
+  }
+  100% {
+    transform: translate3d(calc(var(--ml-dx, 36px) * -0.4), var(--ml-dy, 100px), 0)
+      scale(var(--ml-scale, 1))
+      rotate(var(--ml-rot, 90deg));
+    opacity: 0;
+  }
+}
+
+/* Soft Japanese ink mist near the lower portion of the landscape */
+.electrothon-journey .ros-low-mist-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(220px, 34vh, 360px);
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.electrothon-journey .ros-low-mist {
+  position: absolute;
+  inset: 0 -18%;
+  will-change: transform;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-low-mist::before,
+.electrothon-journey .ros-low-mist::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 36% 62% at 24% 68%, rgba(130, 152, 168, 0.085) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 58% at 72% 74%, rgba(140, 165, 180, 0.075) 0%, transparent 74%);
+  animation: rosMistGlide 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.electrothon-journey .ros-low-mist::after {
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+  opacity: 0.75;
+}
+
+@keyframes rosMistGlide {
+  from {
+    transform: translate3d(-6%, 0, 0);
+  }
+  to {
+    transform: translate3d(6%, -8px, 0);
+  }
+}
+
+.electrothon-journey.run-of-show[data-in-view="false"] .ros-maple-leaf,
+.electrothon-journey.run-of-show[data-in-view="false"] .ros-ember,
+.electrothon-journey.run-of-show[data-in-view="false"] .ros-low-mist::before,
+.electrothon-journey.run-of-show[data-in-view="false"] .ros-low-mist::after,
+.electrothon-journey.run-of-show[data-in-view="false"] .ros-path-active {
+  animation-play-state: paused;
+}
+
+/* =====================================================
+   TIMELINE CANVAS & MOONLIT FLOWING INK STREAM
+   ===================================================== */
+
+.electrothon-journey .ros-timeline-canvas {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.6vh, 18px) clamp(18px, 3vw, 44px) clamp(24px, 4vh, 48px);
+}
+
+.electrothon-journey .ros-stream-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+.electrothon-journey .ros-path-inactive {
+  fill: none;
+  stroke: var(--ros-stream-inactive);
+  stroke-opacity: 0.68;
+  stroke-width: 1.55;
+  stroke-linecap: round;
+}
+
+.electrothon-journey .ros-path-active {
+  fill: none;
+  stroke: url(#rosMoonInkStroke);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: rosStreamWater 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes rosStreamWater {
+  from {
+    stroke-opacity: 0.84;
+  }
+  to {
+    stroke-opacity: 1;
+  }
+}
+
+/* Gradually fading liquid trail behind the tip (subtle variation in width) */
+.electrothon-journey .ros-path-trail {
+  fill: none;
+  stroke: url(#rosMoonTrail);
+  stroke-width: 2.55;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* Traveling highlight near leading edge */
+.electrothon-journey .ros-path-ripple {
+  fill: none;
+  stroke: url(#rosMoonRipple);
+  stroke-width: 1.45;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.electrothon-journey .ros-stream-tip {
+  transition: opacity 140ms ease;
+}
+
+.electrothon-journey .ros-tip-ink {
+  fill: var(--ros-stream-tip);
+}
+
+/* =====================================================
+   THREE CONTINUOUS CHAPTER ENVIRONMENTS & TRANSITIONS
+   ===================================================== */
+
+@keyframes rosChapterSwitch {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.electrothon-journey .ros-chapter-active {
+  animation: rosChapterSwitch 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.electrothon-journey .ros-chapter {
+  position: relative;
+  padding-top: clamp(18px, 2.4vh, 28px);
+  padding-bottom: clamp(20px, 2.8vh, 32px);
+  --ch-reveal: 0.3;
+}
+
+.electrothon-journey .ros-chapter-backdrop {
+  position: absolute;
+  inset: -24px auto -24px 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+  opacity: calc(0.2 + var(--ch-reveal, 0.3) * 0.8);
+  transition: opacity 760ms ease;
+}
+
+.electrothon-journey .ros-chapter-art-wrap {
+  position: absolute;
+  inset: -24px 0;
+  /* Overscan accommodates the existing vertical parallax without exposing edges. */
+  will-change: transform;
+  mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.electrothon-journey .ros-chapter-art {
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.35;
+  filter: saturate(0.84) contrast(1.06);
+}
+
+.electrothon-journey .ros-chapter-1 .ros-chapter-art {
+  opacity: 0.38;
+}
+
+.electrothon-journey .ros-chapter-2 .ros-chapter-art {
+  opacity: 0.35;
+}
+
+.electrothon-journey .ros-chapter-3 .ros-chapter-art {
+  opacity: 0.3;
+  filter: saturate(0.78) brightness(0.9) contrast(1.08);
+}
+
+.electrothon-journey .ros-chapter-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(6, 13, 20, 0.34) 0%, rgba(6, 13, 20, 0.86) 85%),
+    linear-gradient(180deg, #060d14 0%, transparent 18%, transparent 82%, #060d14 100%);
+}
+
+.electrothon-journey .ros-chapter-3 .ros-chapter-veil {
+  background:
+    radial-gradient(ellipse 56% 42% at 62% 28%, rgba(200, 170, 123, 0.06) 0%, transparent 68%),
+    radial-gradient(ellipse 72% 62% at 50% 50%, rgba(6, 13, 20, 0.32) 0%, rgba(6, 13, 20, 0.86) 86%),
+    linear-gradient(180deg, #060d14 0%, transparent 18%, transparent 82%, #060d14 100%);
+}
+
+/* Mist sweep across chapter entrance */
+.electrothon-journey .ros-chapter-mist-sweep {
+  position: absolute;
+  top: 0;
+  left: -15%;
+  right: -15%;
+  height: clamp(140px, 24vh, 240px);
+  background: radial-gradient(ellipse 55% 65% at 50% 45%, rgba(140, 165, 180, 0.12) 0%, transparent 72%);
+  opacity: 0;
+  transform: translate3d(-12%, 0, 0);
+  transition:
+    opacity 850ms ease,
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.electrothon-journey .ros-chapter[data-ch-revealed="true"] .ros-chapter-mist-sweep {
+  opacity: 0.72;
+  transform: translate3d(6%, 0, 0);
+}
+
+.electrothon-journey .ros-scene-props-wrap {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+
+.electrothon-journey .ros-scene-props {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.electrothon-journey .ros-prop {
+  position: absolute;
+  opacity: 0.7;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+.electrothon-journey .ros-prop-rooftops {
+  left: 3%;
+  top: 44%;
+  width: clamp(210px, 24vw, 340px);
+  opacity: 0.52;
+}
+
+.electrothon-journey .ros-prop-samurai-travel {
+  right: 7%;
+  bottom: 9%;
+  width: clamp(135px, 15vw, 205px);
+  opacity: 0.7;
+}
+
+.electrothon-journey .ros-prop-moon {
+  left: 6%;
+  top: 6%;
+  width: clamp(220px, 24vw, 350px);
+  opacity: 0.6;
+}
+
+.electrothon-journey .ros-prop-pagoda {
+  right: 4%;
+  top: 28%;
+  width: clamp(190px, 22vw, 310px);
+  opacity: 0.6;
+}
+
+.electrothon-journey .ros-prop-lantern-left {
+  left: 7%;
+  bottom: 14%;
+  width: clamp(68px, 7.5vw, 102px);
+  opacity: 0.7;
+}
+
+.electrothon-journey .ros-prop-lantern-right {
+  right: 11%;
+  bottom: 8%;
+  width: clamp(60px, 6.5vw, 90px);
+  opacity: 0.64;
+}
+
+.electrothon-journey .ros-prop-sunrise-castle {
+  left: 4%;
+  top: 8%;
+  width: clamp(260px, 34vw, 470px);
+  opacity: 0.56;
+  mask-image: radial-gradient(ellipse 68% 72% at 48% 48%, #000 42%, transparent 94%);
+}
+
+.electrothon-journey .ros-prop-samurai-summit {
+  right: 6%;
+  bottom: 8%;
+  width: clamp(145px, 17vw, 225px);
+  opacity: 0.7;
+}
+
+.electrothon-journey .ros-ember-field {
+  position: absolute;
+  inset: 0;
+}
+
+.electrothon-journey .ros-ember {
+  position: absolute;
+  left: var(--em-x);
+  top: var(--em-y);
+  width: var(--em-size);
+  height: var(--em-size);
+  border-radius: 50%;
+  background: radial-gradient(circle, #bdcdd3 0%, #8ca5b4 62%, transparent 100%);
+  opacity: 0;
+  animation: rosEmberRise var(--em-dur, 7.6s) ease-in-out var(--em-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes rosEmberRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.7);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.5;
+  }
+  75% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translate3d(var(--em-drift, 16px), -50px, 0) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Cinematic Chapter Heading Wipe (700-900ms overlapping sequence) */
+.electrothon-journey .ros-chapter-header {
+  position: relative;
+  z-index: 9;
+  max-width: 480px;
+  margin: 0 auto clamp(16px, 2.2vh, 24px);
+  padding: 8px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: radial-gradient(ellipse at 50% 50%, rgba(6, 13, 20, 0.84) 45%, rgba(6, 13, 20, 0) 100%);
+}
+
+.electrothon-journey .ros-chapter-tag {
+  display: inline-block;
+  color: var(--ros-gold);
+  font-family: var(--ros-body-font);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 0ms,
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) 0ms;
+}
+
+.electrothon-journey .ros-chapter-title {
+  margin: 0;
+  color: var(--ros-primary);
+  font-family: var(--ros-display-font);
+  font-size: clamp(26px, 2.9vw, 40px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0.25;
+  transition:
+    clip-path 820ms cubic-bezier(0.16, 1, 0.3, 1) 90ms,
+    opacity 540ms ease 90ms;
+}
+
+.electrothon-journey .ros-chapter-jp {
+  margin: 6px 0 6px;
+  color: rgba(200, 170, 123, 0.82);
+  font-family: var(--ros-jp-font);
+  font-size: 13px;
+  letter-spacing: 0.24em;
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition:
+    opacity 700ms ease 210ms,
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1) 210ms;
+}
+
+.electrothon-journey .ros-chapter-brush {
+  width: 132px;
+  height: 10px;
+  opacity: 0;
+  transform: scaleX(0.3);
+  transform-origin: left center;
+  transition:
+    opacity 680ms ease 260ms,
+    transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 260ms;
+}
+
+.electrothon-journey .ros-chapter[data-ch-revealed="true"] .ros-chapter-tag {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.electrothon-journey .ros-chapter[data-ch-revealed="true"] .ros-chapter-title {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+}
+
+.electrothon-journey .ros-chapter[data-ch-revealed="true"] .ros-chapter-jp {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.electrothon-journey .ros-chapter[data-ch-revealed="true"] .ros-chapter-brush {
+  opacity: 0.68;
+  transform: scaleX(1);
+}
+
+/* =====================================================
+   COMPACT VERTICAL SPACING & 4-STAGE SYNC MILESTONES
+   ===================================================== */
+
+.electrothon-journey .ros-events-list {
+  position: relative;
+  z-index: 10;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(56px, 4.8vw, 72px);
+}
+
+.electrothon-journey .ros-milestone {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+  align-items: center;
+  transform: translate3d(0, var(--ros-offset-y, 0px), 0);
+}
+
+.electrothon-journey .ros-milestone:nth-child(4n + 1) .ros-milestone-anchor {
+  transform: translate3d(-20px, 0, 0);
+}
+
+.electrothon-journey .ros-milestone:nth-child(4n + 2) .ros-milestone-anchor {
+  transform: translate3d(22px, 0, 0);
+}
+
+.electrothon-journey .ros-milestone:nth-child(4n + 3) .ros-milestone-anchor {
+  transform: translate3d(-16px, 0, 0);
+}
+
+.electrothon-journey .ros-milestone:nth-child(4n + 4) .ros-milestone-anchor {
+  transform: translate3d(18px, 0, 0);
+}
+
+.electrothon-journey .ros-milestone-anchor {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 12;
+  color: rgba(130, 152, 168, 0.72);
+  transition: color 280ms ease;
+}
+
+/* Ink ripple expanding outward when liquid stream contacts milestone */
+.electrothon-journey .ros-milestone-ripple {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--ros-stream-active);
+  opacity: 0;
+  transform: scale(0.75);
+  pointer-events: none;
+}
+
+.electrothon-journey .ros-milestone[data-contacted="true"] .ros-milestone-ripple {
+  animation: rosContactRipple 620ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes rosContactRipple {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.78);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.68);
+  }
+}
+
+.electrothon-journey .ros-enso-ring {
+  position: absolute;
+  inset: -4px;
+  width: 62px;
+  height: 62px;
+  pointer-events: none;
+  color: rgba(52, 71, 83, 0.68);
+  transform: rotate(-18deg);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1), color 280ms ease;
+}
+
+.electrothon-journey .ros-enso-base {
+  opacity: 0.56;
+}
+
+.electrothon-journey .ros-enso-active {
+  color: var(--ros-stream-active);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+.electrothon-journey .ros-milestone-core {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0a151d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 280ms ease;
+}
+
+.electrothon-journey .ros-kamon-glyph {
+  width: 26px;
+  height: 26px;
+  display: block;
+  transform: scale(0.85);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-kamon-glyph path,
+.electrothon-journey .ros-kamon-glyph rect,
+.electrothon-journey .ros-kamon-glyph circle,
+.electrothon-journey .ros-kamon-glyph ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0.42;
+  opacity: 0.64;
+  transition:
+    stroke-dashoffset 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease;
+}
+
+/* Stage 1: Approach */
+.electrothon-journey .ros-milestone[data-stage="approach"] .ros-milestone-anchor {
+  color: var(--ros-secondary);
+}
+
+.electrothon-journey .ros-milestone[data-stage="approach"] .ros-enso-active {
+  stroke-dashoffset: 0.46;
+  opacity: 0.72;
+}
+
+/* Stage 2: Contact & Stage 4: Settled */
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-milestone-anchor,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-milestone-anchor {
+  color: var(--ros-primary);
+}
+
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-milestone-core,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-milestone-core {
+  background: #101d28;
+}
+
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-enso-active,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-enso-active {
+  stroke-dashoffset: 0;
+  color: var(--ros-stream-tip);
+  opacity: 0.92;
+}
+
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-enso-active {
+  color: var(--ros-stream-active);
+  opacity: 0.8;
+}
+
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-kamon-glyph,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-kamon-glyph {
+  transform: scale(1);
+}
+
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-kamon-glyph path,
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-kamon-glyph rect,
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-kamon-glyph circle,
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-kamon-glyph ellipse,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-kamon-glyph path,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-kamon-glyph rect,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-kamon-glyph circle,
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-kamon-glyph ellipse {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+/* =====================================================
+   SUBTLE HORIZONTAL CONNECTING BRUSH STROKES
+   ===================================================== */
+
+.electrothon-journey .ros-connector-wrap {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  width: clamp(18px, 2.2vw, 30px);
+  height: 8px;
+  pointer-events: none;
+  z-index: 8;
+  color: var(--ros-stream-active);
+  opacity: 0;
+  transform: scaleX(0);
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 40ms,
+    opacity 460ms ease 40ms;
+}
+
+.electrothon-journey .ros-side-left .ros-connector-wrap {
+  justify-self: start;
+  margin-left: 2px;
+  transform-origin: right center;
+}
+
+.electrothon-journey .ros-side-right .ros-connector-wrap {
+  justify-self: end;
+  margin-right: 2px;
+  transform-origin: left center;
+}
+
+.electrothon-journey .ros-connector-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.electrothon-journey .ros-side-left .ros-connector-svg {
+  transform: scaleX(-1);
+}
+
+.electrothon-journey .ros-milestone[data-stage="contact"] .ros-connector-wrap {
+  opacity: 0.72;
+  transform: scaleX(1);
+}
+
+/* Fade gently to low resting opacity after card entrance completes */
+.electrothon-journey .ros-milestone[data-stage="settled"] .ros-connector-wrap {
+  opacity: 0.16;
+  transform: scaleX(1);
+  transition-duration: 520ms, 620ms;
+}
+
+/* =====================================================
+   FLUID DIRECTIONAL DRIVE-IN & INK-MASK CARD REVEAL
+   ===================================================== */
+
+.electrothon-journey .ros-side-left .ros-event-plate {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  margin-right: clamp(14px, 2.2vw, 32px);
+}
+
+.electrothon-journey .ros-side-right .ros-event-plate {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  margin-left: clamp(14px, 2.2vw, 32px);
+}
+
+.electrothon-journey .ros-event-plate {
+  position: relative;
+  width: min(100%, 460px);
+  --ink-x: 50%;
+  --ink-y: 50%;
+  opacity: 0;
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    clip-path 640ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity, clip-path;
+}
+
+.electrothon-journey .ros-side-left .ros-event-plate {
+  transform: translate3d(-118px, 18px, 0) scale(0.96);
+  clip-path: inset(0 14% 0 0);
+}
+
+.electrothon-journey .ros-side-right .ros-event-plate {
+  transform: translate3d(118px, 18px, 0) scale(0.96);
+  clip-path: inset(0 0 0 14%);
+}
+
+.electrothon-journey .ros-milestone[data-entered="true"] .ros-event-plate {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0);
+}
+
+/* Overlapping internal stagger */
+.electrothon-journey .ros-event-top,
+.electrothon-journey .ros-event-title,
+.electrothon-journey .ros-event-venue,
+.electrothon-journey .ros-event-indicator {
+  opacity: 0;
+  transition-property: opacity, transform, color;
+  transition-duration: 480ms, 480ms, 320ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.electrothon-journey .ros-event-top {
+  transform: translate3d(0, 8px, 0);
+}
+
+.electrothon-journey .ros-event-title {
+  transform: translate3d(0, 10px, 0);
+}
+
+.electrothon-journey .ros-event-venue,
+.electrothon-journey .ros-event-indicator {
+  transform: translate3d(0, 8px, 0);
+}
+
+.electrothon-journey .ros-milestone[data-entered="true"] .ros-event-top {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 50ms;
+}
+
+.electrothon-journey .ros-milestone[data-entered="true"] .ros-event-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 95ms;
+}
+
+.electrothon-journey .ros-milestone[data-entered="true"] .ros-event-venue,
+.electrothon-journey .ros-milestone[data-entered="true"] .ros-event-indicator {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 140ms;
+}
+
+/* Borderless Deep Ink-Blue Card Surface (preserved from Iteration 3) */
+.electrothon-journey .ros-event-trigger {
+  position: relative;
+  width: 100%;
+  padding: 22px 26px 20px;
+  border: none;
+  border-radius: 6px;
+  background: linear-gradient(160deg, #12212e 0%, #101d28 55%, #0c1721 100%);
+  box-shadow: 0 10px 24px rgba(3, 8, 12, 0.28);
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+  transition:
+    background 380ms ease,
+    border-radius 300ms ease;
+}
+
+.electrothon-journey .ros-milestone[data-expanded="true"] .ros-event-trigger {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.electrothon-journey .ros-washi-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+.electrothon-journey .ros-ink-diffusion {
+  position: absolute;
+  left: var(--ink-x, 50%);
+  top: var(--ink-y, 50%);
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.06);
+  transform-origin: center center;
+  background: radial-gradient(
+    ellipse 52% 48% at 50% 50%,
+    rgba(25, 45, 59, 0.94) 0%,
+    rgba(25, 45, 59, 0.72) 42%,
+    rgba(20, 36, 49, 0.35) 68%,
+    transparent 82%
+  );
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='b' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='55%25' stop-color='white' stop-opacity='1'/%3E%3Cstop offset='100%25' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d='M100 10 C128 8, 162 24, 178 54 C194 84, 190 124, 170 152 C148 182, 114 192, 82 186 C48 180, 18 154, 12 118 C6 82, 24 44, 54 24 C70 14, 84 11, 100 10 Z' fill='url(%23b)'/%3E%3C/svg%3E");
+  mask-size: 100% 100%;
+  transition:
+    transform 440ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 400ms ease;
+  will-change: transform, opacity;
+}
+
+.electrothon-journey .ros-card-pattern {
+  position: absolute;
+  right: -12px;
+  bottom: -16px;
+  width: 200px;
+  height: 170px;
+  color: var(--ros-muted);
+  opacity: 0.025;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 75% 75% at 85% 85%, #000 15%, transparent 90%);
+  transition: opacity 420ms ease;
+}
+
+.electrothon-journey .ros-card-watermark {
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  width: 164px;
+  height: 164px;
+  color: var(--ros-secondary);
+  opacity: 0.04;
+  transform: translate3d(0, -48%, 0);
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.65) 38%, #000 100%);
+  transition:
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-event-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.electrothon-journey .ros-event-time {
+  color: var(--ros-gold);
+  font-family: var(--ros-body-font);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.electrothon-journey .ros-event-cat {
+  color: var(--ros-muted);
+  font-family: var(--ros-body-font);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.electrothon-journey .ros-event-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.electrothon-journey .ros-event-title {
+  margin: 0;
+  color: var(--ros-primary);
+  font-family: var(--ros-title-font);
+  font-size: clamp(20px, 1.75vw, 25px);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.005em;
+}
+
+.electrothon-journey .ros-event-indicator {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  margin: -8px -12px -8px 0;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.electrothon-journey .ros-ind-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--ros-secondary);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    width 280ms ease,
+    height 280ms ease,
+    background 260ms ease;
+}
+
+.electrothon-journey .ros-ind-h {
+  width: 13px;
+  height: 1.5px;
+  transform: translate(-50%, -50%);
+}
+
+.electrothon-journey .ros-ind-v {
+  width: 1.5px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+}
+
+.electrothon-journey .ros-milestone[data-expanded="true"] .ros-ind-v {
+  transform: translate(-50%, -50%) rotate(90deg);
+  opacity: 0;
+}
+
+.electrothon-journey .ros-milestone[data-expanded="true"] .ros-ind-h {
+  background: var(--ros-primary);
+}
+
+.electrothon-journey .ros-event-venue {
+  position: relative;
+  z-index: 2;
+  margin: 12px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ros-secondary);
+  font-family: var(--ros-body-font);
+  font-size: 13.5px;
+  letter-spacing: 0.015em;
+}
+
+.electrothon-journey .ros-venue-icon {
+  width: 16px;
+  height: 16px;
+  color: var(--ros-muted);
+  flex-shrink: 0;
+  transition: color 280ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .electrothon-journey .ros-event-plate:hover .ros-ink-diffusion,
+  .electrothon-journey .ros-event-trigger:focus-visible .ros-ink-diffusion {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-card-pattern {
+    opacity: 0.065;
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-card-watermark {
+    opacity: 0.1;
+    transform: translate3d(-4px, -48%, 0);
+  }
+
+  .electrothon-journey .ros-milestone[data-entered="true"] .ros-event-plate:hover .ros-event-title {
+    transform: translate3d(5px, 0, 0);
+    transition-delay: 0ms;
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-venue-icon {
+    color: var(--ros-stream-tip);
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-ind-bar {
+    background: var(--ros-primary);
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-ind-h {
+    width: 15px;
+  }
+
+  .electrothon-journey .ros-event-plate:hover .ros-ind-v {
+    height: 15px;
+  }
+
+  .electrothon-journey .ros-milestone:has(.ros-event-plate:hover, .ros-milestone-anchor:hover) .ros-milestone-anchor {
+    color: var(--ros-primary);
+  }
+
+  .electrothon-journey .ros-milestone:has(.ros-event-plate:hover, .ros-milestone-anchor:hover) .ros-milestone-core {
+    background: var(--ros-surface-2);
+  }
+
+  .electrothon-journey .ros-milestone:has(.ros-event-plate:hover, .ros-milestone-anchor:hover) .ros-enso-ring {
+    transform: rotate(-8deg);
+  }
+
+  .electrothon-journey .ros-milestone:has(.ros-event-plate:hover, .ros-milestone-anchor:hover) .ros-enso-active {
+    stroke-dashoffset: 0;
+    color: var(--ros-stream-tip);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   CLICK EXPANSION — CONTROLLED MANUSCRIPT UNFOLD
+   ===================================================== */
+
+.electrothon-journey .ros-event-scroll {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 330ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease;
+}
+
+.electrothon-journey .ros-milestone[data-expanded="true"] .ros-event-scroll {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.electrothon-journey .ros-event-scroll-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.electrothon-journey .ros-scroll-content {
+  position: relative;
+  padding: 18px 30px 24px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  background: var(--ros-surface-2);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.electrothon-journey .ros-milestone[data-expanded="true"] .ros-scroll-content {
+  clip-path: inset(0 0 0% 0);
+}
+
+.electrothon-journey .ros-scroll-desc {
+  margin: 0;
+  color: var(--ros-primary);
+  font-family: var(--ros-body-font);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.electrothon-journey .ros-scroll-note {
+  margin: 14px 0 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ros-secondary);
+  font-family: var(--ros-body-font);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.electrothon-journey .ros-note-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  background: var(--ros-vermilion);
+  color: var(--ros-primary);
+  font-family: var(--ros-jp-font);
+  font-size: 10px;
+  border-radius: 2px;
+}
+
+.electrothon-journey .ros-schedule-disclaimer {
+  position: relative;
+  z-index: 10;
+  margin: clamp(14px, 2.2vh, 24px) auto 0;
+  padding: 0 20px;
+  max-width: 640px;
+  text-align: center;
+  color: var(--ros-muted);
+  font-family: var(--ros-body-font);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+/* =====================================================
+   MOBILE & TABLET DEDICATED COMPOSITION (<= 900px)
+   ===================================================== */
+
+@media (max-width: 900px) {
+  .electrothon-journey .ros-day-nav {
+    top: 0;
+    padding: 8px 10px 14px;
+  }
+
+  .electrothon-journey .ros-day-nav-rail {
+    width: 100%;
+    max-width: 540px;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 8px 6px;
+  }
+
+  .electrothon-journey .ros-day-thread {
+    left: 16%;
+    right: 16%;
+    top: 11px;
+  }
+
+  .electrothon-journey .ros-day-bookmark {
+    flex: 1;
+    padding: 2px 4px 6px;
+  }
+
+  .electrothon-journey .ros-day-name,
+  .electrothon-journey .ros-day-date {
+    display: none;
+  }
+
+  .electrothon-journey .ros-timeline-canvas {
+    padding: 12px 16px 24px;
+  }
+
+  .electrothon-journey .ros-maple-leaf:not(.ros-maple-mobile) {
+    display: none;
+  }
+
+  .electrothon-journey .ros-low-mist-wrap {
+    display: none;
+  }
+
+  .electrothon-journey .ros-prop-rooftops,
+  .electrothon-journey .ros-prop-lantern-right {
+    display: none;
+  }
+
+  .electrothon-journey .ros-prop-pagoda,
+  .electrothon-journey .ros-prop-sunrise-castle {
+    opacity: 0.34;
+    right: -6%;
+    left: auto;
+  }
+
+  .electrothon-journey .ros-prop-samurai-travel,
+  .electrothon-journey .ros-prop-samurai-summit {
+    opacity: 0.4;
+    width: 124px;
+    right: 0;
+  }
+
+  /* Tighter mobile vertical gap */
+  .electrothon-journey .ros-events-list {
+    gap: 44px;
+  }
+
+  .electrothon-journey .ros-milestone {
+    grid-template-columns: 54px minmax(0, 1fr);
+    align-items: start;
+    transform: none !important;
+  }
+
+  .electrothon-journey .ros-milestone .ros-milestone-anchor {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    margin-top: 16px;
+    transform: none !important;
+  }
+
+  .electrothon-journey .ros-connector-wrap {
+    display: none;
+  }
+
+  .electrothon-journey .ros-side-left .ros-event-plate,
+  .electrothon-journey .ros-side-right .ros-event-plate {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: stretch;
+    margin-left: 12px;
+    margin-right: 0;
+    width: 100%;
+    max-width: none;
+    transform: translate3d(36px, 14px, 0) scale(0.98);
+    clip-path: inset(0 0 0 8%);
+    transition-duration: 400ms;
+  }
+
+  .electrothon-journey .ros-milestone[data-entered="true"] .ros-event-plate {
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+
+  .electrothon-journey .ros-event-top,
+  .electrothon-journey .ros-event-title,
+  .electrothon-journey .ros-event-venue,
+  .electrothon-journey .ros-event-indicator {
+    transition-duration: 360ms, 360ms, 260ms;
+  }
+
+  .electrothon-journey .ros-event-trigger {
+    padding: 18px 20px 16px;
+    min-height: 44px;
+  }
+
+  .electrothon-journey .ros-event-trigger:active {
+    background: var(--ros-surface-hover);
+  }
+
+  .electrothon-journey .ros-scroll-content {
+    padding: 16px 22px 20px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION SUPPORT
+   ===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .electrothon-journey .ros-maple-leaf,
+  .electrothon-journey .ros-ember,
+  .electrothon-journey .ros-low-mist::before,
+  .electrothon-journey .ros-low-mist::after,
+  .electrothon-journey .ros-path-active,
+  .electrothon-journey .ros-milestone-ripple {
+    animation: none !important;
+    opacity: 0 !important;
+  }
+
+  .electrothon-journey .ros-chapter-active {
+    animation: none !important;
+  }
+
+  .electrothon-journey .ros-title,
+  .electrothon-journey .ros-chapter-title,
+  .electrothon-journey .ros-event-plate,
+  .electrothon-journey .ros-scroll-content {
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+
+  .electrothon-journey .ros-eyebrow,
+  .electrothon-journey .ros-hanko-seal,
+  .electrothon-journey .ros-jp-subtitle,
+  .electrothon-journey .ros-dry-brush,
+  .electrothon-journey .ros-lead,
+  .electrothon-journey .ros-chapter-tag,
+  .electrothon-journey .ros-chapter-jp,
+  .electrothon-journey .ros-chapter-brush,
+  .electrothon-journey .ros-event-plate,
+  .electrothon-journey .ros-event-top,
+  .electrothon-journey .ros-event-title,
+  .electrothon-journey .ros-event-venue,
+  .electrothon-journey .ros-event-indicator,
+  .electrothon-journey .ros-kamon-glyph {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .electrothon-journey .ros-kamon-glyph path,
+  .electrothon-journey .ros-kamon-glyph rect,
+  .electrothon-journey .ros-kamon-glyph circle,
+  .electrothon-journey .ros-kamon-glyph ellipse,
+  .electrothon-journey .ros-enso-active {
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+
+  .electrothon-journey .ros-stream-tip,
+  .electrothon-journey .ros-connector-wrap {
+    display: none;
+  }
+}
