@@ -25,7 +25,6 @@ import {
   SummitSamuraiSvg,
   SunriseCastleSvg,
   TravellingSamuraiSvg,
-  VermilionBrushStroke,
   VillageRooftopsSvg,
 } from "./RunOfShowArtwork";
 import "./run-of-show.css";
@@ -139,13 +138,10 @@ export default function RunOfShow() {
   const syncScrollRef = useRef(null);
 
   const [expandedIds, setExpandedIds] = useState(() => new Set());
-  const [activeDay, setActiveDay] = useState("01");
-
-  const activeChapterIndex = Math.max(
-    0,
-    RUN_OF_SHOW_CHAPTERS.findIndex((c) => c.dayNumber === activeDay)
-  );
-  const activeChapter = RUN_OF_SHOW_CHAPTERS[activeChapterIndex];
+  // Day switching disabled for the single event timeline.
+  const activeDay = "01";
+  const activeChapterIndex = 0;
+  const activeChapter = RUN_OF_SHOW_CHAPTERS[0];
 
   const toggleEvent = useCallback((id) => {
     setExpandedIds((prev) => {
@@ -572,28 +568,6 @@ export default function RunOfShow() {
     };
   }, [measureGeometry]);
 
-  const selectDay = useCallback(
-    (dayNumber) => {
-      if (dayNumber === activeDay) return;
-      setExpandedIds(new Set());
-      setActiveDay(dayNumber);
-
-      // If user scrolled down inside the current day, gently bring the stage top into view
-      const stage = stageRef.current;
-      if (stage) {
-        const rect = stage.getBoundingClientRect();
-        if (rect.top < -24) {
-          const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          const targetTop = Math.max(0, rect.top + window.scrollY - 24);
-          window.scrollTo({
-            top: targetTop,
-            behavior: reduce ? "auto" : "smooth",
-          });
-        }
-      }
-    },
-    [activeDay]
-  );
 
   const fontVars = `${yujiBoku.variable} ${shipporiB1.variable} ${spaceGrotesk.variable} ${notoSerifJp.variable}`;
 
@@ -629,49 +603,13 @@ export default function RunOfShow() {
           <DryBrushStroke className="ros-dry-brush" />
 
           <p className="ros-lead">
-            Forty-eight hours etched across mist, moonlit pines, and dawn.
+            From registration to the finale — the journey to Electrothon 9.0.
           </p>
         </div>
       </header>
 
       <div className="ros-stage" ref={stageRef}>
-        <nav className="ros-day-nav" aria-label="Run of Show day selector" role="tablist">
-          <div className="ros-day-nav-rail">
-            <span className="ros-day-thread" aria-hidden="true" />
-            {RUN_OF_SHOW_CHAPTERS.map((chapter) => {
-              const isActive = activeDay === chapter.dayNumber;
-              return (
-                <button
-                  key={chapter.id}
-                  type="button"
-                  role="tab"
-                  className="ros-day-bookmark"
-                  data-active={isActive ? "true" : "false"}
-                  aria-selected={isActive}
-                  aria-controls={chapter.id}
-                  onClick={() => selectDay(chapter.dayNumber)}
-                >
-                  <span className="ros-bookmark-node" aria-hidden="true">
-                    <span className="ros-bookmark-diamond" />
-                  </span>
-                  <span className="ros-bookmark-body">
-                    {isActive && <VermilionBrushStroke className="ros-vermilion-brush" />}
-                    <span className="ros-bookmark-top">
-                      <span className="ros-day-num">{chapter.dayLabel}</span>
-                      <span className="ros-day-kanji" lang="ja">
-                        {chapter.kanjiDay}
-                      </span>
-                    </span>
-                    <span className="ros-day-name">{chapter.title}</span>
-                    <time className="ros-day-date" dateTime={chapter.isoDate}>
-                      {chapter.shortDateLabel}
-                    </time>
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </nav>
+        {/* Day selector disabled for the milestone timeline. */}
 
         <div className="ros-maple-layer" aria-hidden="true">
           <div className="ros-maple-vel-layer" ref={mapleVelRef}>
@@ -748,8 +686,8 @@ export default function RunOfShow() {
           <div
             key={activeChapter.id}
             id={activeChapter.id}
-            role="tabpanel"
-            aria-label={`${activeChapter.dayLabel} — ${activeChapter.title}`}
+            
+            aria-label="Electrothon milestones"
             className={`ros-chapter ros-chapter-${activeChapterIndex + 1} ros-chapter-active`}
             data-ch-revealed="false"
             ref={activeChapterRef}
@@ -810,17 +748,7 @@ export default function RunOfShow() {
               </div>
             </div>
 
-            <div className="ros-chapter-header">
-              <span className="ros-chapter-tag">
-                {activeChapter.chapterTag} ·{" "}
-                <time dateTime={activeChapter.isoDate}>{activeChapter.dateLabel}</time>
-              </span>
-              <h3 className="ros-chapter-title">{activeChapter.title}</h3>
-              <p className="ros-chapter-jp" lang="ja">
-                {activeChapter.japaneseSubtitle}
-              </p>
-              <DryBrushStroke className="ros-chapter-brush" />
-            </div>
+            {/* Daily chapter heading disabled for the milestone timeline. */}
 
             <ol className="ros-events-list">
               {activeChapter.events.map((evt, idx) => {
