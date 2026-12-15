@@ -1,5 +1,32 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
+
+let sharedGltfLoader = null;
+const glbCache = new Map();
+
+function getSharedGltfLoader() {
+  if (!sharedGltfLoader) {
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath("/models/draco/gltf/");
+    sharedGltfLoader = new GLTFLoader().setDRACOLoader(dracoLoader);
+  }
+  return sharedGltfLoader;
+}
+
+function loadCachedGlb(url) {
+  if (glbCache.has(url)) {
+    return glbCache.get(url);
+  }
+  const promise = getSharedGltfLoader()
+    .loadAsync(url)
+    .catch((err) => {
+      glbCache.delete(url);
+      throw err;
+    });
+  glbCache.set(url, promise);
+  return promise;
+}
 
 function createSoftGlowTexture(innerColor, midColor, outerColor) {
   const canvas = document.createElement("canvas");
@@ -89,7 +116,7 @@ function normalizeModel(root, { targetHeight, targetWidth, topPivot = false }) {
   return pivot;
 }
 
-export function buildShrineEnvironment(scene) {
+export function buildShrineEnvironment(scene, { onEssentialReady, isLowPower = false } = {}) {
   const disposables = [];
   let isDisposed = false;
 
@@ -189,256 +216,255 @@ export function buildShrineEnvironment(scene) {
   });
 
   // ============================================================================
-  // GLB MODEL INTEGRATION (tori_gate.glb, japanese_lamp__chochin.glb, tree.glb)
+  // PROGRESSIVE GLB MODEL INTEGRATION (Optimized Draco + WebP assets)
+  // Stage 1 (Essential Entrance): tori_gate.glb, japan_statue_buddha_stand.glb
+  // Stage 2 (Secondary Environment): chochin, tree, small_shrine, kusunoki
   // ============================================================================
-  const gltfLoader = new GLTFLoader();
   const swayingLanterns = [];
 
-  // 1. Torii Gate (tori_gate.glb)
-  gltfLoader.load(
-    "/models/tori_gate.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
-      }
-      collectGlbDisposables(gltf.scene, disposables);
-      const baseTorii = normalizeModel(gltf.scene, { targetHeight: 9.2 });
+  const loadTorii = () =>
+    loadCachedGlb("/models/optimized/tori_gate.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        const baseTorii = normalizeModel(root, { targetHeight: 9.2 });
 
-      const placements = [
-        { pos: [0, -2.55, -8], scale: 1.12, ry: 0, isFinal: false },
-        { pos: [0, -2.55, -30], scale: 0.94, ry: 0, isFinal: false },
-        { pos: [0, -2.55, -71], scale: 1.04, ry: 0, isFinal: false },
-        { pos: [0, -2.55, -110], scale: 1.18, ry: 0, isFinal: true },
-      ];
+        const placements = [
+          { pos: [0, -2.55, -8], scale: 1.12, ry: 0, isFinal: false },
+          { pos: [0, -2.55, -30], scale: 0.94, ry: 0, isFinal: false },
+          { pos: [0, -2.55, -71], scale: 1.04, ry: 0, isFinal: false },
+          { pos: [0, -2.55, -110], scale: 1.18, ry: 0, isFinal: true },
+        ];
 
-      placements.forEach(({ pos, scale, ry, isFinal }) => {
-        const clone = baseTorii.clone();
-        clone.position.set(pos[0], pos[1], pos[2]);
-        clone.scale.setScalar(scale);
-        clone.rotation.y = ry;
-        if (isFinal) {
-          clone.traverse((obj) => {
-            if (obj.isMesh && obj.material) {
-              const goldMat = obj.material.clone();
-              goldMat.color = new THREE.Color(0xdcb468);
-              goldMat.emissive = new THREE.Color(0x4f3610);
-              goldMat.emissiveIntensity = 0.45;
-              obj.material = goldMat;
-              disposables.push(goldMat);
-            }
-          });
-        }
-        scene.add(clone);
-      });
-    },
-    undefined,
-    (err) => {
-      console.warn("Torii GLB load warning:", err);
-    }
-  );
-
-  // 2. Hanging Chochin Lanterns (japanese_lamp__chochin.glb)
-  gltfLoader.load(
-    "/models/japanese_lamp__chochin.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
-      }
-      collectGlbDisposables(gltf.scene, disposables);
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh && obj.material) {
-          obj.material.emissive = new THREE.Color(0xff9d3b);
-          obj.material.emissiveIntensity = 0.65;
-        }
-      });
-
-      const baseLantern = normalizeModel(gltf.scene, {
-        targetHeight: 1.65,
-        topPivot: true,
-      });
-
-      const lanternPlacements = [
-        // Positioned at Torii/beam heights and outer flanks so no lantern ever overlaps a photograph
-        [-5.6, 3.6, -10],
-        [5.6, 3.6, -10],
-        [-5.2, 3.35, -34],
-        [5.2, 3.35, -34],
-        [-5.2, 3.35, -40],
-        [5.2, 3.35, -40],
-        [-5.2, 3.35, -46],
-        [5.2, 3.35, -46],
-        [-5.8, 3.5, -51],
-        [5.8, 3.5, -69],
-        [-5.8, 3.6, -73],
-        [5.8, 3.6, -73],
-        [-5.6, 3.5, -90],
-        [5.6, 3.5, -90],
-        [-5.5, 3.5, -109],
-        [5.5, 3.5, -109],
-      ];
-
-      lanternPlacements.forEach(([x, y, z], idx) => {
-        const clone = baseLantern.clone();
-        clone.position.set(x, y, z);
-        scene.add(clone);
-        swayingLanterns.push({
-          mesh: clone,
-          phase: idx * 0.85,
+        placements.forEach(({ pos, scale, ry, isFinal }) => {
+          const clone = baseTorii.clone();
+          clone.position.set(pos[0], pos[1], pos[2]);
+          clone.scale.setScalar(scale);
+          clone.rotation.y = ry;
+          if (isFinal) {
+            clone.traverse((obj) => {
+              if (obj.isMesh && obj.material) {
+                const goldMat = obj.material.clone();
+                goldMat.color = new THREE.Color(0xdcb468);
+                goldMat.emissive = new THREE.Color(0x4f3610);
+                goldMat.emissiveIntensity = 0.45;
+                obj.material = goldMat;
+                disposables.push(goldMat);
+              }
+            });
+          }
+          scene.add(clone);
         });
+      })
+      .catch((err) => {
+        console.warn("Torii GLB load warning:", err);
       });
-    },
-    undefined,
-    (err) => {
-      console.warn("Chochin GLB load warning:", err);
-    }
-  );
 
-  // 3. Nocturnal Shrine Trees (tree.glb)
-  gltfLoader.load(
-    "/models/tree.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
+  const loadBuddha = () =>
+    loadCachedGlb("/models/optimized/japan_statue_buddha_stand.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        root.traverse((obj) => {
+          if (obj.isMesh && obj.material) {
+            const mat = obj.material.clone();
+            mat.color = new THREE.Color(0xa6988d);
+            obj.material = mat;
+            disposables.push(mat);
+          }
+        });
+
+        const baseBuddha = normalizeModel(root, { targetHeight: 4.9 });
+        [
+          { pos: [-4.65, -2.55, -5.2], ry: 0.26 },
+          { pos: [4.65, -2.55, -5.2], ry: -0.26 },
+        ].forEach(({ pos, ry }) => {
+          const clone = baseBuddha.clone();
+          clone.position.set(pos[0], pos[1], pos[2]);
+          clone.rotation.y = ry;
+          scene.add(clone);
+        });
+      })
+      .catch((err) => {
+        console.warn("Buddha Stand GLB load warning:", err);
+      });
+
+  const loadChochin = () =>
+    loadCachedGlb("/models/optimized/japanese_lamp__chochin.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        root.traverse((obj) => {
+          if (obj.isMesh && obj.material) {
+            const mat = obj.material.clone();
+            mat.emissive = new THREE.Color(0xff9d3b);
+            mat.emissiveIntensity = 0.65;
+            obj.material = mat;
+            disposables.push(mat);
+          }
+        });
+
+        const baseLantern = normalizeModel(root, {
+          targetHeight: 1.65,
+          topPivot: true,
+        });
+
+        const lanternPlacements = [
+          [-5.6, 3.6, -10],
+          [5.6, 3.6, -10],
+          [-5.2, 3.35, -34],
+          [5.2, 3.35, -34],
+          [-5.2, 3.35, -40],
+          [5.2, 3.35, -40],
+          [-5.2, 3.35, -46],
+          [5.2, 3.35, -46],
+          [-5.8, 3.5, -51],
+          [5.8, 3.5, -69],
+          [-5.8, 3.6, -73],
+          [5.8, 3.6, -73],
+          [-5.6, 3.5, -90],
+          [5.6, 3.5, -90],
+          [-5.5, 3.5, -109],
+          [5.5, 3.5, -109],
+        ];
+
+        lanternPlacements.forEach(([x, y, z], idx) => {
+          const clone = baseLantern.clone();
+          clone.position.set(x, y, z);
+          scene.add(clone);
+          swayingLanterns.push({
+            mesh: clone,
+            phase: idx * 0.85,
+          });
+        });
+      })
+      .catch((err) => {
+        console.warn("Chochin GLB load warning:", err);
+      });
+
+  const loadTrees = () =>
+    loadCachedGlb("/models/optimized/tree.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        root.traverse((obj) => {
+          if (obj.isMesh && obj.material) {
+            const mat = obj.material.clone();
+            mat.color = new THREE.Color(0x523e46);
+            obj.material = mat;
+            disposables.push(mat);
+          }
+        });
+
+        const baseTree = normalizeModel(root, { targetHeight: 9.5 });
+
+        const treePlacements = [
+          { pos: [-7.8, -2.65, -14], scale: 1.05, ry: 0.4 },
+          { pos: [8.0, -2.65, -20], scale: 1.15, ry: 2.1 },
+          { pos: [-7.4, -2.65, -52], scale: 1.1, ry: 1.3 },
+          { pos: [7.6, -2.65, -59], scale: 1.2, ry: 3.8 },
+          { pos: [-7.8, -2.65, -66], scale: 0.95, ry: 5.0 },
+          { pos: [8.6, -2.65, -77], scale: 1.22, ry: 0.9 },
+          { pos: [-8.6, -2.65, -84], scale: 1.15, ry: 2.7 },
+          { pos: [8.2, -2.65, -96], scale: 1.08, ry: 4.2 },
+          { pos: [-8.2, -2.65, -102], scale: 1.12, ry: 1.8 },
+        ];
+
+        treePlacements.forEach(({ pos, scale, ry }) => {
+          const clone = baseTree.clone();
+          clone.position.set(pos[0], pos[1], pos[2]);
+          clone.scale.setScalar(scale);
+          clone.rotation.y = ry;
+          scene.add(clone);
+        });
+      })
+      .catch((err) => {
+        console.warn("Tree GLB load warning:", err);
+      });
+
+  const loadSmallShrines = () =>
+    loadCachedGlb("/models/optimized/small_japanese_shrine.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        root.traverse((obj) => {
+          if (obj.isMesh && obj.material && obj.material.name === "Paper") {
+            const mat = obj.material.clone();
+            mat.emissive = new THREE.Color(0xffb563);
+            mat.emissiveIntensity = 0.55;
+            obj.material = mat;
+            disposables.push(mat);
+          }
+        });
+
+        const baseShrine = normalizeModel(root, { targetHeight: 5.5 });
+        [
+          { pos: [7.4, -2.55, -48], scale: 0.94, ry: -Math.PI * 0.42 },
+          { pos: [-7.4, -2.55, -80], scale: 1.06, ry: Math.PI * 0.38 },
+        ].forEach(({ pos, scale, ry }) => {
+          const clone = baseShrine.clone();
+          clone.position.set(pos[0], pos[1], pos[2]);
+          clone.scale.setScalar(scale);
+          clone.rotation.y = ry;
+          scene.add(clone);
+        });
+      })
+      .catch((err) => {
+        console.warn("Small Shrine GLB load warning:", err);
+      });
+
+  const loadKusunoki = () =>
+    loadCachedGlb("/models/optimized/kusunoki_masashige_takamura_koun.glb")
+      .then((gltf) => {
+        if (isDisposed) return;
+        const root = gltf.scene.clone(true);
+        collectGlbDisposables(root, disposables);
+        const baseMonument = normalizeModel(root, { targetHeight: 4.3 });
+        const plinthGeo = new THREE.BoxGeometry(2.4, 0.75, 1.8);
+        disposables.push(plinthGeo);
+
+        [
+          { pos: [6.2, -2.55, -78], ry: -0.55, scale: 1.02 },
+          { pos: [-6.0, -2.55, -98], ry: 0.55, scale: 0.96 },
+        ].forEach(({ pos, ry, scale }) => {
+          const plinth = new THREE.Mesh(plinthGeo, materials.obsidianStone);
+          plinth.position.set(pos[0], pos[1] + 0.375, pos[2]);
+          plinth.rotation.y = ry;
+          scene.add(plinth);
+
+          const clone = baseMonument.clone();
+          clone.position.set(pos[0], pos[1] + 0.75, pos[2]);
+          clone.scale.setScalar(scale);
+          clone.rotation.y = ry;
+          scene.add(clone);
+        });
+      })
+      .catch((err) => {
+        console.warn("Kusunoki Statue GLB load warning:", err);
+      });
+
+  // Load essential entrance first, then progressively stream secondary environment
+  (async () => {
+    await Promise.allSettled([loadTorii(), loadBuddha()]);
+    if (isDisposed) return;
+    onEssentialReady?.();
+
+    if (isLowPower) {
+      for (const step of [loadChochin, loadTrees, loadSmallShrines, loadKusunoki]) {
+        if (isDisposed) return;
+        await step();
       }
-      collectGlbDisposables(gltf.scene, disposables);
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh && obj.material) {
-          obj.material.color = new THREE.Color(0x523e46);
-        }
-      });
-
-      const baseTree = normalizeModel(gltf.scene, { targetHeight: 9.5 });
-
-      const treePlacements = [
-        { pos: [-7.8, -2.65, -14], scale: 1.05, ry: 0.4 },
-        { pos: [8.0, -2.65, -20], scale: 1.15, ry: 2.1 },
-        { pos: [-7.4, -2.65, -52], scale: 1.1, ry: 1.3 },
-        { pos: [7.6, -2.65, -59], scale: 1.2, ry: 3.8 },
-        { pos: [-7.8, -2.65, -66], scale: 0.95, ry: 5.0 },
-        { pos: [8.6, -2.65, -77], scale: 1.22, ry: 0.9 },
-        { pos: [-8.6, -2.65, -84], scale: 1.15, ry: 2.7 },
-        { pos: [8.2, -2.65, -96], scale: 1.08, ry: 4.2 },
-        { pos: [-8.2, -2.65, -102], scale: 1.12, ry: 1.8 },
-      ];
-
-      treePlacements.forEach(({ pos, scale, ry }) => {
-        const clone = baseTree.clone();
-        clone.position.set(pos[0], pos[1], pos[2]);
-        clone.scale.setScalar(scale);
-        clone.rotation.y = ry;
-        scene.add(clone);
-      });
-    },
-    undefined,
-    (err) => {
-      console.warn("Tree GLB load warning:", err);
+    } else {
+      await Promise.allSettled([loadChochin(), loadTrees()]);
+      if (isDisposed) return;
+      await Promise.allSettled([loadSmallShrines(), loadKusunoki()]);
     }
-  );
-
-  // 4. Symmetrical Entrance Buddha Statue Stands (japan_statue_buddha_stand.glb)
-  gltfLoader.load(
-    "/models/japan_statue_buddha_stand.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
-      }
-      collectGlbDisposables(gltf.scene, disposables);
-      // Attenuate unlit material slightly so it harmonizes with the dark nocturnal entrance
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh && obj.material) {
-          obj.material.color = new THREE.Color(0xa6988d);
-        }
-      });
-
-      const baseBuddha = normalizeModel(gltf.scene, { targetHeight: 4.9 });
-      [
-        { pos: [-4.65, -2.55, -5.2], ry: 0.26 },
-        { pos: [4.65, -2.55, -5.2], ry: -0.26 },
-      ].forEach(({ pos, ry }) => {
-        const clone = baseBuddha.clone();
-        clone.position.set(pos[0], pos[1], pos[2]);
-        clone.rotation.y = ry;
-        scene.add(clone);
-      });
-    },
-    undefined,
-    (err) => {
-      console.warn("Buddha Stand GLB load warning:", err);
-    }
-  );
-
-  // 5. Small Japanese Shrine Pavilions (small_japanese_shrine.glb)
-  gltfLoader.load(
-    "/models/small_japanese_shrine.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
-      }
-      collectGlbDisposables(gltf.scene, disposables);
-      gltf.scene.traverse((obj) => {
-        if (obj.isMesh && obj.material && obj.material.name === "Paper") {
-          obj.material.emissive = new THREE.Color(0xffb563);
-          obj.material.emissiveIntensity = 0.55;
-        }
-      });
-
-      const baseShrine = normalizeModel(gltf.scene, { targetHeight: 5.5 });
-      [
-        { pos: [7.4, -2.55, -48], scale: 0.94, ry: -Math.PI * 0.42 },
-        { pos: [-7.4, -2.55, -80], scale: 1.06, ry: Math.PI * 0.38 },
-      ].forEach(({ pos, scale, ry }) => {
-        const clone = baseShrine.clone();
-        clone.position.set(pos[0], pos[1], pos[2]);
-        clone.scale.setScalar(scale);
-        clone.rotation.y = ry;
-        scene.add(clone);
-      });
-    },
-    undefined,
-    (err) => {
-      console.warn("Small Shrine GLB load warning:", err);
-    }
-  );
-
-  // 6. Kusunoki Masashige Monumental Bronze Statue (kusunoki_masashige_takamura_koun.glb)
-  gltfLoader.load(
-    "/models/kusunoki_masashige_takamura_koun.glb",
-    (gltf) => {
-      if (isDisposed) {
-        disposeObjectResources(gltf.scene);
-        return;
-      }
-      collectGlbDisposables(gltf.scene, disposables);
-      const baseMonument = normalizeModel(gltf.scene, { targetHeight: 4.3 });
-      const plinthGeo = new THREE.BoxGeometry(2.4, 0.75, 1.8);
-      disposables.push(plinthGeo);
-
-      [
-        { pos: [6.2, -2.55, -78], ry: -0.55, scale: 1.02 },
-        { pos: [-6.0, -2.55, -98], ry: 0.55, scale: 0.96 },
-      ].forEach(({ pos, ry, scale }) => {
-        const plinth = new THREE.Mesh(plinthGeo, materials.obsidianStone);
-        plinth.position.set(pos[0], pos[1] + 0.375, pos[2]);
-        plinth.rotation.y = ry;
-        scene.add(plinth);
-
-        const clone = baseMonument.clone();
-        clone.position.set(pos[0], pos[1] + 0.75, pos[2]);
-        clone.scale.setScalar(scale);
-        clone.rotation.y = ry;
-        scene.add(clone);
-      });
-    },
-    undefined,
-    (err) => {
-      console.warn("Kusunoki Statue GLB load warning:", err);
-    }
-  );
+  })();
 
   // ============================================================================
   // GLOWING SCROLL-RESPONSIVE PATHWAY (below stepping stones)
@@ -672,7 +698,13 @@ export function buildShrineEnvironment(scene) {
   const tipCoreColor = new THREE.Color(0xfffbe8);
   const tempCoreColor = new THREE.Color();
 
-  const updateAtmosphere = (elapsed, dt, cameraQuat, scrollProgress = 0) => {
+  const updateAtmosphere = (elapsed, dt, cameraQuat, scrollProgress = 0, quality = {}) => {
+    const {
+      leafRatio = 1,
+      emberRatio = 1,
+      swayStrength = 1,
+      reducedMotion = false,
+    } = quality;
     const reveal = THREE.MathUtils.clamp(0.18 + scrollProgress * 0.92, 0, 1);
     const activeSegments = Math.max(1, Math.floor(reveal * PATH_TUBULAR_SEGMENTS));
     const drawCount = activeSegments * INDICES_PER_SEG;
@@ -711,7 +743,9 @@ export function buildShrineEnvironment(scene) {
     cometHaloMat.opacity = 0.95 * endFade;
     routeSparkMat.opacity = 0.9 * endFade;
 
-    for (let i = 0; i < routeSparkCount; i++) {
+    const activeSparks = reducedMotion ? 0 : routeSparkCount;
+    routeSparksMesh.count = activeSparks;
+    for (let i = 0; i < activeSparks; i++) {
       const localT = (routeSparkOffsets[i] + elapsed * 0.045) % 1;
       const curveT = localT * reveal;
       pathwayCurve.getPointAt(curveT, sparkPoint);
@@ -722,15 +756,17 @@ export function buildShrineEnvironment(scene) {
       dummy.updateMatrix();
       routeSparksMesh.setMatrixAt(i, dummy.matrix);
     }
-    routeSparksMesh.instanceMatrix.needsUpdate = true;
+    if (activeSparks > 0) routeSparksMesh.instanceMatrix.needsUpdate = true;
 
     for (let i = 0; i < swayingLanterns.length; i++) {
       const l = swayingLanterns[i];
-      l.mesh.rotation.z = Math.sin(elapsed * 1.1 + l.phase) * 0.045;
-      l.mesh.rotation.x = Math.cos(elapsed * 0.8 + l.phase) * 0.025;
+      l.mesh.rotation.z = Math.sin(elapsed * 1.1 + l.phase) * 0.045 * swayStrength;
+      l.mesh.rotation.x = Math.cos(elapsed * 0.8 + l.phase) * 0.025 * swayStrength;
     }
 
-    for (let i = 0; i < leafCount; i++) {
+    const activeLeaves = Math.floor(leafCount * leafRatio);
+    leavesMesh.count = activeLeaves;
+    for (let i = 0; i < activeLeaves; i++) {
       const d = leafData[i];
       d.y -= d.speedY * dt;
       if (d.y < -3.2) d.y = 7.6;
@@ -742,9 +778,11 @@ export function buildShrineEnvironment(scene) {
       dummy.updateMatrix();
       leavesMesh.setMatrixAt(i, dummy.matrix);
     }
-    leavesMesh.instanceMatrix.needsUpdate = true;
+    if (activeLeaves > 0) leavesMesh.instanceMatrix.needsUpdate = true;
 
-    for (let i = 0; i < emberCount; i++) {
+    const activeEmbers = Math.floor(emberCount * emberRatio);
+    embersMesh.count = activeEmbers;
+    for (let i = 0; i < activeEmbers; i++) {
       const e = emberData[i];
       e.y += e.speedY * dt;
       if (e.y > 4.2) e.y = -2.45;
@@ -759,9 +797,11 @@ export function buildShrineEnvironment(scene) {
       dummy.updateMatrix();
       embersMesh.setMatrixAt(i, dummy.matrix);
     }
-    embersMesh.instanceMatrix.needsUpdate = true;
+    if (activeEmbers > 0) embersMesh.instanceMatrix.needsUpdate = true;
 
-    for (let i = 0; i < trailCount; i++) {
+    const activeTrails = Math.floor(trailCount * emberRatio);
+    trailsMesh.count = activeTrails;
+    for (let i = 0; i < activeTrails; i++) {
       const t = trailData[i];
       t.y += t.speedY * dt;
       if (t.y > 3.6) t.y = -2.4;
@@ -772,7 +812,7 @@ export function buildShrineEnvironment(scene) {
       dummy.updateMatrix();
       trailsMesh.setMatrixAt(i, dummy.matrix);
     }
-    trailsMesh.instanceMatrix.needsUpdate = true;
+    if (activeTrails > 0) trailsMesh.instanceMatrix.needsUpdate = true;
   };
 
   return {
@@ -780,6 +820,7 @@ export function buildShrineEnvironment(scene) {
     dispose: () => {
       isDisposed = true;
       disposables.forEach((res) => res?.dispose?.());
+      glbCache.clear();
     },
   };
 }
