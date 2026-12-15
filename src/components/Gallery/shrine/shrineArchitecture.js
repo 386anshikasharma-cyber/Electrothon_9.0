@@ -1,3 +1,4 @@
+import { publicAsset } from "./publicAsset";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
@@ -191,12 +192,12 @@ export function buildShrineEnvironment(scene) {
   // ============================================================================
   // GLB MODEL INTEGRATION (tori_gate.glb, japanese_lamp__chochin.glb, tree.glb)
   // ============================================================================
-  const gltfLoader = new GLTFLoader();
+  const gltfLoader = new GLTFLoader().setPath(publicAsset("/models/"));
   const swayingLanterns = [];
 
   // 1. Torii Gate (tori_gate.glb)
   gltfLoader.load(
-    "/models/tori_gate.glb",
+    "tori_gate.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
@@ -240,7 +241,7 @@ export function buildShrineEnvironment(scene) {
 
   // 2. Hanging Chochin Lanterns (japanese_lamp__chochin.glb)
   gltfLoader.load(
-    "/models/japanese_lamp__chochin.glb",
+    "japanese_lamp__chochin.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
@@ -297,7 +298,7 @@ export function buildShrineEnvironment(scene) {
 
   // 3. Nocturnal Shrine Trees (tree.glb)
   gltfLoader.load(
-    "/models/tree.glb",
+    "tree.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
@@ -340,7 +341,7 @@ export function buildShrineEnvironment(scene) {
 
   // 4. Symmetrical Entrance Buddha Statue Stands (japan_statue_buddha_stand.glb)
   gltfLoader.load(
-    "/models/japan_statue_buddha_stand.glb",
+    "japan_statue_buddha_stand.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
@@ -373,7 +374,7 @@ export function buildShrineEnvironment(scene) {
 
   // 5. Small Japanese Shrine Pavilions (small_japanese_shrine.glb)
   gltfLoader.load(
-    "/models/small_japanese_shrine.glb",
+    "small_japanese_shrine.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
@@ -407,7 +408,7 @@ export function buildShrineEnvironment(scene) {
 
   // 6. Kusunoki Masashige Monumental Bronze Statue (kusunoki_masashige_takamura_koun.glb)
   gltfLoader.load(
-    "/models/kusunoki_masashige_takamura_koun.glb",
+    "kusunoki_masashige_takamura_koun.glb",
     (gltf) => {
       if (isDisposed) {
         disposeObjectResources(gltf.scene);
