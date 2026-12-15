@@ -9,12 +9,13 @@ const sharp = require("sharp");
 const ROOT_DIR = path.resolve(__dirname, "..");
 const ORIGINAL_DIR = path.join(ROOT_DIR, "public", "events", "original");
 const OPTIMIZED_DIR = path.join(ROOT_DIR, "public", "events", "optimized");
-const MANIFEST_PATH = path.join(
+const SHRINE_DATA_PATH = path.join(
   ROOT_DIR,
   "src",
   "components",
-  "MainPage",
-  "eventsGalleryManifest.json"
+  "Gallery",
+  "shrine",
+  "shrineData.js"
 );
 
 const SUPPORTED_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".webp"]);
@@ -35,7 +36,7 @@ function buildAltText(filename) {
   return cleaned ? `Electrothon event — ${cleaned}` : "Electrothon event photograph";
 }
 
-function writeManifest() {
+function writeGalleryData() {
   const entries = fs.existsSync(OPTIMIZED_DIR)
     ? fs.readdirSync(OPTIMIZED_DIR, { withFileTypes: true })
     : [];
@@ -46,20 +47,36 @@ function writeManifest() {
     .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
 
-  const manifest = [];
+  const items = [];
   for (const fileName of webpFiles) {
     if (seen.has(fileName)) continue;
     seen.add(fileName);
-    manifest.push({
+    items.push({
       id: `opt-${path.basename(fileName, ".webp")}`,
       src: `/events/optimized/${fileName}`,
       alt: buildAltText(fileName),
     });
   }
 
-  fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
-  fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
-  return manifest.length;
+  if (fs.existsSync(SHRINE_DATA_PATH)) {
+    const existing = fs.readFileSync(SHRINE_DATA_PATH, "utf8");
+    const serialized = items
+      .map(
+        (item) =>
+          `  {\n    id: ${JSON.stringify(item.id)},\n    src: ${JSON.stringify(
+            item.src
+          )},\n    alt: ${JSON.stringify(item.alt)},\n  },`
+      )
+      .join("\n");
+    const replacement = `// <optimized-images:start>\nexport const OPTIMIZED_GALLERY_IMAGES = [\n${serialized}\n];\n// <optimized-images:end>`;
+    const updated = existing.replace(
+      /\/\/ <optimized-images:start>[\s\S]*?\/\/ <optimized-images:end>/,
+      replacement
+    );
+    fs.writeFileSync(SHRINE_DATA_PATH, updated, "utf8");
+  }
+
+  return items.length;
 }
 
 async function optimizeSingleImage(fileName) {
@@ -122,9 +139,9 @@ async function main() {
   }
 
   if (supportedFiles.length === 0) {
-    const manifestCount = writeManifest();
+    const count = writeGalleryData();
     console.log(
-      `No supported images found in public/events/original/. Manifest updated (${manifestCount} optimized image(s)).`
+      `No supported images found in public/events/original/. Gallery data updated (${count} optimized image(s)).`
     );
     return;
   }
@@ -159,7 +176,7 @@ async function main() {
     }
   }
 
-  const manifestCount = writeManifest();
+  const count = writeGalleryData();
   const totalSaved = totalOriginal - totalOptimized;
   const totalPct = totalOriginal > 0 ? (totalSaved / totalOriginal) * 100 : 0;
 
@@ -168,7 +185,7 @@ async function main() {
   console.log(`Original  : ${formatBytes(totalOriginal)}`);
   console.log(`Optimized : ${formatBytes(totalOptimized)}`);
   console.log(`Saved     : ${formatBytes(totalSaved)} (${totalPct.toFixed(1)}%)`);
-  console.log(`Manifest  : ${manifestCount} optimized image(s) registered for Events Gallery`);
+  console.log(`Gallery   : ${count} optimized image(s) registered in shrineData.js`);
 }
 
 main().catch((err) => {

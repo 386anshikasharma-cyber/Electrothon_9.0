@@ -5,7 +5,7 @@ import Hero from "./Hero";
 import About from "./About";
 import Atmosphere from "./Atmosphere";
 import MotionLab from "./MotionLab";
-import EventsGallery from "./EventsGallery";
+import EventsGallery from "../Gallery/EventsGallery";
 import {makeScope} from "./effects/scope";
 import {startShrine} from "./effects/shrine";
 import {startTransition} from "./effects/transition";
