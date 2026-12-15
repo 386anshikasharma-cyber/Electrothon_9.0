@@ -8,17 +8,43 @@ export default function Atmosphere() {
   const [courtyardSrc, setCourtyardSrc] = useState(undefined);
 
   useEffect(() => {
-    const loadCourtyard = () => setCourtyardSrc(courtyard.src);
-    const id =
-      typeof window.requestIdleCallback === "function"
-        ? window.requestIdleCallback(loadCourtyard, { timeout: 2500 })
-        : window.setTimeout(loadCourtyard, 1500);
-    return () => {
-      if (typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(id);
-      } else {
-        window.clearTimeout(id);
+    let loaded = false;
+    const loadCourtyard = () => {
+      if (loaded) return;
+      loaded = true;
+      setCourtyardSrc(courtyard.src);
+    };
+
+    if (window.scrollY > 10) {
+      loadCourtyard();
+      return;
+    }
+
+    const onScroll = () => {
+      if (window.scrollY > 10) {
+        loadCourtyard();
       }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    let observer;
+    const aboutEl = document.getElementById("about");
+    if (aboutEl && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            loadCourtyard();
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "300px" }
+      );
+      observer.observe(aboutEl);
+    }
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (observer) observer.disconnect();
     };
   }, []);
 
