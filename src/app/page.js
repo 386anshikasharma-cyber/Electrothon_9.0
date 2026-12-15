@@ -1,12 +1,15 @@
-"use client";
+import dynamic from "next/dynamic";
 import MainPage from "@/components/MainPage/MainPage";
-import EventsGallery from "@/components/Gallery/EventsGallery";
-import RunOfShow from "@/components/RunOfShow/RunOfShow";
-//import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
+import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 
-export default function Home() { return <>
-<MainPage />
-<EventsGallery />
-<RunOfShow />
-</>; 
+const RunOfShow = dynamic(() => import("@/components/RunOfShow/RunOfShow"));
+
+export default function Home() {
+  return (
+    <>
+      <MainPage />
+      <EventsGalleryLoader />
+      <RunOfShow />
+    </>
+  );
 }
