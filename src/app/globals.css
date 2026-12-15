@@ -42,8 +42,30 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.apply-button,
+.apply-button iframe {
+  background: transparent !important;
+  color-scheme: light !important;
+  border: none !important;
+}
+
+.apply-button {
+  width: 312px;
+  max-width: 100%;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+}
+
+.apply-button iframe {
+  width: 100%;
+  height: 100%;
+}
+
+.devfolio-wrapper {
+  margin-top: clamp(32px, 5vw, 64px);
+}
+
+.countdown-wrapper {
+  margin-bottom: clamp(28px, 6vh, 72px);
 }
