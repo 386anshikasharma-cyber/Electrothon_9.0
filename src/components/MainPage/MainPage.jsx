@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
 import About from "./About";
-import Sponsers from '../Sponsers/Sponsers';
+import Sponsers from '../Sponsors/Sponsors';
 import Atmosphere from "./Atmosphere";
 import MotionLab from "./MotionLab";
 import { makeScope } from "./effects/scope";

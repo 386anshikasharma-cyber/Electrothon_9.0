@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import styles from "./Sponsers.module.css";
+import styles from "./Sponsors.module.css";
 
 /*const titleSponsor = {
   name: "Google DeepMind",
@@ -167,7 +167,7 @@ export default function Sponsers() {
 
         <div className={styles.tierBlock}>
           <PopUp delay={0} threshold={0.15}>
-            <h3 className={styles.tierHeading}>COINSEER SPONSORS</h3>
+            {/* <h3 className={styles.tierHeading}>COINSEER SPONSORS</h3> */}
           </PopUp>
 
           <div className={styles.gridThree}>
