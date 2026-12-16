@@ -210,11 +210,7 @@ export default function ContactFooter() {
 
       <div className={styles.container}>
         <div className={styles.contactBlock}>
-          <h2
-            id="contact-heading"
-            className={styles.mainTitle}
-            style={{ fontFamily: cinzel.style.fontFamily, fontWeight: 700 }}
-          >
+          <h2 id="contact-heading" className={styles.mainTitle}>
             LET&apos;S TALK ABOUT EVERYTHING!
           </h2>
 

@@ -49,6 +49,8 @@
 
 .mainTitle {
   margin: 0 0 clamp(32px, 4vw, 52px);
+  font-family: var(--font-heading), serif;
+  font-weight: 700;
   text-align: center;
   text-transform: uppercase;
   font-size: clamp(28px, 4.2vw, 54px);
