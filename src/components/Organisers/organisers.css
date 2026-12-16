@@ -54,6 +54,7 @@
 
 .organizers-title {
   margin: 0;
+  font-family: var(--font-heading), serif;
   text-align: center;
   text-transform: uppercase;
   font-size: clamp(42px, 5vw, 80px);

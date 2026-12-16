@@ -36,7 +36,7 @@
 
 .title {
   margin: 0;
-  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
   font-size: clamp(2rem, 4.5vw, 3.2rem);
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -75,8 +75,9 @@
 }
 
 .tierHeading {
+  margin: 0 0 20px;
   text-align: center;
-  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
   font-size: clamp(0.95rem, 1.6vw, 1.15rem);
   font-weight: 600;
   letter-spacing: 0.2em;

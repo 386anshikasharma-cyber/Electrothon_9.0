@@ -1,11 +1,8 @@
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 import type { CSSProperties } from "react";
-import { Cinzel } from "next/font/google";
 import Image from "next/image";
 import "./organisers.css";
-
-const cinzel = Cinzel({ subsets: ["latin"], weight: "700", display: "swap" });
 
 const IMAGE_EXTENSIONS = /\.(webp|png|jpe?g|avif)$/i;
 
@@ -151,7 +148,7 @@ export default async function Organizers() {
         <h2
           id="organizers-heading"
           className="organizers-title"
-          style={{ fontFamily: cinzel.style.fontFamily, fontWeight: 700 }}
+          style={{ fontWeight: 700 }}
         >
           ORGANIZERS
         </h2>

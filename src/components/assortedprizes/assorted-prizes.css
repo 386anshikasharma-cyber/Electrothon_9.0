@@ -59,7 +59,7 @@ body.impact-shake { animation: cameraImpact 0.36s cubic-bezier(0.36, 0.07, 0.19,
   letter-spacing: 1.5px; color: rgba(242, 236, 225, 0.75);
 }
 .bounty-archives .chapter-stamp h1 {
-  font-family: var(--font-yuji), var(--font-noto-serif-jp), serif;
+  font-family: var(--font-heading), var(--font-yuji), var(--font-noto-serif-jp), serif;
   font-size: 2.1rem; letter-spacing: 1.5px; color: var(--washi-cream);
 }
 .bounty-archives .header-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -137,7 +137,7 @@ body.impact-shake { animation: cameraImpact 0.36s cubic-bezier(0.36, 0.07, 0.19,
   font-size: 2.8rem; line-height: 1; color: var(--sumi-black); filter: url(#sumi-brush-roughness);
 }
 .bounty-archives .english-sub { display: flex; flex-direction: column; }
-.bounty-archives .english-sub strong { font-family: var(--font-noto-serif-jp), serif; font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; color: var(--sumi-black); }
+.bounty-archives .english-sub strong { font-family: var(--font-heading), var(--font-noto-serif-jp), serif; font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; color: var(--sumi-black); }
 .bounty-archives .english-sub span { font-family: var(--font-ibm-mono), monospace; font-size: 0.7rem; font-weight: 700; color: var(--vermilion-red); }
 .bounty-archives .hanko-mark {
   border: 2.5px solid var(--vermilion-red); color: var(--vermilion-red);

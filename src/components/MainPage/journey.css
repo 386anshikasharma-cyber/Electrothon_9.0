@@ -24,8 +24,8 @@
 .electrothon-journey .body{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:13px;padding-bottom:3vh}
 .electrothon-journey .kicker{display:flex;align-items:center;gap:12px;letter-spacing:.25em;font-size:11px;color:#e0c29a;font-weight:600;text-transform:uppercase}
 .electrothon-journey .kicker:before,.electrothon-journey .kicker:after{content:"";display:block;width:34px;height:1px;background:#b59567}
-.electrothon-journey .body h1{margin:0;font-family:Goldman,"Arial Black",Arial,sans-serif;font-size:clamp(39px,6.5vw,116px);font-weight:900;letter-spacing:.018em;line-height:.98;text-shadow:0 4px 28px #050b10c0;max-width:100%}
-.electrothon-journey .body h2{font:italic 500 clamp(21px,2.5vw,44px) Georgia,serif;letter-spacing:.045em;margin:4px 0 16px;text-shadow:0 3px 18px #020609}
+.electrothon-journey .body h1{margin:0;font-family:var(--font-heading),Goldman,"Arial Black",Arial,sans-serif;font-size:clamp(39px,6.5vw,116px);font-weight:900;letter-spacing:.018em;line-height:.98;text-shadow:0 4px 28px #050b10c0;max-width:100%}
+.electrothon-journey .body h2{font:italic 500 clamp(21px,2.5vw,44px) var(--font-heading),Georgia,serif;font-family:var(--font-heading),Georgia,serif;letter-spacing:.045em;margin:4px 0 16px;text-shadow:0 3px 18px #020609}
 .electrothon-journey .cta{display:inline-flex;align-items:center;justify-content:center;gap:22px;padding:14px 31px;min-width:200px;border:1px solid #e1c291;background:#161b1caa;box-shadow:inset 0 0 0 3px #10171655,0 5px 20px #0004;color:#f9e8ce;font-size:13px;font-weight:700;letter-spacing:.18em;transition:background .2s,box-shadow .2s}
 .electrothon-journey .cta:hover{background:#6a4937c0;box-shadow:0 0 26px #d5a46440}
 .electrothon-journey .countdown{display:flex;justify-content:center;gap:12px;padding-bottom:1vh}
@@ -149,8 +149,7 @@
 /* Scoped integration overrides. */
 html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overflow-x:clip;overscroll-behavior-y:none}
 .electrothon-journey{width:100%;background:#08121b;color:#f3efe5;font-family:Arial,Helvetica,sans-serif;isolation:isolate}
-@font-face{font-family:'Japan Ramen Local';src:local('JAPAN RAMEN'),local('JAPANRAMEN'),local('Japan Ramen'),local('JAPAN RAMEN Regular');font-style:normal;font-weight:400;font-display:swap}
-.electrothon-journey .body h1{font-family:'Japan Ramen Local','Japan Ramen',Goldman,'Arial Black',Arial,sans-serif}
+.electrothon-journey .body h1{font-family:var(--font-heading),Goldman,'Arial Black',Arial,sans-serif}
 .electrothon-journey .header{position:absolute;top:clamp(18px,3vw,46px);left:clamp(20px,4.8vw,86px);right:clamp(20px,4.8vw,86px);z-index:4}
 .electrothon-journey .site{padding-top:calc(clamp(18px,3vw,46px) + 42px)}
 .electrothon-journey .nav a,.electrothon-journey .nav span{font-size:clamp(10px,.92vw,14px);font-weight:600;letter-spacing:.08em;color:#ece9e3;text-transform:uppercase;white-space:nowrap}
@@ -161,7 +160,7 @@ html:has(.electrothon-journey),body:has(.electrothon-journey){height:auto;overfl
 .electrothon-journey .cta{text-decoration:none}
 .electrothon-journey .hero.clean .header{visibility:hidden}
 .electrothon-journey .panel[hidden],.electrothon-journey .tools[hidden]{display:none}
-.electrothon-journey .about-content h2{font-family:Arial,Helvetica,sans-serif}
+.electrothon-journey .about-content h2{font-family:var(--font-heading),Arial,Helvetica,sans-serif}
 @media(max-width:850px){.electrothon-journey .header{top:22px;left:24px;right:24px}.electrothon-journey .mobile-toggle{display:block}.electrothon-journey .nav[data-open=true]{display:flex;position:absolute;top:54px;right:0;flex-direction:column;align-items:stretch;gap:16px;background:#101a22f5;border:1px solid #c8aa7b75;padding:20px;min-width:180px}.electrothon-journey .nav a,.electrothon-journey .nav span{font-size:12px}.electrothon-journey .site{padding-top:64px}}
 
 /* About Us editorial layout: keep the existing animated entrance transform. */

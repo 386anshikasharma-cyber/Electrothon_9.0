@@ -16,8 +16,8 @@
   --ros-gold: #c8aa7b;
   --ros-vermilion: #a44335;
 
-  --ros-display-font: "Japan Ramen Local", "Japan Ramen", var(--font-yuji), serif;
-  --ros-title-font: var(--font-shippori-b1), var(--font-noto-jp), Georgia, serif;
+  --ros-display-font: var(--font-heading), var(--font-yuji), serif;
+  --ros-title-font: var(--font-heading), var(--font-shippori-b1), var(--font-noto-jp), Georgia, serif;
   --ros-body-font: var(--font-space-grotesk), Arial, sans-serif;
   --ros-jp-font: var(--font-noto-jp), "Hiragino Mincho ProN", "Yu Mincho", serif;
 
