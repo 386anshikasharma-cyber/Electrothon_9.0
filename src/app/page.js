@@ -3,6 +3,7 @@ import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
 import RunOfShowLoader from "@/components/Timeline/RunOfShowLoader";
 import Sponsors from "@/components/Sponsors/Sponsors";
 import Organizers from "@/components/Organisers/Organisers";
+import ContactFooter from "@/components/ContactFooter/ContactFooter";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <RunOfShowLoader />
       <Sponsors />
       <Organizers />
+      <ContactFooter />
     </>
   );
 }
