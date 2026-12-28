@@ -1,22 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Inter, Noto_Serif_JP } from "next/font/google";
-import styles from "./Testimonials.module.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const notoSerifJp = Noto_Serif_JP({
-  subsets: ["latin"],
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-noto-jp",
-});
+import "./Testimonials.css";
 
 const TESTIMONIALS = [
   {
@@ -51,171 +36,219 @@ const TESTIMONIALS = [
   },
 ];
 
-const STAR_INDICES = [0, 1, 2, 3, 4];
+const PETAL_COUNT = 24;
+const SPARK_COUNT = 14;
+const AUTO_ADVANCE_MS = 6500;
+const SWIPE_THRESHOLD_PX = 40;
 
+/** Deterministic PRNG (Mulberry32) so SSR and client hydration match identically. */
+function createSeededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function buildParticles() {
+  const rand = createSeededRandom(20260901);
+
+  const petals = Array.from({ length: PETAL_COUNT }, () => {
+    const size = 7 + rand() * 9;
+    return {
+      "--petal-left": `${(rand() * 100).toFixed(2)}%`,
+      "--petal-size": `${size.toFixed(2)}px`,
+      "--petal-opacity": (0.38 + rand() * 0.46).toFixed(3),
+      "--petal-duration": `${(11 + rand() * 13).toFixed(2)}s`,
+      "--petal-delay": `${(-rand() * 24).toFixed(2)}s`,
+      "--petal-drift": `${(-90 + rand() * 180).toFixed(2)}px`,
+      "--petal-rotation": `${(rand() * 360).toFixed(2)}deg`,
+    };
+  });
+
+  const sparks = Array.from({ length: SPARK_COUNT }, () => {
+    const size = 3 + rand() * 4;
+    return {
+      "--spark-left": `${(rand() * 100).toFixed(2)}%`,
+      "--spark-size": `${size.toFixed(2)}px`,
+      "--spark-opacity": (0.35 + rand() * 0.45).toFixed(3),
+      "--spark-duration": `${(9 + rand() * 10).toFixed(2)}s`,
+      "--spark-delay": `${(-rand() * 18).toFixed(2)}s`,
+      "--spark-drift": `${(-45 + rand() * 90).toFixed(2)}px`,
+    };
+  });
+
+  return { petals, sparks };
+}
+
+const { petals: PETALS, sparks: SPARKS } = buildParticles();
+
+function getCardPosition(index, activeIndex, total) {
+  const offset = (index - activeIndex + total) % total;
+  if (offset <= 2) return String(offset);
+  if (total > 3 && offset === total - 1) return "out";
+  return "far";
+}
+
+/**
+ * Interactive stacked testimonial card deck for Electrothon 9.0.
+ */
 export default function Testimonials() {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const touchStartX = useRef(null);
-  const count = TESTIMONIALS.length;
+  const [resetTick, setResetTick] = useState(0);
 
-  const next = useCallback(() => {
-    setActive((prev) => (prev + 1) % count);
-  }, [count]);
+  const touchStartRef = useRef(null);
+  const justSwipedRef = useRef(false);
+  const swipeResetTimerRef = useRef(null);
 
-  const prev = useCallback(() => {
-    setActive((prev) => (prev - 1 + count) % count);
-  }, [count]);
+  const total = TESTIMONIALS.length;
+
+  const stepCard = useCallback(
+    (delta) => {
+      setActive((current) => (current + delta + total) % total);
+      setResetTick((tick) => tick + 1);
+    },
+    [total]
+  );
 
   useEffect(() => {
-    if (
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return undefined;
-    }
+    if (paused || total <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const id = setInterval(() => {
-      if (!paused) {
-        next();
+    const intervalId = window.setInterval(() => {
+      setActive((current) => (current + 1) % total);
+    }, AUTO_ADVANCE_MS);
+
+    return () => window.clearInterval(intervalId);
+  }, [paused, resetTick, total]);
+
+  useEffect(() => {
+    return () => {
+      if (swipeResetTimerRef.current !== null) {
+        window.clearTimeout(swipeResetTimerRef.current);
       }
-    }, 6500);
+    };
+  }, []);
 
-    return () => clearInterval(id);
-  }, [paused, next]);
-
-  const getPosition = (index) => {
-    const p = (index - active + count) % count;
-    if (p <= 2) return String(p);
-    if (count > 3 && p === count - 1) return "out";
-    return "far";
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "ArrowRight") next();
-    if (e.key === "ArrowLeft") prev();
-  };
-
-  const handleTouchStart = (e) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e) => {
-    if (touchStartX.current == null) return;
-    const dx = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(dx) > 40) {
-      if (dx < 0) next();
-      else prev();
+  const handleCardClick = (pos) => {
+    if (justSwipedRef.current) {
+      justSwipedRef.current = false;
+      return;
     }
-    touchStartX.current = null;
+    if (pos === "0") {
+      stepCard(1);
+    }
+  };
+
+  const handleKeyDown = (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      stepCard(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      stepCard(-1);
+    }
+  };
+
+  const handleTouchStart = (event) => {
+    const touch = event.touches[0];
+    touchStartRef.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+    setPaused(true);
+  };
+
+  const handleTouchEnd = (event) => {
+    setPaused(false);
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    if (!start) return;
+
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > SWIPE_THRESHOLD_PX && Math.abs(dx) > Math.abs(dy) * 1.15) {
+      justSwipedRef.current = true;
+      if (swipeResetTimerRef.current !== null) {
+        window.clearTimeout(swipeResetTimerRef.current);
+      }
+      swipeResetTimerRef.current = window.setTimeout(() => {
+        justSwipedRef.current = false;
+      }, 350);
+      stepCard(dx < 0 ? 1 : -1);
+    }
+  };
+
+  const handleTouchCancel = () => {
+    touchStartRef.current = null;
+    setPaused(false);
   };
 
   return (
     <section
-      className={`${styles.tmSection} ${inter.variable} ${notoSerifJp.variable}`}
+      className="tm-section"
       id="testimonials"
       aria-labelledby="testimonials-heading"
     >
-      <div className={styles.tmWrap}>
-        <div className={styles.tmCopy}>
-          <span className={styles.tmEyebrow}>
-            <span className={styles.jp}>証言</span> Voices
-          </span>
-          <h2 id="testimonials-heading" className={styles.tmTitle}>
-            What they say <em>about us</em>
+      <div className="tm-petal-layer" aria-hidden="true">
+        {PETALS.map((style, index) => (
+          <span key={`petal-${index}`} className="tm-petal" style={style} />
+        ))}
+        {SPARKS.map((style, index) => (
+          <span key={`spark-${index}`} className="tm-spark" style={style} />
+        ))}
+      </div>
+
+      <div className="tm-wrap">
+        <div className="tm-copy">
+          <h2 className="tm-title" id="testimonials-heading">
+            TESTIMONIALS
           </h2>
-          <p className={styles.tmSub}>
+          <p className="tm-sub">
             Hear from the builders, winners and mentors who stepped through the
             shrine gates and turned their setbacks into something golden.
           </p>
-          <svg
-            className={styles.tmDivider}
-            viewBox="0 0 220 24"
-            aria-hidden="true"
-          >
-            <path d="M0 12 C12 12 12 2 24 2 S36 12 48 12 S60 22 72 22 S84 12 96 12 S108 2 120 2 S132 12 144 12 S156 22 168 22 S180 12 192 12 S204 2 220 2" />
-          </svg>
-          <div className={styles.tmControls}>
-            <button
-              type="button"
-              className={styles.tmBtn}
-              onClick={prev}
-              aria-label="Previous"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M15 5l-7 7 7 7" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              className={styles.tmBtn}
-              onClick={next}
-              aria-label="Next"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-            <div className={styles.tmDots}>
-              {TESTIMONIALS.map((item, i) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  className={`${styles.tmDot} ${i === active ? styles.on : ""}`}
-                  onClick={() => setActive(i)}
-                  aria-label={`Show ${i + 1}`}
-                />
-              ))}
-            </div>
-          </div>
         </div>
 
         <div
-          className={styles.tmDeck}
+          className="tm-deck"
+          id="deck"
           tabIndex={0}
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Testimonials"
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") setPaused(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType === "mouse") setPaused(false);
+          }}
           onKeyDown={handleKeyDown}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchCancel}
         >
-          {TESTIMONIALS.map((item, i) => {
-            const pos = getPosition(i);
+          {TESTIMONIALS.map((item, index) => {
+            const pos = getCardPosition(index, active, total);
+            const isFront = pos === "0";
             return (
               <article
                 key={item.name}
-                className={styles.tmCard}
+                className="tm-card"
                 data-pos={pos}
-                onClick={() => {
-                  if (pos === "0") next();
-                }}
+                aria-hidden={!isFront}
+                onClick={() => handleCardClick(pos)}
               >
-                <div className={styles.tmCardBody}>
-                  <div className={styles.tmStars} aria-hidden="true">
-                    {STAR_INDICES.map((s) => (
-                      <svg key={s} viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l2.9 6.6 7.1.7-5.3 4.8 1.5 7-6.2-3.7-6.2 3.7 1.5-7L2 9.3l7.1-.7z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <p className={styles.tmText}>&ldquo;{item.quote}&rdquo;</p>
-                  <div className={styles.tmPerson}>
-                    <div className={styles.tmAvatar}>{item.name[0]}</div>
+                <div className="tm-card-body">
+                  <p className="tm-text">{`\u201c${item.quote}\u201d`}</p>
+                  <div className="tm-person">
+                    <div className="tm-avatar">{item.name.charAt(0)}</div>
                     <div>
-                      <span className={styles.tmName}>{item.name}</span>
-                      <span className={styles.tmRole}>{item.role}</span>
+                      <span className="tm-name">{item.name}</span>
+                      <span className="tm-role">{item.role}</span>
                     </div>
                   </div>
                 </div>

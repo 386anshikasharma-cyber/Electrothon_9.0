@@ -1,220 +1,122 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Noto+Serif+JP:wght@900&display=swap");
+
 .section {
   position: relative;
-  width: 100%;
-  padding: 96px 24px 120px;
-  background: linear-gradient(180deg, #060b16 0%, #091326 50%, #050912 100%);
-  color: #f4efe6;
   overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  color: #f3e6cf;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  background-color: #14090c;
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
+.inner {
   box-sizing: border-box;
-}
-
-.wrapper {
-  max-width: 1120px;
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
+  padding: clamp(70px, 7vw, 90px) 20px clamp(80px, 10vw, 130px);
 }
 
-/* Scroll Pop Animation */
-.popItem {
-  opacity: 0;
-  transform: translateY(24px) scale(0.95);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.65s cubic-bezier(0.34, 1.4, 0.64, 1);
-  will-change: transform, opacity;
-}
-
-.popped {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* Header */
-.header {
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
   text-align: center;
-  margin-bottom: 64px;
 }
-
 .title {
   margin: 0;
-  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
   font-weight: 700;
+  font-size: clamp(30px, 6vw, 64px);
+  line-height: 1.05;
   letter-spacing: 0.14em;
-  color: #f7efe2;
-  text-shadow:
-    0 0 22px rgba(224, 92, 46, 0.35),
-    0 2px 12px rgba(0, 0, 0, 0.75);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+}
+.jp {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 900;
+  font-size: clamp(26px, 5vw, 60px);
+  line-height: 1;
+  color: #e9c46a;
+  letter-spacing: 0.12em;
+  text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
 }
 
-.kanji {
-  display: inline-block;
-  margin-left: 12px;
-  font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
-  font-size: 0.72em;
-  font-weight: 600;
-  color: #e05c2e;
-  text-shadow: 0 0 18px rgba(224, 92, 46, 0.55);
-  vertical-align: middle;
-}
-
-.divider {
-  width: 120px;
-  height: 2px;
-  margin: 20px auto 0;
-  background: linear-gradient(90deg, transparent, #f3c65f, #e05c2e, transparent);
-  box-shadow: 0 0 14px rgba(243, 198, 95, 0.45);
-}
-
-/* Tier Sections */
-.tierBlock {
-  margin-bottom: 56px;
-}
-
-.tierBlock:last-child {
-  margin-bottom: 0;
-}
-
-.tierHeading {
-  margin: 0 0 20px;
-  text-align: center;
-  font-family: var(--font-heading), Georgia, "Times New Roman", serif;
-  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  color: #f3c65f;
-  text-shadow: 0 0 14px rgba(243, 198, 95, 0.32);
-}
-
-/* Grids */
-.gridTwo {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.gridThree {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-.centerSpan {
-  grid-column: 1 / -1;
+/* ---------- ROW: 3 side by side on laptop, wraps on smaller screens ---------- */
+.row {
   display: flex;
   justify-content: center;
-}
-.centerSpan .card{
-  max-width: 360px;
-  width: 100%;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px 36px;
+  margin-top: clamp(50px, 8vw, 90px);
 }
 
-/* Sponsor Cards — Red-Black Gradient + Yellow/Gold Layout */
-.card {
+/* ---------- PLANK ---------- */
+.plank {
+  position: relative;
+  display: block;
+  width: min(320px, 88vw);
+  text-decoration: none;
+  transform-origin: 50% 0;
+  transition: transform 0.8s cubic-bezier(0.3, 1.5, 0.5, 1), opacity 0.6s ease;
+  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.6));
+  -webkit-tap-highlight-color: transparent;
+}
+.plankImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* logo sits on the wooden part of the plank */
+.logoBox {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 25%;
+  bottom: 18%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  min-height: 180px;
-  padding: 20px;
-  box-sizing: border-box;
-  overflow: hidden;
-  border-radius: 16px;
-  background: linear-gradient(155deg, rgba(118, 18, 22, 0.88) 0%, rgba(28, 7, 10, 0.95) 55%, rgba(9, 9, 13, 0.98) 100%);
-  border: 1px solid rgba(243, 198, 95, 0.68);
-  box-shadow:
-    0 12px 28px rgba(0, 0, 0, 0.55),
-    0 0 18px rgba(243, 198, 95, 0.14),
-    inset 0 1px 0 rgba(255, 224, 130, 0.22);
-  text-decoration: none;
-  transition:
-    transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1),
-    border-color 0.3s ease,
-    box-shadow 0.3s ease;
 }
-
-.card:hover {
-  transform: translateY(-5px) scale(1.015);
-  border-color: #ffd466;
-  box-shadow:
-    0 18px 36px rgba(0, 0, 0, 0.65),
-    0 0 24px rgba(243, 198, 95, 0.34),
-    inset 0 1px 0 rgba(255, 232, 163, 0.35);
-}
-
-.titleCard {
-  min-height: 230px;
-  border-color: rgba(255, 212, 102, 0.85);
-  box-shadow:
-    0 14px 34px rgba(0, 0, 0, 0.6),
-    0 0 24px rgba(243, 198, 95, 0.22),
-    inset 0 1px 0 rgba(255, 232, 163, 0.28);
-}
-
-.partnerCard {
-  min-height: 200px;
-}
-
-/* Full-Box Logo Sizing */
-.logo {
-  width: 100%;
-  height: 100%;
+.logoBox img {
   max-width: 100%;
-  max-height: 145px;
+  max-height: 100%;
   object-fit: contain;
-  filter: none;
-  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+}
+.nameText {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: #f3e6cf;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-.titleCard .logo {
-  max-height: 185px;
+/* scroll animation states */
+.hidden {
+  opacity: 0;
+  transform: translateY(-46px) rotate(-4deg);
+}
+.shown {
+  opacity: 1;
+  transform: none;
+}
+.shown:hover,
+.shown:focus-visible {
+  transform: rotate(-3deg);
+  outline: none;
 }
 
-.partnerCard .logo {
-  max-height: 155px;
+@media (max-width: 600px) {
+  .row { gap: 30px 0; }
 }
-
-.card:hover .logo {
-  transform: scale(1.04);
-}
-
-/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
-  .popItem {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .card,
-  .logo {
-    transition: none;
-  }
-}
-
-/* Responsive */
-@media (max-width: 900px) {
-  .gridThree {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  .section {
-    padding: 76px 18px 96px;
-  }
-
-  .gridTwo,
-  .centerSpan {
-  grid-column: 1 / -1;
-}
-  .gridThree {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    min-height: 160px;
-  }
-
-  .titleCard {
-    min-height: 195px;
-  }
+  .plank { transition: none; }
 }

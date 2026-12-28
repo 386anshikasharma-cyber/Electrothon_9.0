@@ -1,16 +1,82 @@
 "use client";
-import { useState } from "react";
-import Image from "next/image";
-import specLogo from "../../../public/images/spec-logo.png";
-import "./navbar-logos.css";
-const upcoming = [["Themes","themes"],["Challenges","challenges"]];
-export default function Navbar({navigate}) {
-  const [open,setOpen]=useState(false);
-  function go(e,end){e.preventDefault();setOpen(false);navigate(end);}
-  function scrollToSection(e,id){e.preventDefault();setOpen(false);const el=document.getElementById(id);if(!el)return;const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"});}
-  return <header className="header"><a className="brand" href="#home" onClick={e=>go(e,false)} aria-label="SPEC NIT Hamirpur — home"><Image className="spec-logo" src={specLogo} alt="SPEC NIT Hamirpur" width={662} height={373} priority /></a><nav className="nav" id="electrothon-nav" aria-label="Main navigation" data-open={open}><a href="#home" id="navHome" onClick={e=>go(e,false)}>Home</a><a href="#aboutContent" id="navAbout" onClick={e=>go(e,true)}>About</a><a href="#run-of-show" id="navSchedule" onClick={e=>scrollToSection(e,"run-of-show")}>Timeline</a><a href="#sponsors" id="navSponsors" onClick={e=>scrollToSection(e,"sponsors")}>Sponsors</a>{upcoming.map(([label,id])=><span key={id} aria-disabled="true" title="Section not yet implemented">{label}</span>)}<a href="#faqs" id="navFaqs" onClick={e=>scrollToSection(e,"faqs")}>FAQs</a><a href="#contact" id="navContact" onClick={e=>scrollToSection(e,"contact")}>Contact</a><span className="nav-indicator" id="navIndicator" aria-hidden="true"/></nav><div className="eventtag mlh-badge-slot" aria-hidden="true">
-      {/* MLH application pending. Restore the image and remove aria-hidden only after acceptance.
-      eslint-disable-next-line @next/next/no-img-element
-      <img className="mlh-badge" src="https://s3.amazonaws.com/logged-assets/trust-badge/2026/mlh-trust-badge-2026-white.svg" alt="Major League Hacking — Official 2026 Season" />
-      */}</div><button className="mobile-toggle" type="button" aria-expanded={open} aria-controls="electrothon-nav" onClick={()=>setOpen(v=>!v)}>{open?"Close":"Menu"}</button></header>;
+
+import { useEffect, useId, useState } from "react";
+import { NAV_LINKS } from "@/config/event";
+import styles from "./MainPage.module.css";
+
+export default function Navbar({ ref, reducedMotion }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
+  const handleLinkClick = (event, href) => {
+    setMenuOpen(false);
+    if (!href.startsWith("#")) return;
+
+    const behavior = reducedMotion ? "auto" : "smooth";
+    if (href === "#home") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior });
+      return;
+    }
+
+    const target = document.getElementById(href.slice(1));
+    if (target) {
+      event.preventDefault();
+      target.scrollIntoView({ behavior, block: "start" });
+    }
+  };
+
+  return (
+    <nav ref={ref} aria-label="Primary" className={styles.nav}>
+      <div className={styles.navDesktop}>
+        {NAV_LINKS.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className={styles.navLink}
+            onClick={(event) => handleLinkClick(event, link.href)}
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <div className={styles.navMobile}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          aria-expanded={menuOpen}
+          aria-controls={menuId}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          MENU
+        </button>
+        {menuOpen && (
+          <div id={menuId} className={styles.mobileDropdown}>
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className={styles.mobileNavLink}
+                onClick={(event) => handleLinkClick(event, link.href)}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+    </nav>
+  );
 }
