@@ -1,51 +1,72 @@
 "use client";
-import { useEffect, useState } from "react";
-import "./shrine-clock.css";
 
-const DEFAULT_START = "2027-01-15T23:59:00+05:30";
-const labels = ["Days", "Hours", "Minutes", "Seconds"];
-const initial = labels.map(() => ({ value: "--", previous: "--" }));
+import { Fragment } from "react";
+import { useCountdown } from "./useCountdown";
+import styles from "./MainPage.module.css";
+import { CATS_AREA } from "./scene/config";
+import { COUNTDOWN_COPY } from "@/config/event";
 
-function FlipCard({ value, previous }) {
-  const changed = value !== previous;
-  return <div className="shrine-clock-card" aria-hidden="true">
-    <div className="shrine-clock-face shrine-clock-top"><span>{value}</span></div>
-    <div className="shrine-clock-face shrine-clock-bottom"><span>{value}</span></div>
-    {changed && <div className="shrine-clock-cycle" key={value}>
-      <div className="shrine-clock-face shrine-clock-bottom shrine-clock-old"><span>{previous}</span></div>
-      <div className="shrine-clock-face shrine-clock-top shrine-clock-out"><span>{previous}</span></div>
-      <div className="shrine-clock-face shrine-clock-bottom shrine-clock-in"><span>{value}</span></div>
-    </div>}
-    <i className="shrine-clock-hinge shrine-clock-hinge-left" />
-    <i className="shrine-clock-hinge shrine-clock-hinge-right" />
-  </div>;
-}
+const PLATES = [
+  { key: "days", unit: "DAYS" },
+  { key: "hours", unit: "HRS" },
+  { key: "minutes", unit: "MIN" },
+  { key: "seconds", unit: "SEC" },
+];
 
-export default function Countdown() {
-  const [digits, setDigits] = useState(initial);
-  useEffect(() => {
-    const configured = Date.parse(process.env.NEXT_PUBLIC_ELECTROTHON_START || DEFAULT_START);
-    const deadline = Number.isFinite(configured) ? configured : Date.parse(DEFAULT_START);
-    const tick = () => {
-      const n = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
-      const next = [Math.floor(n / 86400), Math.floor(n / 3600) % 24, Math.floor(n / 60) % 60, n % 60]
-        .map(v => String(v).padStart(2, "0"));
-      setDigits(old => old.every((v, i) => v.value === next[i]) ? old : old.map((v, i) =>
-        v.value === next[i] ? v : { value: next[i], previous: v.value === "--" ? next[i] : v.value }));
-    };
-    const first = setTimeout(tick, 0);
-    const timer = setInterval(tick, 250);
-    return () => { clearTimeout(first); clearInterval(timer); };
-  }, []);
-  const finished = digits.every(d => d.value === "00");
-  return <div className="countdown shrine-clock" role="timer" aria-label="Registration countdown" aria-live="off">
-    <div className="shrine-clock-caption">{finished ? "Registration opens now" : "Registration closes in"}</div>
-    <div className="shrine-clock-units">
-      {labels.map((label, i) => <div className="shrine-clock-unit" key={label}>
-        <span className="shrine-clock-readable">{digits[i].value} </span>
-        <FlipCard {...digits[i]} />
-        <small>{label}</small>
-      </div>)}
+export default function Countdown({ visible }) {
+  const countdown = useCountdown();
+
+  return (
+    <div
+      role="timer"
+      className={`${styles.countdownGroup} ${visible ? styles.countdownReady : ""}`}
+    >
+      <span className={styles.srOnly}>{countdown.srLabel}</span>
+      {PLATES.map((plate, index) => {
+        const x = `calc(var(--ox) + ${CATS_AREA.GROUP_CENTER_X} * var(--u) + ${CATS_AREA.TABLET_CENTER_DX} * var(--u) * var(--fit) + (${index} - 1.5) * ${CATS_AREA.CAT_PITCH} * var(--u) * var(--fit))`;
+        const valueY = `calc(var(--oy) + var(--cat-y) * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.VALUE_Y_RATIO}) * var(--u) * var(--fit))`;
+        const unitY = `calc(var(--oy) + var(--cat-y) * var(--u) + (${CATS_AREA.TABLET_CENTER_DY} - ${CATS_AREA.TABLET_H / 2} + ${CATS_AREA.TABLET_H * CATS_AREA.UNIT_Y_RATIO}) * var(--u) * var(--fit))`;
+        return (
+          <Fragment key={plate.key}>
+            <span
+              aria-hidden="true"
+              className={`${styles.countdownValue} ${countdown.isReady ? styles.countdownValueReady : styles.countdownValueHidden}`}
+              style={{
+                left: x,
+                top: valueY,
+                "--countdown-font-size": `calc(${CATS_AREA.VALUE_FONT} * var(--u) * var(--fit))`,
+              }}
+            >
+              {countdown[plate.key]}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`${styles.countdownUnit} ${countdown.isReady ? styles.countdownValueReady : styles.countdownValueHidden}`}
+              style={{
+                left: x,
+                top: unitY,
+                "--countdown-font-size": `calc(${CATS_AREA.UNIT_FONT} * var(--u) * var(--fit))`,
+              }}
+            >
+              {plate.unit}
+            </span>
+          </Fragment>
+        );
+      })}
+      <div
+        aria-hidden="true"
+        className={styles.countdownPill}
+        style={{
+          left: `calc(var(--ox) + ${CATS_AREA.PILL_CENTER_X} * var(--u))`,
+          top: `calc(var(--oy) + var(--pill-y) * var(--u))`,
+          width: "calc(var(--pill-w) * var(--u) * var(--fit))",
+          height: "calc(var(--pill-h) * var(--u))",
+        }}
+      >
+        {countdown.isClosed
+          ? COUNTDOWN_COPY.afterDeadline
+          : COUNTDOWN_COPY.beforeDeadline}
+      </div>
     </div>
-  </div>;
+  );
 }
