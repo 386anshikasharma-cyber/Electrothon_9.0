@@ -244,8 +244,8 @@ export default function ElectrothonAbout({
       }}
     >
       <style>{`${loadFonts
-          ? `@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&display=swap');`
-          : ""
+        ? `@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&display=swap');`
+        : ""
         }${CSS}`}</style>
 
       <div className="ab-sticky">
@@ -376,4 +376,134 @@ const CSS = `
   .ab-mstats .ab-stat strong{font-size:32px}
   .ab-mstats .ab-stat span{font-size:12px}
 }
+
+/* Responsive mobile corrections: prevent the postcard content from being clipped */
+@media (max-width: 760px) {
+  .ab-root,
+  .ab-root * {
+    box-sizing: border-box;
+  }
+
+  .ab-root {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+
+  .ab-sticky {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .ab-mobile {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 24px 16px 40px;
+    overflow: visible;
+  }
+
+  .ab-mobile article {
+    display: block;
+    width: 100%;
+    max-width: 560px;
+    min-width: 0;
+    margin: 0 auto 22px;
+    padding: 26px 20px;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .ab-mobile h2 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 8px;
+    font-size: clamp(27px, 8vw, 36px);
+    line-height: 1.12;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ab-mobile small {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    letter-spacing: .12em;
+  }
+
+  .ab-mobile p {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 14px;
+    font-size: clamp(15px, 4.2vw, 17px);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .ab-mobile .ab-strong {
+    font-size: clamp(14px, 3.8vw, 16px);
+    line-height: 1.5;
+    letter-spacing: .035em;
+  }
+
+  .ab-mstats {
+    display: grid;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ab-mstats .ab-stat {
+    min-width: 0;
+    max-width: 100%;
+    padding: 16px 8px;
+  }
+
+  .ab-mstats .ab-stat strong {
+    max-width: 100%;
+    font-size: clamp(25px, 7vw, 34px);
+  }
+
+  .ab-mstats .ab-stat span {
+    max-width: 100%;
+    font-size: clamp(10px, 2.8vw, 12px);
+    line-height: 1.4;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .ab-mobile {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .ab-mobile article {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .ab-mstats {
+    gap: 8px;
+  }
+
+  .ab-mstats .ab-stat {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+
 `;
