@@ -465,6 +465,8 @@ export default function Themes() {
 
         <>
             <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Black+Ops+One&display=swap');
+
     body {
       margin: 0;
       background: #07070d;
@@ -488,6 +490,30 @@ export default function Themes() {
       background: #07070d;
     }
 
+    #themes-heading {
+      position: absolute;
+      z-index: 5;
+      top: clamp(22px, 4.5vh, 58px);
+      left: 50%;
+      width: min(92%, 1100px);
+      margin: 0;
+      transform: translateX(-50%);
+      color: #fff8ed;
+      font-family: 'Black Ops One', 'Arial Black', Impact, sans-serif;
+      font-size: clamp(2.35rem, 6.5vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.95;
+      letter-spacing: 0.12em;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      text-shadow:
+        0 3px 0 rgba(75, 32, 48, 0.75),
+        0 8px 22px rgba(35, 12, 24, 0.5);
+      pointer-events: none;
+      user-select: none;
+    }
+
     #gl {
       position: absolute;
       inset: 0;
@@ -497,11 +523,28 @@ export default function Themes() {
       max-width: none;
       margin: 0;
     }
+
+    @media (max-width: 600px) {
+      #themes-heading {
+        top: max(20px, 3.5vh);
+        width: 94%;
+        font-size: clamp(2rem, 10vw, 3.25rem);
+        letter-spacing: 0.08em;
+      }
+    }
+
+    @media (max-width: 360px) {
+      #themes-heading {
+        font-size: 1.85rem;
+        letter-spacing: 0.06em;
+      }
+    }
   `}</style>
 
             <section id="theme">
                 <div id="track">
                     <div id="theme-stage">
+                        <h1 id="themes-heading">THEMES</h1>
                         <canvas id="gl" ref={glRef}></canvas>
                     </div>
                 </div>
