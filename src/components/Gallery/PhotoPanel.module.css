@@ -1,0 +1,101 @@
+.panelSlot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  pointer-events: auto;
+}
+
+.size_large {
+  width: clamp(460px, 44vw, 680px);
+}
+
+.size_medium {
+  width: clamp(400px, 38vw, 590px);
+}
+
+.size_small {
+  width: clamp(345px, 33vw, 520px);
+}
+
+.panelButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateZ(0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .panelButton:hover,
+  .panelButton:focus-visible {
+    transform: translateZ(38px) scale(1.07);
+    outline: none;
+  }
+}
+
+.panelButton:focus-visible {
+  outline: 2px solid #f3efe5;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+
+.panelFrame {
+  display: block;
+  width: 100%;
+  padding: clamp(6px, 0.65vw, 9px);
+  border-radius: 3px;
+  background: #1b1e1b;
+  border: 2px solid rgba(243, 239, 229, 0.82);
+  box-shadow:
+    0 22px 48px rgba(10, 12, 10, 0.78),
+    0 0 0 1px rgba(41, 45, 41, 0.9);
+  overflow: hidden;
+  transition: border-color 260ms ease, box-shadow 260ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+  .panelButton:hover .panelFrame,
+  .panelButton:focus-visible .panelFrame {
+    border-color: #f3efe5;
+    box-shadow:
+      0 28px 60px rgba(10, 12, 10, 0.86),
+      0 0 0 2px rgba(200, 155, 155, 0.55);
+  }
+}
+
+.panelImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 1px;
+  border: 1px solid rgba(243, 239, 229, 0.42);
+  box-sizing: border-box;
+}
+
+@media (max-width: 767px) {
+  .size_large {
+    width: clamp(260px, 72vw, 380px);
+  }
+
+  .size_medium {
+    width: clamp(235px, 66vw, 345px);
+  }
+
+  .size_small {
+    width: clamp(215px, 60vw, 310px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelButton {
+    transition-duration: 120ms;
+  }
+}
