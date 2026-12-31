@@ -2,7 +2,7 @@
 
 .section {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   min-height: 100vh;
   min-height: 100svh;
   color: #f3e6cf;
@@ -13,7 +13,21 @@
   background-repeat: no-repeat;
 }
 
+/* background stays still while you scroll */
+.section::before {
+  content: "";
+  display: block;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-bottom: -100vh;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center top;
+}
+
 .inner {
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   max-width: 1100px;
@@ -46,6 +60,15 @@
   text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
 }
 
+/* ---------- TIER NAMES ---------- */
+.tierName {
+  margin: 60px 0 0;
+  text-align: center;
+  font-size: clamp(24px, 4vw, 40px);
+  letter-spacing: 0.1em;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.9);
+}
+
 /* ---------- ROW: 3 side by side on laptop, wraps on smaller screens ---------- */
 .row {
   display: flex;
@@ -53,7 +76,7 @@
   align-items: flex-start;
   flex-wrap: wrap;
   gap: 40px 36px;
-  margin-top: clamp(50px, 8vw, 90px);
+  margin-top: 24px;
 }
 
 /* ---------- PLANK ---------- */
@@ -99,6 +122,15 @@
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
+/* ---------- BIG DEVFOLIO BOARD ---------- */
+.big .plank {
+  width: min(720px, 100%);
+}
+.big .logoBox img {
+  width: 100%;
+  height: 100%;
+}
+
 /* scroll animation states */
 .hidden {
   opacity: 0;
@@ -114,9 +146,36 @@
   outline: none;
 }
 
+/* phones: two boards per row */
 @media (max-width: 600px) {
-  .row { gap: 30px 0; }
+  .row { gap: 20px 10px; }
+  .plank { width: calc(50% - 5px); }
+  .nameText { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plank { transition: none; }
+}
+heading .title,
+.inner .tierName {
+  font-family: Arial, sans-serif !important;
+  font-weight: 800 !important;
+  color: #ffd166 !important;
+  text-shadow: 0 2px 6px #000 !important;
+}.big .plank {
+  width: min(380px, 90%) !important;
+}
+
+@media (max-width: 600px) {
+  .big .plank {
+    width: 75% !important;
+  }
+}.section::before {
+  margin-bottom: 0 !important;
+}
+
+.section .inner {
+  margin-top: -100vh !important;
+}.section .inner .tierName {
+  color: #c9a14a !important;
+  text-shadow: 0 2px 3px #2a1608, 0 0 10px #2a1608 !important;
 }
