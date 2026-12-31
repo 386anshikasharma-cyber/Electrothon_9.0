@@ -327,22 +327,14 @@ function createOrganizerCardTexture(member, imageEl, orewaFamily, maxAnisotropy 
   return tex;
 }
 
-export default function OrganizersCarousel({
-  heading = "MEET THE ORGANIZERS",
-  subtitle = "",
-  backgroundSrc = "/images/organizers/dojo-sakura-bg.webp",
-  members = TEAM_MEMBERS,
-}) {
-  const sectionRef = useRef(null);
-  const petalLayerRef = useRef(null);
+function CarouselRow({ members, label, ariaLabel, driftSpeed = 0.36 }) {
   const viewportRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
-    const section = sectionRef.current;
     const viewport = viewportRef.current;
     const canvas = canvasRef.current;
-    if (!section || !viewport || !canvas || !members.length) return undefined;
+    if (!viewport || !canvas || !members.length) return undefined;
 
     let disposed = false;
     let rafId = 0;
@@ -377,7 +369,7 @@ export default function OrganizersCarousel({
     let geometry = new THREE.PlaneGeometry(cardW, cardH, 28, 6);
 
     const orewaFamily =
-      getComputedStyle(section).getPropertyValue("--font-orewa").trim() ||
+      getComputedStyle(viewport).getPropertyValue("--font-orewa").trim() ||
       '"Orewa", system-ui, sans-serif';
 
     const loadedImgs = new Array(members.length).fill(null);
@@ -559,15 +551,14 @@ export default function OrganizersCarousel({
       const worldVisibleH = 2.0 * DIST0 * TAN_HALF_FOV;
       const worldVisibleW = camera.aspect * worldVisibleH;
       const widthShare =
-        camera.aspect < 0.78 ? 0.62 : camera.aspect < 1.15 ? 0.44 : 0.40;
+        camera.aspect < 0.78 ? 0.74 : camera.aspect < 1.15 ? 0.53 : 0.48;
       const heightShare =
-        camera.aspect < 0.78 ? 0.71 : camera.aspect < 1.15 ? 0.69 : 0.71;
+        camera.aspect < 0.78 ? 0.89 : camera.aspect < 1.15 ? 0.87 : 0.89;
       const maxCardW = Math.min(worldVisibleW * widthShare, worldVisibleH * heightShare * 0.6);
       cardH = Math.min(worldVisibleH * heightShare, maxCardW / 0.585);
       cardW = cardH * 0.59;
       pitch = cardW / (camera.aspect < 0.85 ? 0.94 : 0.92);
       cardPixelW = Math.max(120, w * (cardW / Math.max(0.01, worldVisibleW)));
-      syncPetalSpawns(section, petalLayerRef.current);
 
       const nextGeom = new THREE.PlaneGeometry(cardW, cardH, 28, 6);
       cards.forEach((c) => {
@@ -581,7 +572,6 @@ export default function OrganizersCarousel({
     }
 
     const ro = new ResizeObserver(resize);
-    ro.observe(section);
     ro.observe(viewport);
     resize();
 
@@ -607,8 +597,7 @@ export default function OrganizersCarousel({
         } else {
           velocity = 0;
           if (!motionQuery.matches && !isHovered && now >= pauseUntil) {
-            // Positive drift moves forward from index 0 (3rd year) through 2nd year sequentially
-            currentOffset += 0.36 * dt;
+            currentOffset += driftSpeed * dt;
           }
         }
       }
@@ -646,7 +635,50 @@ export default function OrganizersCarousel({
       });
       renderer.dispose();
     };
-  }, [members]);
+  }, [members, driftSpeed]);
+
+  if (!members.length) return null;
+
+  return (
+    <div className={styles.rowGroup}>
+      {label ? <p className={styles.rowLabel}>{label}</p> : null}
+      <div
+        ref={viewportRef}
+        className={styles.viewport}
+        tabIndex={0}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label={ariaLabel}
+      >
+        <canvas ref={canvasRef} className={styles.canvas} />
+      </div>
+    </div>
+  );
+}
+
+export default function OrganizersCarousel({
+  heading = "MEET THE ORGANIZERS",
+  subtitle = "",
+  backgroundSrc = "/images/organizers/dojo-sakura-bg.webp",
+  secondYearMembers = SECOND_YEAR_MEMBERS,
+  thirdYearMembers = THIRD_YEAR_MEMBERS,
+  members,
+}) {
+  const sectionRef = useRef(null);
+  const petalLayerRef = useRef(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const petalLayer = petalLayerRef.current;
+    if (!section || !petalLayer) return undefined;
+
+    const sync = () => syncPetalSpawns(section, petalLayer);
+    const ro = new ResizeObserver(sync);
+    ro.observe(section);
+    sync();
+
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <section
@@ -679,15 +711,28 @@ export default function OrganizersCarousel({
         {subtitle ? <p className={styles.subtitle}>{subtitle}</p> : null}
       </header>
 
-      <div
-        ref={viewportRef}
-        className={styles.viewport}
-        tabIndex={0}
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Curved Organizers Cards"
-      >
-        <canvas ref={canvasRef} className={styles.canvas} />
+      <div className={styles.rowsStack}>
+        {members ? (
+          <CarouselRow
+            members={members}
+            ariaLabel="Curved Organizers Cards"
+          />
+        ) : (
+          <>
+            <CarouselRow
+              members={thirdYearMembers}
+              label="3RD YEAR"
+              ariaLabel="3rd Year Organizers"
+              driftSpeed={0.38}
+            />
+            <CarouselRow
+              members={secondYearMembers}
+              label="2ND YEAR"
+              ariaLabel="2nd Year Organizers"
+              driftSpeed={0.34}
+            />
+          </>
+        )}
       </div>
     </section>
   );
