@@ -8,7 +8,7 @@ import MainPage from "@/components/MainPage/MainPage";
 import AboutUs from "@/components/AboutUs/AboutUs";
 import AssortedPrizes from "@/components/assortedprizes/AssortedPrizes";
 import OrganizersCarousel from "@/components/Organizers/OrganizersCarousel";
-// import EventsGalleryLoader from "@/components/Gallery/EventsGalleryLoader";
+import EventsGallery from "@/components/Gallery/EventsGallery";
 import Timeline from "@/components/Timeline/Timeline";
 import Sponsors from "@/components/Sponsors/Sponsors";
 import Testimonials from "@/components/Testimonials/Testimonials";
@@ -24,6 +24,9 @@ export default function Home() {
       <AboutUs />
       <Seam color="#9F736B" />
       <AssortedPrizes />
+      <Seam color="#292D29" />
+      <EventsGallery />
+      <Seam color="#4E3B63" height="18vh" />
       <OrganizersCarousel />
       <Seam color="#88809C" />
       <Timeline />

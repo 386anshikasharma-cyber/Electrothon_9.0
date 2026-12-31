@@ -1,0 +1,328 @@
+/* THE TORII JOURNEY — Japanese Spring Palette:
+   Ivory #F3EFE5 | Forest #35483B | Sage #A6AA91 | Muted Sakura #C89B9B | Burgundy #702F3B | Charcoal #292D29 */
+
+.journeySection {
+  position: relative;
+  width: 100%;
+  height: 500svh;
+  background: #292d29;
+  color: #f3efe5;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.journeyViewport {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #292d29 0%, #35483b 46%, #292d29 100%);
+  touch-action: pan-y;
+}
+
+.springSky {
+  position: absolute;
+  inset: -3%;
+  z-index: 0;
+  transform-origin: 50% 52%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.skyBgImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 52%;
+  filter: brightness(0.76) contrast(1.04) saturate(0.78) hue-rotate(-14deg);
+}
+
+.mistHorizon {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(41, 45, 41, 0.56) 0%,
+      rgba(53, 72, 59, 0.24) 36%,
+      rgba(41, 45, 41, 0.22) 70%,
+      rgba(41, 45, 41, 0.62) 100%
+    ),
+    radial-gradient(ellipse 68% 44% at 50% 48%, rgba(53, 72, 59, 0.22) 0%, transparent 72%),
+    radial-gradient(ellipse 40% 28% at 50% 48%, rgba(243, 239, 229, 0.08) 0%, transparent 70%);
+}
+
+/* 3D Perspective Stage */
+.stage {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  perspective: 1060px;
+  perspective-origin: 50% 54%;
+  overflow: hidden;
+}
+
+.world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.toriiSlot {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  width: clamp(620px, 92vw, 1380px);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.toriiSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lanternSlot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(64px, 8vw, 118px);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0%;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.lanternSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Ambient Drifting Sakura Petals in 3 Parallax Depth Layers */
+.petalLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.petalLayer_far {
+  z-index: 2;
+}
+
+.petalLayer_mid {
+  z-index: 1500;
+}
+
+.petalLayer_near {
+  z-index: 3500;
+}
+
+.sakuraPetal {
+  position: absolute;
+  top: -28px;
+  border-radius: 75% 25% 70% 30%;
+  background: linear-gradient(135deg, #f3efe5 0%, #c89b9b 58%, #9e6b72 100%);
+  will-change: transform, opacity;
+  pointer-events: none;
+  animation: sakuraFall 10s linear infinite;
+}
+
+.journeyViewport[data-active="false"] .sakuraPetal {
+  animation-play-state: paused;
+}
+
+.petal_near {
+  width: 18px;
+  height: 11px;
+}
+
+.petal_mid {
+  width: 13px;
+  height: 8px;
+  opacity: 0.78;
+}
+
+.petal_far {
+  width: 9px;
+  height: 6px;
+  opacity: 0.56;
+}
+
+@keyframes sakuraFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(-55px, 108vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+/* Section Heading (above the Torii pathway) */
+.journeyHeader {
+  position: absolute;
+  left: 50%;
+  top: clamp(46px, 6.2vh, 64px);
+  transform: translate3d(-50%, 0, 0);
+  z-index: 4000;
+  width: min(94vw, 920px);
+  text-align: center;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.title {
+  margin: 0;
+  color: #f3efe5;
+  font-family: var(--font-heading), sans-serif;
+  font-size: clamp(26px, 3.8vw, 48px);
+  line-height: 1.04;
+  letter-spacing: 0.08em;
+  text-shadow: 0 8px 28px rgba(24, 28, 24, 0.72);
+}
+
+.subtitle {
+  margin: 6px auto 0;
+  max-width: 440px;
+  color: rgba(243, 239, 229, 0.82);
+  font-size: clamp(12px, 1.1vw, 13.5px);
+  line-height: 1.4;
+}
+
+/* Full-Image Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lightboxBackdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 28, 24, 0.88);
+}
+
+.lightboxClose {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(243, 239, 229, 0.35);
+  background: #292d29;
+  color: #f3efe5;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lightboxCard {
+  position: relative;
+  z-index: 1;
+  max-width: min(92vw, 920px);
+  padding: 12px;
+  border-radius: 8px;
+  background: #292d29;
+  border: 1px solid rgba(166, 170, 145, 0.4);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.68);
+}
+
+.lightboxImage {
+  display: block;
+  max-width: 100%;
+  max-height: 74vh;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+.lightboxFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 4px 4px;
+}
+
+.lightboxTitle {
+  margin: 0;
+  color: #f3efe5;
+  font-family: var(--font-heading), sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+}
+
+.lightboxCaption {
+  margin: 4px 0 0;
+  color: #a6aa91;
+  font-size: 13px;
+}
+
+.lightboxControls {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lightboxNavBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(166, 170, 145, 0.45);
+  background: #35483b;
+  color: #f3efe5;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .journeySection {
+    height: 410svh;
+  }
+
+  .toriiSlot {
+    top: 54%;
+    width: clamp(420px, 128vw, 640px);
+  }
+
+  .lanternSlot {
+    width: clamp(44px, 12vw, 66px);
+  }
+
+  .sakuraPetal:nth-child(n + 5) {
+    display: none;
+  }
+
+  .lightboxFooter {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sakuraPetal {
+    animation: none;
+    top: 26%;
+    opacity: 0.45;
+  }
+}
